@@ -1,11 +1,11 @@
 {
   "attempts": {
     "SMP_MCQ_1": {
-      "count": 2,
-      "correctCount": 1,
+      "count": 3,
+      "correctCount": 2,
       "lastCorrect": true,
       "lastAnswer": 0,
-      "lastAt": "2027-01-01T16:13:03.879Z"
+      "lastAt": "2027-01-01T16:15:19.417Z"
     },
     "Q_DEMO_1": {
       "count": 2,
