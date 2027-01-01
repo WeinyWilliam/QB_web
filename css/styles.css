@@ -1,0 +1,496 @@
+/* ==========================================================
+   QB Web — OnePrep-inspired design system & component styles
+   ========================================================== */
+
+:root {
+  --sidebar-bg: #0f4c75;
+  --sidebar-bg-dark: #0a3552;
+  --sidebar-active: rgba(255, 255, 255, 0.16);
+  --surface: #ffffff;
+  --surface-muted: #f8fafc;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --primary: #0ea5e9;
+  --primary-dark: #0284c7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--surface-muted);
+  color: var(--text);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+.fade-in {
+  animation: fadeIn 0.2s ease-out forwards;
+}
+.pop-in {
+  animation: popIn 0.18s ease-out forwards;
+}
+
+/* Common form controls & buttons */
+.inp {
+  width: 100%;
+  padding: 0.52rem 0.78rem;
+  font-size: 0.875rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.65rem;
+  background: #fff;
+  color: #0f172a;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.inp:focus {
+  outline: none;
+  border-color: #0284c7;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.16);
+}
+.inp:disabled {
+  background: #f1f5f9;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 0.65rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.1s, opacity 0.15s;
+  border: 1px solid transparent;
+  user-select: none;
+  white-space: nowrap;
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: #0f4c75;
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) {
+  background: #0b3a5b;
+}
+.btn-accent {
+  background: #0284c7;
+  color: #fff;
+}
+.btn-accent:hover:not(:disabled) {
+  background: #0369a1;
+}
+.btn-dark {
+  background: #0f172a;
+  color: #fff;
+}
+.btn-dark:hover:not(:disabled) {
+  background: #1e293b;
+}
+.btn-outline {
+  background: #fff;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+.btn-outline:hover:not(:disabled) {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+.btn-ghost {
+  background: transparent;
+  color: #475569;
+}
+.btn-ghost:hover:not(:disabled) {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+.btn-danger {
+  background: #e11d48;
+  color: #fff;
+}
+.btn-danger:hover:not(:disabled) {
+  background: #be123c;
+}
+.btn-soft-danger {
+  background: #fff1f2;
+  color: #be123c;
+  border-color: #fecdd3;
+}
+.btn-soft-danger:hover:not(:disabled) {
+  background: #ffe4e6;
+}
+.btn-sm {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.78rem;
+  border-radius: 0.55rem;
+}
+
+/* Cards */
+.card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+.ts {
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.32);
+}
+
+/* Sidebar */
+.sidebar-shell {
+  width: 248px;
+  background: var(--sidebar-bg);
+  color: #e0f2fe;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.58rem 0.85rem;
+  border-radius: 0.65rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.84);
+  transition: background-color 0.15s, color 0.15s;
+  cursor: pointer;
+  text-decoration: none;
+}
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+.nav-item.active {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* OnePrep-style subject banner card */
+.subject-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.2rem;
+  min-height: 156px;
+  padding: 1.5rem;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+.subject-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+}
+.subject-card .open-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: #fff;
+  color: #0f172a;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* Quiz split pane */
+.quiz-shell {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  z-index: 40;
+}
+.split-resizer {
+  width: 8px;
+  cursor: col-resize;
+  background: #f1f5f9;
+  border-left: 1px solid #e2e8f0;
+  border-right: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.15s;
+}
+.split-resizer:hover, .split-resizer.dragging {
+  background: #bae6fd;
+}
+.split-resizer::after {
+  content: '';
+  width: 3px;
+  height: 28px;
+  border-radius: 999px;
+  background: #94a3b8;
+}
+
+/* Quiz option cards matching Quiz_interface1..4 */
+.choice-card {
+  width: 100%;
+  text-align: left;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 0.75rem;
+  padding: 0.9rem 1rem;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.14s, background-color 0.14s, box-shadow 0.14s;
+}
+.choice-card:hover:not(.locked) {
+  border-color: #0284c7;
+  background: #f8fafc;
+}
+.choice-card.selected {
+  border-color: #0284c7;
+  background: #f0f9ff;
+  box-shadow: 0 0 0 1px #0284c7;
+}
+.choice-card.correct {
+  border-color: #16a34a;
+  background: #dcfce7;
+}
+.choice-card.wrong {
+  border-color: #dc2626;
+  background: #fee2e2;
+}
+.choice-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1.5px solid #475569;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0f172a;
+  flex-shrink: 0;
+  background: #fff;
+}
+.choice-card.selected .choice-badge {
+  background: #0284c7;
+  border-color: #0284c7;
+  color: #fff;
+}
+.choice-card.correct .choice-badge {
+  background: #16a34a;
+  border-color: #16a34a;
+  color: #fff;
+}
+.choice-card.wrong .choice-badge {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #fff;
+}
+
+/* Free positioned image wrapper inside prompt / explanation */
+.img-block {
+  margin: 0.75rem 0;
+  display: flex;
+  flex-direction: column;
+}
+.img-block.align-left {
+  align-items: flex-start;
+}
+.img-block.align-center {
+  align-items: center;
+}
+.img-block.align-right {
+  align-items: flex-end;
+}
+.img-block.float-left {
+  float: left;
+  margin: 0.25rem 1rem 0.5rem 0;
+}
+.img-block.float-right {
+  float: right;
+  margin: 0.25rem 0 0.5rem 1rem;
+}
+.img-block img {
+  border-radius: 0.65rem;
+  border: 1px solid #e2e8f0;
+  max-width: 100%;
+  height: auto;
+}
+.rich-flow::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+/* Navigation popup grid */
+.nav-q-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 0.6rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  transition: transform 0.1s, border-color 0.1s;
+}
+.nav-q-btn:hover {
+  transform: translateY(-1px);
+  border-color: #0284c7;
+}
+.nav-q-btn.current {
+  border-color: #0f172a !important;
+  border-width: 2.5px;
+}
+.nav-q-btn.st-correct {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #86efac;
+}
+.nav-q-btn.st-wrong {
+  background: #fee2e2;
+  color: #991b1b;
+  border-color: #fca5a5;
+}
+.nav-q-btn.st-partial {
+  background: #fef9c3;
+  color: #854d0e;
+  border-color: #fde047;
+}
+.nav-q-btn.st-tle {
+  background: #ffedd5;
+  color: #9a3412;
+  border-color: #fdba74;
+}
+.nav-q-btn .diff-dot {
+  position: absolute;
+  bottom: 3px;
+  left: 3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+}
+.nav-q-btn .save-dot {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #f59e0b;
+  color: #fff;
+  font-size: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Roadmap canvas */
+.roadmap-canvas {
+  position: relative;
+  min-height: 540px;
+  background-color: #f8fafc;
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 22px 22px;
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+  overflow: auto;
+}
+.roadmap-node {
+  position: absolute;
+  min-width: 170px;
+  max-width: 240px;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.7rem;
+  border: 2px solid #0f172a;
+  background: #fef08a;
+  box-shadow: 0 3px 0 rgba(15, 23, 42, 0.16);
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s;
+  user-select: none;
+}
+.roadmap-node:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 10px rgba(15, 23, 42, 0.12);
+}
+.roadmap-node.node-topic {
+  background: #e0f2fe;
+  border-color: #0369a1;
+}
+.roadmap-node.node-material {
+  background: #dcfce7;
+  border-color: #15803d;
+}
+.roadmap-node.node-done {
+  background: #cbd5e1;
+  border-color: #475569;
+  opacity: 0.85;
+}
+
+/* Mobile drawer */
+@media (max-width: 1023px) {
+  .sidebar-shell {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 45;
+    transform: translateX(-100%);
+    transition: transform 0.22s ease;
+  }
+  .sidebar-shell.open {
+    transform: translateX(0);
+  }
+}
+
+/* KaTeX tweak */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
