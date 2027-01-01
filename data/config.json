@@ -100,6 +100,14 @@
   ],
   "updates": [
     {
+      "id": "UPD_xa8ttrb1",
+      "type": "edit",
+      "questionId": "SMP_MCQ_1",
+      "subjectId": "toan",
+      "note": "Cập nhật nội dung / đáp án",
+      "createdAt": "2027-01-01T15:25:05.762Z"
+    },
+    {
       "id": "UPD_xzchuc7b",
       "type": "add",
       "subjectId": "toan",
