@@ -17,5 +17,7 @@
     }
   ],
   "rushSessions": [],
-  "roadmapDone": {}
+  "roadmapDone": {
+    "rn_1": true
+  }
 }
