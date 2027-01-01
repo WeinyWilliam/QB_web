@@ -134,7 +134,9 @@
   {
     "id": "SMP_MCQ_1",
     "subject": "toan",
-    "nodeIds": [],
+    "nodeIds": [
+      "nd_lin"
+    ],
     "type": "mcq",
     "difficulty": "nb",
     "prompt": "Câu hỏi mẫu dạng Trắc nghiệm 4 phương án có kèm hình ảnh bên dưới. Giá trị của $2^3 + 2$ là:",
@@ -154,12 +156,12 @@
       "12",
       "14"
     ],
-    "answer": 1,
+    "answer": 0,
     "explanation": "Ta có $2^3 = 8$, suy ra $8 + 2 = 10$.",
     "explanation_images": [],
     "credit": "Sample.zip",
     "sub_questions": [],
-    "updatedAt": "2027-01-01T15:13:12.818Z"
+    "updatedAt": "2027-01-01T15:25:03.622Z"
   },
   {
     "id": "SMP_TF_1",
