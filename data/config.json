@@ -100,6 +100,16 @@
   ],
   "updates": [
     {
+      "id": "UPD_xzchuc7b",
+      "type": "add",
+      "subjectId": "toan",
+      "nodeId": "",
+      "parentName": "Chưa xác định",
+      "count": 4,
+      "questionId": "SMP_MCQ_1",
+      "createdAt": "2027-01-01T15:13:40.380Z"
+    },
+    {
       "id": "upd_1",
       "type": "add",
       "subjectId": "toan",
