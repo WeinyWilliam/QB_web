@@ -1,9 +1,19 @@
 {
-  "attempts": {},
+  "attempts": {
+    "SMP_MCQ_1": {
+      "count": 1,
+      "correctCount": 0,
+      "lastCorrect": false,
+      "lastAnswer": "TLE",
+      "lastAt": "2027-01-01T16:06:15.743Z"
+    }
+  },
   "saved": [
     "SMP_MCQ_1"
   ],
-  "mistakes": [],
+  "mistakes": [
+    "SMP_MCQ_1"
+  ],
   "timerLogs": [
     {
       "id": "TM_8ptw0gow",
