@@ -2,7 +2,14 @@
   "attempts": {},
   "saved": [],
   "mistakes": [],
-  "timerLogs": [],
+  "timerLogs": [
+    {
+      "id": "TM_j8mr40v1",
+      "seconds": 10,
+      "label": "Phiên tự học",
+      "date": "2027-01-01T15:21:50.126Z"
+    }
+  ],
   "rushSessions": [],
   "roadmapDone": {}
 }
