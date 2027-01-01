@@ -61,6 +61,53 @@
       "subjectId": "toan",
       "mode": "rush",
       "pace": "Standard",
+      "createdAt": "2027-01-01T16:07:24.897Z",
+      "totalTime": 109,
+      "items": [
+        {
+          "qid": "SMP_MCQ_1",
+          "subjectId": "toan",
+          "nodeIds": [
+            "nd_lin"
+          ],
+          "status": "tle",
+          "seconds": 45
+        },
+        {
+          "qid": "Q_DEMO_1",
+          "subjectId": "toan",
+          "nodeIds": [
+            "nd_lin"
+          ],
+          "status": "correct",
+          "seconds": 13
+        },
+        {
+          "qid": "Q_DEMO_2",
+          "subjectId": "toan",
+          "nodeIds": [
+            "nd_quad"
+          ],
+          "status": "correct",
+          "seconds": 35
+        },
+        {
+          "qid": "Q_DEMO_3",
+          "subjectId": "toan",
+          "nodeIds": [
+            "nd_lin"
+          ],
+          "status": "correct",
+          "seconds": 16
+        }
+      ]
+    },
+    {
+      "id": "SESS_pzklxypb",
+      "title": "Rush Toán (4 câu)",
+      "subjectId": "toan",
+      "mode": "rush",
+      "pace": "Standard",
       "createdAt": "2027-01-01T16:07:19.032Z",
       "totalTime": 109,
       "items": [
