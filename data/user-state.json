@@ -46,6 +46,18 @@
         "SMP_GROUP_1_C": "3"
       },
       "lastAt": "2027-01-01T16:15:33.067Z"
+    },
+    "SMP_TF_1": {
+      "count": 1,
+      "correctCount": 1,
+      "lastCorrect": true,
+      "lastAnswer": {
+        "a": true,
+        "b": false,
+        "c": true,
+        "d": true
+      },
+      "lastAt": "2027-01-01T16:16:17.108Z"
     }
   },
   "saved": [
