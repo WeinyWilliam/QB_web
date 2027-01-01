@@ -32,6 +32,20 @@
       "lastCorrect": true,
       "lastAnswer": "5",
       "lastAt": "2027-01-01T16:07:16.676Z"
+    },
+    "SMP_GROUP_1": {
+      "count": 1,
+      "correctCount": 1,
+      "lastCorrect": true,
+      "lastAnswer": {
+        "SMP_GROUP_1_A": 1,
+        "SMP_GROUP_1_B": {
+          "b": false,
+          "a": true
+        },
+        "SMP_GROUP_1_C": "3"
+      },
+      "lastAt": "2027-01-01T16:15:33.067Z"
     }
   },
   "saved": [
