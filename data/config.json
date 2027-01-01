@@ -113,18 +113,16 @@
   "materials": [
     {
       "id": "mat_demo",
-      "title": "Tài liệu mẫu: Ôn tập Phương trình bậc nhất",
-      "url": "https://drive.google.com/file/d/1example/view",
-      "description": "Thay bằng link Google Drive thật của bạn trong chế độ Dev mode.",
-      "subjectId": "toan",
+      "title": "Nhập môn Tổ hợp",
+      "url": "https://drive.google.com/file/d/1KuJiuziVrIWfcrukryUy3yF0MY-h9qZK/view?usp=drive_link",
       "icon": "📄",
+      "subjectId": "toan",
+      "description": "",
       "cover": "",
       "linkedNodeIds": [
         "nd_lin"
       ],
-      "linkedQuestionIds": [
-        "Q_DEMO_1"
-      ]
+      "linkedQuestionIds": []
     }
   ],
   "roadmaps": [
