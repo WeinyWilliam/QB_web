@@ -58,6 +58,13 @@
         "d": true
       },
       "lastAt": "2027-01-01T16:16:17.108Z"
+    },
+    "SMP_SHORT_1": {
+      "count": 1,
+      "correctCount": 1,
+      "lastCorrect": true,
+      "lastAnswer": "4",
+      "lastAt": "2027-01-01T16:16:43.978Z"
     }
   },
   "saved": [
@@ -81,6 +88,74 @@
     }
   ],
   "rushSessions": [
+    {
+      "id": "SESS_ku4hk0rl",
+      "title": "test",
+      "subjectId": "toan",
+      "mode": "short-test",
+      "pace": "",
+      "createdAt": "2027-01-01T16:16:24.286Z",
+      "totalTime": 75,
+      "items": [
+        {
+          "qid": "SMP_SHORT_1",
+          "subjectId": "toan",
+          "nodeIds": [],
+          "status": "tle",
+          "seconds": 4
+        },
+        {
+          "qid": "Q_DEMO_2",
+          "subjectId": "toan",
+          "nodeIds": [
+            "nd_quad"
+          ],
+          "status": "tle",
+          "seconds": 0
+        },
+        {
+          "qid": "SMP_MCQ_1",
+          "subjectId": "toan",
+          "nodeIds": [
+            "nd_lin"
+          ],
+          "status": "correct",
+          "seconds": 5
+        },
+        {
+          "qid": "SMP_GROUP_1",
+          "subjectId": "toan",
+          "nodeIds": [],
+          "status": "correct",
+          "seconds": 15
+        },
+        {
+          "qid": "Q_DEMO_3",
+          "subjectId": "toan",
+          "nodeIds": [
+            "nd_lin"
+          ],
+          "status": "correct",
+          "seconds": 30
+        },
+        {
+          "qid": "SMP_TF_1",
+          "subjectId": "toan",
+          "nodeIds": [],
+          "status": "correct",
+          "seconds": 16
+        },
+        {
+          "qid": "Q_DEMO_1",
+          "subjectId": "toan",
+          "nodeIds": [
+            "nd_lin"
+          ],
+          "status": "correct",
+          "seconds": 5
+        }
+      ]
+    },
     {
       "id": "SESS_pzklxypb",
       "title": "Rush Toán (4 câu)",
