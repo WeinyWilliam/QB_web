@@ -349,7 +349,18 @@
       ]
     }
   ],
-  "fullTests": [],
+  "fullTests": [
+    {
+      "id": "FT_czmvyfof",
+      "title": "Câu xác suất thi thử TN THPT Bãi Cháy",
+      "url": "https://www.facebook.com/share/v/1By4tDjwkB/",
+      "icon": "",
+      "subjectId": "toan",
+      "source": "THPT Bãi Cháy",
+      "note": "",
+      "cover": ""
+    }
+  ],
   "shortTests": [
     {
       "id": "ST_p0ddffwd",
