@@ -6989,20 +6989,20 @@
     ],
     "type": "mcq",
     "difficulty": "unknown",
-    "prompt": "“ _Cố nhân tây từ Hoàng Hạc Lâu/ Yên hoa tam nguyệt há Dương Châu/ Cô phàm viễn ảnh bích không tận/ Duy kiến Trường Giang thiên tế lưu_ ”. Đâu là từ chỉ thời gian trong những câu thơ trên?",
+    "prompt": "“ Cố nhân tây từ Hoàng Hạc Lâu/ Yên hoa tam nguyệt há Dương Châu/ Cô phàm viễn ảnh bích không tận/ Duy kiến Trường Giang thiên tế lưu ”. Đâu là từ chỉ thời gian trong những câu thơ trên?",
     "prompt_images": [],
     "choice": [
       "tây từ.",
       "tam nguyệt.",
       "viễn ảnh.",
-      "thiên tế lưu. #"
+      "thiên tế lưu. "
     ],
     "answer": 1,
-    "explanation": "Căn cứ bài _Hoàng Hạc lâu tống Mạnh Hạo Nhiên chi Quảng Lăng_ - “ _yên hoa tam nguyệt_ ” là một cụm từ, dịch ra là hoa khói mùa xuân. - + _yên hoa_ : hoa khói. + _tam nguyệt_ : mùa xuân, tháng 3. **→ Chọn B.**",
+    "explanation": "Căn cứ bài \"Hoàng Hạc lâu tống Mạnh Hạo Nhiên chi Quảng Lăng\" - “ yên hoa tam nguyệt ” là một cụm từ, dịch ra là hoa khói mùa xuân. \nyên hoa : hoa khói. \ntam nguyệt: mùa xuân, tháng 3→ Chọn B.",
     "explanation_images": [],
     "credit": "ĐÁP ÁN - 300 CÂU TRẮC NGHIỆM TIẾNG VIỆT KỲ THI ĐÁNH GIÁ NĂNG LỰC V-ACT 2027.md",
     "sub_questions": [],
-    "updatedAt": "2027-01-02T10:16:15.389Z"
+    "updatedAt": "2027-01-02T12:30:12.037Z"
   },
   {
     "id": "TV77",
