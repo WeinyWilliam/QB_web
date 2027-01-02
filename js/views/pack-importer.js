@@ -17,6 +17,7 @@ import {
   resolveImageSrc,
   normalizeQuestion,
   getNodeBreadcrumb,
+  getAssignableTopics,
 } from '../store.js';
 import { FORMULA_SNIPPETS, QUESTION_TYPES, SUB_QUESTION_TYPES } from '../constants.js';
 import {
@@ -110,13 +111,11 @@ function renderImageControls(images, i, field) {
   return `
     <div class="space-y-2 mt-2">
       <div class="flex flex-wrap items-center gap-2">
-        <label class="btn btn-outline btn-sm cursor-pointer">
-          🖼️ Thêm ảnh (${field === 'prompt_images' ? 'Câu hỏi' : 'Lời giải'})
+        <label class="btn btn-outline btn-sm cursor-pointer"> Thêm ảnh (${field === 'prompt_images' ? 'Câu hỏi' : 'Lời giải'})
           <input type="file" accept="image/*" class="hidden" data-up-img="${i}" data-field="${field}" />
         </label>
         <span class="text-[11px] text-slate-400">Hoặc dán ảnh (Ctrl+V) trực tiếp vào ô văn bản</span>
-      </div>
-      ${list.map((im, j) => `
+      </div> ${list.map((im, j) => `
         <div class="flex flex-wrap items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
           <img src="${esc(resolveImageSrc(im.src))}" class="h-12 w-12 object-cover rounded border border-slate-200" />
           <select class="inp !w-28 !py-1 !text-xs" data-img-prop="position" data-qi="${i}" data-ii="${j}" data-field="${field}">
@@ -130,55 +129,47 @@ function renderImageControls(images, i, field) {
             <option value="float-left" ${im.align === 'float-left' ? 'selected' : ''}>Nổi trái</option>
             <option value="float-right" ${im.align === 'float-right' ? 'selected' : ''}>Nổi phải</option>
           </select>
-          <label class="flex items-center gap-1 text-slate-600">
-            Rộng:
+          <label class="flex items-center gap-1 text-slate-600"> Rộng:
             <input type="range" min="20" max="100" value="${im.width || 70}" data-img-prop="width" data-qi="${i}" data-ii="${j}" data-field="${field}" class="w-20" />
             <span>${im.width || 70}%</span>
           </label>
           <button class="btn btn-soft-danger btn-sm !py-1 !px-2 ml-auto" data-img-del="${i}" data-ii="${j}" data-field="${field}">✕</button>
-        </div>
-      `).join('')}
-    </div>
-  `;
+        </div> `).join('')}
+    </div> `;
 }
 
 export function renderPackImporter(container, subjectId, rerender) {
   targetSubject = subjectId || state.config.subjects[0]?.id || '';
   const s = getSubject(targetSubject);
-  const subjNodes = state.config.nodes.filter((n) => n.subjectId === targetSubject);
+  const subjNodes = getAssignableTopics(targetSubject);
 
   container.innerHTML = `
-    <div class="fade-in max-w-5xl mx-auto space-y-4">
+    <div class="fade-in max-w-6xl mx-auto space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <a href="#/qb/${esc(targetSubject)}" class="text-sm font-medium text-slate-500 hover:text-slate-900 no-underline">‹ Quay lại ${esc(s.n)}</a>
-          <h1 class="text-2xl font-extrabold text-slate-900 mt-1">📦 Nhập & Chỉnh sửa gói câu hỏi</h1>
+          <h1 class="text-2xl font-extrabold text-slate-900 mt-1"> Nhập & Chỉnh sửa gói câu hỏi</h1>
         </div>
         <div class="flex items-center gap-2">
           <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-800">${draft.length} câu trong gói</span>
         </div>
-      </div>
-
-      ${!isDevMode() ? `<div class="bg-amber-50 border border-amber-300 text-amber-900 text-sm rounded-xl p-3">Bạn chưa đăng nhập <b>Dev mode</b> nên chỉ có thể soạn/thử nhập gói cục bộ. Bấm <b>Dev mode</b> góc trái dưới để lưu lên GitHub.</div>` : ''}
+      </div> ${!isDevMode() ? `<div class="bg-amber-50 border border-amber-300 text-amber-900 text-sm rounded-xl p-3">Bạn chưa đăng nhập <b>Dev mode</b> nên chỉ có thể soạn/thử nhập gói cục bộ. Bấm <b>Dev mode</b> góc trái dưới để lưu lên GitHub.</div>` : ''}
 
       <!-- Pack target topic + file upload -->
       <div class="card p-4 grid md:grid-cols-12 gap-3 items-end">
         <div class="md:col-span-4">
           <label class="text-xs font-semibold text-slate-600">Môn học</label>
-          <select id="pi-subj" class="inp mt-1">
-            ${state.config.subjects.map((sb) => `<option value="${esc(sb.id)}" ${sb.id === targetSubject ? 'selected' : ''}>${esc(sb.e)} ${esc(sb.n)}</option>`).join('')}
+          <select id="pi-subj" class="inp mt-1"> ${state.config.subjects.map((sb) => `<option value="${esc(sb.id)}" ${sb.id === targetSubject ? 'selected' : ''}>${esc(sb.e)} ${esc(sb.n)}</option>`).join('')}
           </select>
         </div>
         <div class="md:col-span-4">
           <label class="text-xs font-semibold text-slate-600">Chủ đề cho gói này (bỏ trống → Chưa xác định)</label>
           <select id="pi-node" class="inp mt-1">
-            <option value="">— Chưa xác định —</option>
-            ${subjNodes.map((n) => `<option value="${esc(n.id)}" ${n.id === targetNodeId ? 'selected' : ''}>${esc(getNodeBreadcrumb(n.id).join(' › '))}</option>`).join('')}
+            <option value="">— Chưa xác định —</option> ${subjNodes.map((n) => `<option value="${esc(n.id)}" ${n.id === targetNodeId ? 'selected' : ''}>${esc(getNodeBreadcrumb(n.id).join(' › '))}</option>`).join('')}
           </select>
         </div>
         <div class="md:col-span-4 flex flex-wrap gap-2">
-          <label class="btn btn-primary btn-sm cursor-pointer flex-1">
-            📂 Nhập .zip / .json
+          <label class="btn btn-primary btn-sm cursor-pointer flex-1"> Nhập .zip / .json
             <input id="pi-file" type="file" accept=".zip,.json" class="hidden" />
           </label>
         </div>
@@ -187,19 +178,19 @@ export function renderPackImporter(container, subjectId, rerender) {
       <!-- Raw text parser (from MCQ.html) -->
       <div class="card p-4 space-y-2">
         <div>
-          <h2 class="font-bold text-slate-900">✨ Dán nội dung thô để tự động chia câu</h2>
+          <h2 class="font-bold text-slate-900"> Dán nội dung thô để tự động chia câu</h2>
           <p class="text-xs text-slate-500">Nhận diện tự động: 4 phương án (A. B. C. D.), Đúng/Sai (a) b) c) d)), còn lại là Điền số.</p>
         </div>
         <textarea id="pi-raw" rows="4" class="inp" placeholder="Câu 1: ... A. ... B. ... C. ... D. ...&#10;Câu 2: ... a) ... b) ... c) ... d) ..."></textarea>
         <div class="flex flex-wrap gap-2">
-          <button id="pi-parse-replace" class="btn btn-primary btn-sm">⚡ Phân tích (thay thế)</button>
-          <button id="pi-parse-append" class="btn btn-outline btn-sm">➕ Nối thêm</button>
+          <button id="pi-parse-replace" class="btn btn-primary btn-sm"> Phân tích (thay thế)</button>
+          <button id="pi-parse-append" class="btn btn-outline btn-sm"> Nối thêm</button>
         </div>
       </div>
 
       <!-- Batch type change (from MCQ.html) -->
       <div class="card p-4">
-        <h2 class="font-bold text-slate-900 mb-2">🎛️ Đổi dạng hàng loạt (câu N → M)</h2>
+        <h2 class="font-bold text-slate-900 mb-2"> Đổi dạng hàng loạt (câu N → M)</h2>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3 items-end">
           <div><label class="text-xs text-slate-500">Từ câu</label><input id="pi-bf" type="number" min="1" value="1" class="inp mt-1" /></div>
           <div><label class="text-xs text-slate-500">Đến câu</label><input id="pi-bt" type="number" min="1" value="${Math.max(1, draft.length)}" class="inp mt-1" /></div>
@@ -211,26 +202,21 @@ export function renderPackImporter(container, subjectId, rerender) {
       <!-- Navigator dots (from MCQ.html) -->
       <div class="card p-4">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <h2 class="font-bold text-slate-900">📍 Bảng định vị câu hỏi</h2>
+          <h2 class="font-bold text-slate-900"> Bảng định vị câu hỏi</h2>
           <span class="text-xs text-slate-500"><b class="text-emerald-600">●</b> đủ đáp án &nbsp; <b class="text-amber-500">●</b> còn thiếu • bấm số để nhảy tới</span>
         </div>
-        <div id="pi-qnav" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto">
-          ${draft.map((q, i) => `
-            <button data-jump="${i}" class="w-9 h-8 rounded-md text-xs font-bold border cursor-pointer ${isQuestionComplete(q) ? 'bg-emerald-100 border-emerald-300 text-emerald-800' : 'bg-amber-100 border-amber-300 text-amber-800'}">
-              ${i + 1}
-            </button>
-          `).join('') || `<span class="text-xs text-slate-400">Chưa có câu hỏi nào.</span>`}
+        <div id="pi-qnav" class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto"> ${draft.map((q, i) => `
+            <button data-jump="${i}" class="w-9 h-8 rounded-md text-xs font-bold border cursor-pointer ${isQuestionComplete(q) ? 'bg-emerald-100 border-emerald-300 text-emerald-800' : 'bg-amber-100 border-amber-300 text-amber-800'}"> ${i + 1}
+            </button> `).join('') || `<span class="text-xs text-slate-400">Chưa có câu hỏi nào.</span>`}
         </div>
       </div>
 
       <!-- Quick Answer Table (from MCQ.html) -->
       <details open class="card p-4">
-        <summary class="font-bold text-slate-900 cursor-pointer">📋 Bảng nhập đáp án nhanh</summary>
-        <p class="text-xs text-slate-500 my-2">
-          Phím <b>Enter / ↓ / →</b> sang ô kế, <b>↑ / ←</b> về ô trước (gõ A-D hoặc 4 ký tự Đ/S sẽ tự nhảy ô).
+        <summary class="font-bold text-slate-900 cursor-pointer"> Bảng nhập đáp án nhanh</summary>
+        <p class="text-xs text-slate-500 my-2"> Phím <b>Enter /  / →</b> sang ô kế, <b> / ←</b> về ô trước (gõ A-D hoặc 4 ký tự Đ/S sẽ tự nhảy ô).
         </p>
-        <div id="pi-qa" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2">
-          ${draft.map((q, i) => {
+        <div id="pi-qa" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2"> ${draft.map((q, i) => {
             if (q.type === 'group') {
               return `<div class="text-xs text-slate-400 flex items-center gap-1 font-bold">${i + 1}. Chùm</div>`;
             }
@@ -246,29 +232,25 @@ export function renderPackImporter(container, subjectId, rerender) {
 
       <!-- Sticky Formula Toolbar -->
       <div class="sticky top-2 z-20 bg-white/95 backdrop-blur border border-slate-200 rounded-xl p-2 flex flex-wrap items-center gap-1 shadow-sm">
-        <span class="text-xs font-bold text-slate-500 mr-1">∑ Công thức:</span>
-        ${FORMULA_SNIPPETS.map((sn, k) => `<button type="button" data-snip="${k}" class="px-2 py-1 text-xs rounded-md bg-slate-100 hover:bg-sky-100 cursor-pointer">${esc(sn[0])}</button>`).join('')}
+        <span class="text-xs font-bold text-slate-500 mr-1">∑ Công thức:</span> ${FORMULA_SNIPPETS.map((sn, k) => `<button type="button" data-snip="${k}" class="px-2 py-1 text-xs rounded-md bg-slate-100 hover:bg-sky-100 cursor-pointer">${esc(sn[0])}</button>`).join('')}
       </div>
 
       <!-- Cards -->
-      <div id="pi-cards" class="space-y-4">
-        ${draft.map((q, i) => renderEditorCard(q, i)).join('') || `<div class="card p-10 text-center text-slate-400">Chưa có câu hỏi trong gói. Hãy nhập file .zip/.json, dán nội dung thô hoặc bấm “＋ Thêm câu” bên dưới.</div>`}
+      <div id="pi-cards" class="space-y-4"> ${draft.map((q, i) => renderEditorCard(q, i)).join('') || `<div class="card p-10 text-center text-slate-400">Chưa có câu hỏi trong gói. Hãy nhập file .zip/.json, dán nội dung thô hoặc bấm “＋ Thêm câu” bên dưới.</div>`}
       </div>
 
       <!-- Add Buttons -->
-      <div class="flex flex-wrap gap-2">
-        ${Object.entries(QUESTION_TYPES).map(([k, v]) => `<button class="btn btn-outline btn-sm" data-add-q="${k}">＋ Thêm ${esc(v)}</button>`).join('')}
+      <div class="flex flex-wrap gap-2"> ${Object.entries(QUESTION_TYPES).map(([k, v]) => `<button class="btn btn-outline btn-sm" data-add-q="${k}">＋ Thêm ${esc(v)}</button>`).join('')}
       </div>
 
       <!-- Sticky Save Bar -->
       <div class="sticky bottom-0 bg-white/95 backdrop-blur border-t border-slate-200 -mx-4 md:-mx-8 px-4 md:px-8 py-3 flex flex-wrap items-center justify-between gap-2 z-20">
-        <button id="pi-clear" class="btn btn-soft-danger btn-sm">🗑 Xóa nháp</button>
+        <button id="pi-clear" class="btn btn-soft-danger btn-sm"> Xóa nháp</button>
         <div class="flex gap-2">
-          <button id="pi-save-all" class="btn btn-primary">☁️ Lưu gói câu hỏi vào Question Bank (${draft.length})</button>
+          <button id="pi-save-all" class="btn btn-primary"> Lưu gói câu hỏi vào Question Bank (${draft.length})</button>
         </div>
       </div>
-    </div>
-  `;
+    </div> `;
 
   renderMath(container);
 
@@ -291,39 +273,53 @@ export function renderPackImporter(container, subjectId, rerender) {
     if (!file) return;
     try {
       let jsonData = null;
+      // Zip / JSON file import
       if (file.name.toLowerCase().endsWith('.zip')) {
         if (!window.JSZip) {
           toast('Chưa tải xong thư viện JSZip, thử lại sau 1 giây.', 'warn');
           return;
         }
         const zip = await window.JSZip.loadAsync(file);
-        // Find JSON file
         const jsonEntry = Object.values(zip.files).find((f) => !f.dir && f.name.toLowerCase().endsWith('.json'));
         if (!jsonEntry) throw new Error('Không tìm thấy file .json trong gói zip!');
         jsonData = JSON.parse(await jsonEntry.async('string'));
 
-        // Cache all image files inside zip
+        // Cache all image files inside zip (normalize both \ and / paths!)
         const imgEntries = Object.values(zip.files).filter((f) => !f.dir && /\.(png|jpe?g|webp|gif|svg)$/i.test(f.name));
         for (const img of imgEntries) {
           const ext = img.name.split('.').pop().toLowerCase();
           const mime = ext === 'png' ? 'image/png' : ext === 'svg' ? 'image/svg+xml' : ext === 'webp' ? 'image/webp' : 'image/jpeg';
           const b64 = await img.async('base64');
           const dataUrl = `data:${mime};base64,${b64}`;
+          const normName = img.name.replace(/\\/g, '/').replace(/^\.\//, '');
           state.imageCache[img.name] = dataUrl;
-          // Also index by basename for flexible paths
-          const base = img.name.split('/').pop();
+          state.imageCache[normName] = dataUrl;
+          const base = normName.split('/').pop();
           state.imageCache[base] = dataUrl;
           state.imageCache[`images/${base}`] = dataUrl;
         }
-        toast(`Đã nạp gói zip (${imgEntries.length} ảnh) ✓`, 'success');
+        toast(`Đã nạp gói zip (${imgEntries.length} ảnh)`, 'success');
       } else {
         jsonData = JSON.parse(await file.text());
       }
 
       const rawList = Array.isArray(jsonData) ? jsonData : (jsonData.questions || []);
+      const inlineImg = (im) => {
+        const obj = normalizeImageItem(im);
+        obj.src = resolveImageSrc(obj.src);
+        return obj;
+      };
       draft = rawList.map((raw) => {
         const q = normalizeQuestion(raw);
         if (!q.subject) q.subject = targetSubject;
+        // Immediately resolve zip images to data URLs so they survive reload & quiz view!
+        q.prompt_images = (q.prompt_images || []).map(inlineImg);
+        q.explanation_images = (q.explanation_images || []).map(inlineImg);
+        q.sub_questions = (q.sub_questions || []).map((sq) => ({
+          ...sq,
+          prompt_images: (sq.prompt_images || []).map(inlineImg),
+          explanation_images: (sq.explanation_images || []).map(inlineImg),
+        }));
         return q;
       });
       toast(`Đã mở ${draft.length} câu hỏi từ file ✓`, 'success');
@@ -642,20 +638,16 @@ function renderEditorCard(q, i) {
   let bodyHtml = '';
   if (q.type === 'mcq') {
     bodyHtml = `
-      <div class="grid md:grid-cols-2 gap-2 mt-3">
-        ${[0, 1, 2, 3].map((k) => `
-          <label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50">
-            <input type="radio" name="r-${esc(q.id)}" data-mcq-ans="${k}" data-qi="${i}" ${q.answer === k ? 'checked' : ''} />
-            <b>${'ABCD'[k]}.</b>
-            <input data-m data-mcq-opt="${k}" data-qi="${i}" class="flex-1 min-w-0 bg-transparent text-sm focus:outline-none" value="${esc(q.choice?.[k] || '')}" placeholder="Phương án ${'ABCD'[k]}" />
-          </label>
-        `).join('')}
-      </div>
-    `;
+      <div class="grid grid-cols-1 gap-2.5 mt-3"> ${[0, 1, 2, 3].map((k) => `
+          <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50">
+            <input type="radio" class="w-4 h-4 shrink-0" name="r-${esc(q.id)}" data-mcq-ans="${k}" data-qi="${i}" ${q.answer === k ? 'checked' : ''} />
+            <b class="text-sm w-5 shrink-0">${'ABCD'[k]}.</b>
+            <input data-m data-mcq-opt="${k}" data-qi="${i}" class="flex-1 min-w-0 bg-transparent text-sm py-0.5 focus:outline-none" value="${esc(q.choice?.[k] || '')}" placeholder="Phương án ${'ABCD'[k]}" />
+          </label> `).join('')}
+      </div> `;
   } else if (q.type === 'tf') {
     bodyHtml = `
-      <div class="space-y-2 mt-3">
-        ${(q.choice || []).map((st, k) => `
+      <div class="space-y-2 mt-3"> ${(q.choice || []).map((st, k) => `
           <div class="flex items-center gap-2 p-2 border border-slate-200 rounded-xl">
             <b class="w-5">${esc(st.key || 'abcd'[k])})</b>
             <input data-m data-tf-txt="${k}" data-qi="${i}" class="inp !py-1 flex-1" value="${esc(st.text || '')}" placeholder="Nội dung ý ${'abcd'[k]}" />
@@ -663,50 +655,38 @@ function renderEditorCard(q, i) {
               <option value="1" ${st.answer ? 'selected' : ''}>Đúng</option>
               <option value="0" ${!st.answer ? 'selected' : ''}>Sai</option>
             </select>
-          </div>
-        `).join('')}
-      </div>
-    `;
+          </div> `).join('')}
+      </div> `;
   } else if (q.type === 'short') {
     bodyHtml = `
       <div class="mt-3">
         <label class="text-xs font-semibold text-slate-600">Đáp số đúng</label>
         <input data-short-ans="${i}" class="inp !w-64 mt-1 font-bold text-sky-700" value="${esc(Array.isArray(q.answer) ? q.answer[0] : (q.answer || ''))}" placeholder="VD: 12,5" />
-      </div>
-    `;
+      </div> `;
   } else {
     bodyHtml = `
       <div class="mt-3 space-y-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold text-slate-700 uppercase">Các câu hỏi con (${(q.sub_questions || []).length})</span>
           <button class="btn btn-outline btn-sm" data-add-sub="${i}">＋ Thêm ý con</button>
-        </div>
-        ${(q.sub_questions || []).map((sq, si) => `
+        </div> ${(q.sub_questions || []).map((sq, si) => `
           <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <select class="inp !w-40 !py-1 !text-xs" data-sub-type="${si}" data-qi="${i}">
-                ${Object.entries(SUB_QUESTION_TYPES).map(([k, v]) => `<option value="${k}" ${sq.type === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}
+              <select class="inp !w-40 !py-1 !text-xs" data-sub-type="${si}" data-qi="${i}"> ${Object.entries(SUB_QUESTION_TYPES).map(([k, v]) => `<option value="${k}" ${sq.type === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}
               </select>
-              <button class="btn btn-soft-danger btn-sm !py-1 !px-2" data-del-sub="${si}" data-qi="${i}">🗑</button>
+              <button class="btn btn-soft-danger btn-sm !py-1 !px-2" data-del-sub="${si}" data-qi="${i}">Xóa</button>
             </div>
-            <textarea data-m rows="2" class="inp !text-xs" data-sub-prompt="${si}" data-qi="${i}" placeholder="Nội dung ý con...">${esc(sq.prompt || '')}</textarea>
-            ${sq.type === 'mcq' ? `
-              <div class="grid sm:grid-cols-2 gap-1.5">
-                ${[0, 1, 2, 3].map((k) => `
+            <textarea data-m rows="2" class="inp !text-xs" data-sub-prompt="${si}" data-qi="${i}" placeholder="Nội dung ý con...">${esc(sq.prompt || '')}</textarea> ${sq.type === 'mcq' ? `
+              <div class="grid sm:grid-cols-2 gap-1.5"> ${[0, 1, 2, 3].map((k) => `
                   <label class="flex items-center gap-1.5 p-1.5 rounded-lg border border-slate-200 text-xs">
                     <input type="radio" name="sr-${esc(sq.id)}" data-sub-mcq-ans="${k}" data-si="${si}" data-qi="${i}" ${sq.answer === k ? 'checked' : ''} />
                     <b>${'ABCD'[k]}.</b>
                     <input class="flex-1 min-w-0 bg-transparent focus:outline-none" data-sub-mcq-opt="${k}" data-si="${si}" data-qi="${i}" value="${esc(sq.choice?.[k] || '')}" />
-                  </label>
-                `).join('')}
-              </div>
-            ` : sq.type === 'short' ? `
-              <input class="inp !w-48 !py-1 text-xs font-bold" data-sub-short="${si}" data-qi="${i}" value="${esc(Array.isArray(sq.answer) ? sq.answer[0] : (sq.answer || ''))}" placeholder="Đáp số..." />
-            ` : `<div class="text-xs text-slate-400">Ý con Đúng/Sai</div>`}
-          </div>
-        `).join('')}
-      </div>
-    `;
+                  </label> `).join('')}
+              </div> ` : sq.type === 'short' ? `
+              <input class="inp !w-48 !py-1 text-xs font-bold" data-sub-short="${si}" data-qi="${i}" value="${esc(Array.isArray(sq.answer) ? sq.answer[0] : (sq.answer || ''))}" placeholder="Đáp số..." /> ` : `<div class="text-xs text-slate-400">Ý con Đúng/Sai</div>`}
+          </div> `).join('')}
+      </div> `;
   }
 
   return `
@@ -714,30 +694,25 @@ function renderEditorCard(q, i) {
       <div class="flex flex-wrap items-center gap-2 pb-2 border-b border-slate-100">
         <span class="bg-sky-100 text-sky-800 text-xs font-bold px-2.5 py-1 rounded-lg">Câu ${i + 1}</span>
         <span class="font-mono text-[11px] text-slate-400">${esc(q.id)}</span>
-        <select class="inp !w-48 !py-1 !text-xs" data-q-type="${i}">
-          ${Object.entries(QUESTION_TYPES).map(([k, v]) => `<option value="${k}" ${q.type === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}
+        <select class="inp !w-48 !py-1 !text-xs" data-q-type="${i}"> ${Object.entries(QUESTION_TYPES).map(([k, v]) => `<option value="${k}" ${q.type === k ? 'selected' : ''}>${esc(v)}</option>`).join('')}
         </select>
-        <select class="inp !w-36 !py-1 !text-xs" data-q-diff="${i}">
-          ${state.config.difficulties.map((d) => `<option value="${esc(d.id)}" ${q.difficulty === d.id ? 'selected' : ''}>${esc(d.label)}</option>`).join('')}
+        <select class="inp !w-36 !py-1 !text-xs" data-q-diff="${i}"> ${state.config.difficulties.map((d) => `<option value="${esc(d.id)}" ${q.difficulty === d.id ? 'selected' : ''}>${esc(d.label)}</option>`).join('')}
         </select>
         <div class="ml-auto flex gap-1">
-          <button class="btn btn-outline btn-sm !px-2" data-mv="-1" data-qi="${i}">↑</button>
-          <button class="btn btn-outline btn-sm !px-2" data-mv="1" data-qi="${i}">↓</button>
-          <button class="btn btn-soft-danger btn-sm !px-2" data-del-q="${i}">🗑</button>
+          <button class="btn btn-outline btn-sm !px-2" data-mv="-1" data-qi="${i}">Lên</button>
+          <button class="btn btn-outline btn-sm !px-2" data-mv="1" data-qi="${i}">Xuống</button>
+          <button class="btn btn-soft-danger btn-sm !px-2" data-del-q="${i}">Xóa</button>
         </div>
       </div>
 
-      <textarea data-m data-q-field="prompt" data-qi="${i}" data-paste-qi="${i}" data-paste-field="prompt_images" rows="3" class="inp" placeholder="Nội dung câu hỏi (có thể gõ LaTeX $x^2$, dán ảnh Ctrl+V)...">${esc(q.prompt)}</textarea>
-      ${renderImageControls(q.prompt_images, i, 'prompt_images')}
+      <textarea data-m data-q-field="prompt" data-qi="${i}" data-paste-qi="${i}" data-paste-field="prompt_images" rows="3" class="inp" placeholder="Nội dung câu hỏi (có thể gõ LaTeX $x^2$, dán ảnh Ctrl+V)...">${esc(q.prompt)}</textarea> ${renderImageControls(q.prompt_images, i, 'prompt_images')}
 
       ${bodyHtml}
 
-      <textarea data-m data-q-field="explanation" data-qi="${i}" data-paste-qi="${i}" data-paste-field="explanation_images" rows="2" class="inp mt-2" placeholder="💡 Lời giải (text + công thức + dán ảnh)...">${esc(q.explanation || '')}</textarea>
-      ${renderImageControls(q.explanation_images, i, 'explanation_images')}
+      <textarea data-m data-q-field="explanation" data-qi="${i}" data-paste-qi="${i}" data-paste-field="explanation_images" rows="2" class="inp mt-2" placeholder=" Lời giải (text + công thức + dán ảnh)...">${esc(q.explanation || '')}</textarea> ${renderImageControls(q.explanation_images, i, 'explanation_images')}
 
       <div class="grid sm:grid-cols-2 gap-2 pt-1">
         <input data-q-field="credit" data-qi="${i}" class="inp !py-1.5 !text-xs" value="${esc(q.credit || '')}" placeholder="Credit / Nguồn đề (tùy chọn)" />
       </div>
-    </div>
-  `;
+    </div> `;
 }

@@ -11,6 +11,8 @@ import {
   getSubject,
   getDifficulty,
   getNode,
+  getLessonNodes,
+  getAssignableTopics,
   getNodeBreadcrumb,
   resolveImageSrc,
   recordAttempt,
@@ -31,6 +33,7 @@ import {
   renderRichContent,
   openModal,
   closeModal,
+  confirmDialog,
   toast,
   uid,
 } from '../utils.js';
@@ -118,13 +121,13 @@ function startQuizClock() {
           // Time Limit Exceeded -> mark TLE and auto-advance
           activeQuiz.checked[q.id] = { status: 'tle', userAnswer: null };
           recordAttempt(q.id, false, 'TLE');
-          toast('⏰ Hết giờ (TLE)! Chuyển câu tiếp theo.', 'warn');
+          toast(' Hết giờ (TLE)! Chuyển câu tiếp theo.', 'warn');
           if (activeQuiz.idx < activeQuiz.questions.length - 1) {
             activeQuiz.idx++;
             initRushTimeForQuestion(activeQuiz.questions[activeQuiz.idx]);
             renderQuizShell();
           } else {
-            finishSession();
+            finishSession(true);
           }
           return;
         }
@@ -132,8 +135,8 @@ function startQuizClock() {
     } else if (activeQuiz.mode === 'short-test') {
       activeQuiz.remainingTotalSec = Math.max(0, activeQuiz.remainingTotalSec - 1);
       if (activeQuiz.remainingTotalSec === 0) {
-        toast('⏰ Hết thời gian bài Short test!', 'warn');
-        finishSession();
+        toast('Hết thời gian bài Short test!', 'warn');
+        finishSession(true);
         return;
       }
     }
@@ -158,10 +161,31 @@ function formatCurrentTimerText() {
   return formatDuration(activeQuiz.elapsedTotal);
 }
 
-function finishSession() {
-  destroyQuizTimer();
+function safeNavigate(hash) {
+  if (location.hash === hash) {
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+  } else {
+    location.hash = hash;
+  }
+}
+
+function finishSession(skipConfirm = false) {
   const sess = activeQuiz;
-  if (!sess) return;
+  if (!sess || sess.finished) return; // Guard against duplicate saves / freeze!
+
+  if (!skipConfirm && (sess.mode === 'rush' || sess.mode === 'short-test')) {
+    confirmDialog(
+      'Xác nhận nộp bài?',
+      `Bạn đã hoàn thành ${Object.keys(sess.checked).length}/${sess.questions.length} câu. Nộp bài và xem kết quả ngay?`,
+      'Nộp bài',
+      () => finishSession(true),
+      false
+    );
+    return;
+  }
+
+  sess.finished = true;
+  destroyQuizTimer();
 
   const items = sess.questions.map((q) => {
     const ch = sess.checked[q.id];
@@ -169,6 +193,7 @@ function finishSession() {
     return {
       qid: q.id,
       subjectId: q.subject,
+      difficulty: q.difficulty || 'unknown',
       nodeIds: q.nodeIds || [],
       status,
       seconds: sess.perQElapsed[q.id] || 0,
@@ -186,11 +211,14 @@ function finishSession() {
       totalTime: sess.elapsedTotal,
       items,
     };
+    // Always keep in memory so review page works even outside Dev mode
+    state.user.rushSessions = [record, ...(state.user.rushSessions || []).filter((x) => x.id !== record.id)].slice(0, 50);
     if (isDevMode()) {
-      state.user.rushSessions.unshift(record);
-      state.user.rushSessions = state.user.rushSessions.slice(0, 50);
       saveUserState(true);
     }
+    activeQuiz = null;
+    safeNavigate(`#/rush/review/${encodeURIComponent(record.id)}`);
+    return;
   }
 
   const correct = items.filter((i) => i.status === 'correct').length;
@@ -198,7 +226,7 @@ function finishSession() {
   const tle = items.filter((i) => i.status === 'tle').length;
 
   const body = openModal(`
-    <h3 class="text-xl font-extrabold text-slate-900">🏁 Hoàn thành: ${esc(sess.title)}</h3>
+    <h3 class="text-xl font-extrabold text-slate-900">Hoàn thành: ${esc(sess.title)}</h3>
     <div class="grid grid-cols-3 gap-3 mt-4 text-center">
       <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
         <div class="text-2xl font-extrabold text-emerald-700">${correct}</div>
@@ -210,25 +238,26 @@ function finishSession() {
       </div>
       <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
         <div class="text-2xl font-extrabold text-amber-700">${tle}</div>
-        <div class="text-xs font-semibold text-amber-800">TLE / Bỏ qua</div>
+        <div class="text-xs font-semibold text-amber-800">Bỏ qua</div>
       </div>
     </div>
-    <p class="text-sm text-slate-600 mt-4 text-center">
-      Tổng thời gian: <b>${formatDuration(sess.elapsedTotal)}</b> •
+    <p class="text-sm text-slate-600 mt-4 text-center"> Tổng thời gian: <b>${formatDuration(sess.elapsedTotal)}</b> •
       Độ chính xác: <b>${items.length ? Math.round((correct / items.length) * 100) : 0}%</b>
     </p>
     <div class="flex justify-center gap-2 mt-6">
       <button class="btn btn-outline" id="fin-stay">Xem lại câu hỏi</button>
       <button class="btn btn-primary" id="fin-exit">Quay lại</button>
-    </div>
-  `, 'max-w-md');
+    </div> `, 'max-w-md');
 
-  $('#fin-stay', body).onclick = () => closeModal();
+  $('#fin-stay', body).onclick = () => {
+    sess.finished = false;
+    closeModal();
+  };
   $('#fin-exit', body).onclick = () => {
     closeModal();
     const back = sess.backHash;
     activeQuiz = null;
-    location.hash = back;
+    safeNavigate(back);
   };
 }
 
@@ -297,15 +326,21 @@ function renderQuizShell() {
   const sess = activeQuiz;
   if (!sess) return;
 
+  // Save scroll positions so picking answers in Group questions NEVER jumps!
+  const prevLeft = $('#qz-left-pane', root)?.scrollTop || 0;
+  const prevRight = $('#qz-right-pane', root)?.scrollTop || 0;
+  const prevIdx = sess._lastRenderedIdx;
+  const sameQuestion = prevIdx === sess.idx;
+  sess._lastRenderedIdx = sess.idx;
+
   if (!sess.questions.length) {
     root.innerHTML = `
       <div class="quiz-shell items-center justify-center p-8 text-center">
-        <div class="text-4xl mb-3">📭</div>
+        <div class="text-4xl mb-3"></div>
         <h2 class="text-xl font-bold">Không có câu hỏi nào phù hợp</h2>
         <p class="text-sm text-slate-500 mt-1">Hãy kiểm tra bộ lọc hoặc thêm câu hỏi vào chủ đề này.</p>
         <a href="${esc(sess.backHash)}" class="btn btn-primary mt-5">‹ Quay lại</a>
-      </div>
-    `;
+      </div> `;
     return;
   }
 
@@ -325,102 +360,87 @@ function renderQuizShell() {
         <button id="qz-back" class="btn btn-ghost btn-sm font-semibold text-slate-700">‹ Go back</button>
 
         <div class="flex flex-col items-center">
-          <div id="qz-timer-display" class="font-mono font-extrabold text-lg text-slate-900 tabular-nums leading-none ${sess.hideTimer ? 'opacity-20' : ''}">
-            ${sess.hideTimer ? '••:••' : formatCurrentTimerText()}
+          <div id="qz-timer-display" class="font-mono font-extrabold text-lg text-slate-900 tabular-nums leading-none ${sess.hideTimer ? 'opacity-20' : ''}"> ${sess.hideTimer ? '••:••' : formatCurrentTimerText()}
           </div>
           <div class="flex items-center gap-2 mt-1">
-            <button id="qz-pause" class="text-[11px] px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold cursor-pointer">
-              ${sess.paused ? '▶ Resume' : '⏸ Pause'}
+            <button id="qz-pause" class="text-[11px] px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold cursor-pointer"> ${sess.paused ? ' Resume' : ' Pause'}
             </button>
-            <button id="qz-hide-timer" class="text-[11px] px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold cursor-pointer">
-              ${sess.hideTimer ? 'Show' : 'Hide'}
+            <button id="qz-hide-timer" class="text-[11px] px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold cursor-pointer"> ${sess.hideTimer ? 'Show' : 'Hide'}
             </button>
           </div>
         </div>
 
-        <div class="flex items-center gap-2">
-          ${sess.mode === 'rush' ? `<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">⚡ Rush</span>` : ''}
-          ${sess.mode === 'short-test' ? `<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-800">⏱ Short test</span>` : ''}
-          <button id="qz-finish" class="btn btn-outline btn-sm">Kết thúc</button>
+        <div class="flex items-center gap-2"> ${sess.mode === 'rush' ? `<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800"> Rush</span>` : ''}
+          ${sess.mode === 'short-test' ? `<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-800"> Short test</span>` : ''}
+          ${sess.mode !== 'practice' ? `<button id="qz-finish" class="btn btn-outline btn-sm">Kết thúc</button>` : ''}
         </div>
       </header>
 
       <!-- Main Workspace + Optional Right Side Panel -->
       <div class="flex-1 flex min-h-0 overflow-hidden">
         <!-- Question Area (Split-pane for Group/Long passage OR Centered single) -->
-        <div class="flex-1 flex min-w-0 min-h-0 relative" id="qz-stage">
-          ${showSplit ? `
+        <div class="flex-1 flex min-w-0 min-h-0 relative" id="qz-stage"> ${showSplit ? `
             <!-- Left Pane: Passage / Shared Prompt -->
-            <div class="overflow-y-auto p-6 md:p-8 bg-white" style="width:${sess.splitPct}%">
-              <div class="max-w-2xl mx-auto">
-                ${renderRichContent(q.prompt, q.prompt_images, resolveImageSrc)}
+            <div id="qz-left-pane" class="overflow-y-auto p-6 md:p-8 bg-white" style="width:${sess.splitPct}%">
+              <div class="max-w-2xl mx-auto"> ${renderRichContent(q.prompt, q.prompt_images, resolveImageSrc)}
               </div>
             </div>
             <div class="split-resizer" id="qz-resizer"></div>
             <!-- Right Pane: Sub-questions / Answer choices -->
-            <div class="flex-1 overflow-y-auto p-6 md:p-8 bg-white min-w-0">
-              ${renderRightQuestionCard(q, ch, saved, diff, isGroup)}
-            </div>
-          ` : `
-            <div class="flex-1 overflow-y-auto p-6 md:p-10 bg-white">
-              <div class="max-w-3xl mx-auto">
-                ${renderRightQuestionCard(q, ch, saved, diff, false, true)}
+            <div id="qz-right-pane" class="flex-1 overflow-y-auto p-6 md:p-8 bg-white min-w-0"> ${renderRightQuestionCard(q, ch, saved, diff, isGroup)}
+            </div> ` : `
+            <div id="qz-right-pane" class="flex-1 overflow-y-auto p-6 md:p-10 bg-white">
+              <div class="max-w-3xl mx-auto"> ${renderRightQuestionCard(q, ch, saved, diff, false, true)}
               </div>
-            </div>
-          `}
+            </div> `}
         </div>
 
-        <!-- Optional Side Panel: Explanation / Info (matching Explanation_box-1.png & Info_box-1.png) -->
-        ${sess.sidePanel ? `
+        <!-- Optional Side Panel: Explanation / Info (matching Explanation_box-1.png & Info_box-1.png) --> ${sess.sidePanel ? `
           <aside class="w-full max-w-md border-l border-slate-200 bg-white flex flex-col shrink-0 shadow-lg z-20">
             <div class="h-12 border-b border-slate-200 px-3 flex items-center justify-between bg-slate-50/70">
               <div class="flex items-center gap-1">
-                <button data-panel-tab="explanation" class="px-3 py-2 text-sm font-bold border-b-2 cursor-pointer ${sess.sidePanel === 'explanation' ? 'border-slate-900 text-slate-900' : 'border-transparent text-slate-500 hover:text-slate-800'}">
-                  ≔ Explanation
+                <button data-panel-tab="explanation" class="px-3 py-2 text-sm font-bold border-b-2 cursor-pointer ${sess.sidePanel === 'explanation' ? 'border-slate-900 text-slate-900' : 'border-transparent text-slate-500 hover:text-slate-800'}"> Explanation
                 </button>
-                <button data-panel-tab="info" class="px-3 py-2 text-sm font-bold border-b-2 cursor-pointer ${sess.sidePanel === 'info' ? 'border-slate-900 text-slate-900' : 'border-transparent text-slate-500 hover:text-slate-800'}">
-                  ⓘ Info
+                <button data-panel-tab="info" class="px-3 py-2 text-sm font-bold border-b-2 cursor-pointer ${sess.sidePanel === 'info' ? 'border-slate-900 text-slate-900' : 'border-transparent text-slate-500 hover:text-slate-800'}"> ⓘ Info
                 </button>
               </div>
               <button id="qz-panel-close" class="btn btn-ghost btn-sm text-lg">✕</button>
             </div>
-            <div class="flex-1 overflow-y-auto p-5 text-sm">
-              ${sess.sidePanel === 'explanation' ? renderExplanationPanel(q) : renderInfoPanel(q, subj, diff)}
+            <div class="flex-1 overflow-y-auto p-5 text-sm"> ${sess.sidePanel === 'explanation' ? renderExplanationPanel(q) : renderInfoPanel(q, subj, diff)}
             </div>
-          </aside>
-        ` : ''}
+          </aside> ` : ''}
       </div>
 
       <!-- Bottom Bar (matching Quiz_interface1-1.png + Dev mode Adjustment & Evaluation) -->
       <footer class="h-16 shrink-0 border-t border-slate-200 px-4 flex items-center justify-between gap-2 bg-white relative">
         <!-- Left: X of N navigation trigger + Info -->
         <div class="flex items-center gap-2">
-          <button id="qz-nav-toggle" class="btn btn-dark btn-sm font-bold px-4 py-2 rounded-lg">
-            ${sess.idx + 1} of ${sess.questions.length} ▾
+          <button id="qz-nav-toggle" class="btn btn-dark btn-sm font-bold px-4 py-2 rounded-lg"> ${sess.idx + 1} of ${sess.questions.length} ▾
           </button>
-          <button id="qz-info-btn" class="w-9 h-9 rounded-lg border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-600 cursor-pointer" title="Info & Credit">
-            ⓘ
+          <button id="qz-info-btn" class="w-9 h-9 rounded-lg border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-600 cursor-pointer" title="Info & Credit"> ⓘ
           </button>
         </div>
 
         <!-- Right: Dev mode Adjustment & Evaluation + Explanation + Prev/Next -->
-        <div class="flex items-center gap-2 overflow-x-auto">
-          ${dev ? `
-            <button id="qz-adj-btn" class="btn btn-outline btn-sm border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100">✏️ Adjustment</button>
-            <button id="qz-eval-btn" class="btn btn-outline btn-sm border-violet-300 bg-violet-50 text-violet-800 hover:bg-violet-100">🏷️ Evaluation</button>
-          ` : ''}
-          <button id="qz-exp-btn" class="btn btn-outline btn-sm">≔ Explanation</button>
+        <div class="flex items-center gap-2 overflow-x-auto"> ${dev ? `
+            <button id="qz-adj-btn" class="btn btn-outline btn-sm border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100"> Adjustment</button>
+            <button id="qz-eval-btn" class="btn btn-outline btn-sm border-violet-300 bg-violet-50 text-violet-800 hover:bg-violet-100"> Evaluation</button> ` : ''}
+          <button id="qz-exp-btn" class="btn btn-outline btn-sm"> Explanation</button>
           <button id="qz-prev" class="btn btn-outline btn-sm" ${sess.idx === 0 ? 'disabled' : ''}>Previous</button>
-          <button id="qz-next" class="btn btn-dark btn-sm">${sess.idx >= sess.questions.length - 1 ? 'Finish' : 'Next'}</button>
+          <button id="qz-next" class="btn btn-dark btn-sm" ${sess.mode === 'practice' && sess.idx >= sess.questions.length - 1 ? 'disabled' : ''}>${sess.mode !== 'practice' && sess.idx >= sess.questions.length - 1 ? 'Finish' : 'Next'}</button>
         </div>
 
-        <!-- Navigation Popup Box (matching Navigation_box1-1.png + multi-filters) -->
-        ${sess.navOpen ? renderNavigationPopup() : ''}
+        <!-- Navigation Popup Box (matching Navigation_box1-1.png + multi-filters) --> ${sess.navOpen ? renderNavigationPopup() : ''}
       </footer>
-    </div>
-  `;
+    </div> `;
 
   renderMath(root);
+  if (sameQuestion) {
+    const lp = $('#qz-left-pane', root);
+    const rp = $('#qz-right-pane', root);
+    if (lp) lp.scrollTop = prevLeft;
+    if (rp) rp.scrollTop = prevRight;
+  }
   bindQuizEvents();
 }
 
@@ -429,7 +449,7 @@ function renderRightQuestionCard(q, ch, saved, diff, isGroup, includePrompt = fa
     ? ch.status === 'correct'
       ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">✓ Correct</span>`
       : ch.status === 'tle'
-        ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">⏰ TLE</span>`
+        ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800"> TLE</span>`
         : `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700">✕ Incorrect</span>`
     : '';
 
@@ -439,22 +459,17 @@ function renderRightQuestionCard(q, ch, saved, diff, isGroup, includePrompt = fa
       <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 bg-slate-50/70 -mx-2 px-3 py-2 rounded-lg">
         <div class="flex items-center gap-2.5">
           <span class="bg-slate-900 text-white text-sm font-extrabold px-2.5 py-0.5 rounded">${activeQuiz.idx + 1}</span>
-          <button id="qz-save-btn" class="flex items-center gap-1 text-xs font-semibold cursor-pointer ${saved ? 'text-amber-600' : 'text-slate-600 hover:text-slate-900'}">
-            ${saved ? '★ Đã lưu' : '☆ Lưu câu'}
+          <button id="qz-save-btn" class="flex items-center gap-1 text-xs font-semibold cursor-pointer ${saved ? 'text-amber-600' : 'text-slate-600 hover:text-slate-900'}"> ${saved ? ' Đã lưu' : ' Lưu câu'}
           </button>
           <span class="text-[11px] font-bold px-2 py-0.5 rounded-full text-white" style="background:${diff.color}">${esc(diff.label)}</span>
         </div>
-        <div class="flex items-center gap-2">
-          ${statusBadge}
+        <div class="flex items-center gap-2"> ${statusBadge}
           <span class="font-mono text-[11px] text-slate-400">${esc(q.id)}</span>
         </div>
-      </div>
-
-      ${includePrompt ? `<div class="text-[15.5px] text-slate-800">${renderRichContent(q.prompt, q.prompt_images, resolveImageSrc)}</div>` : ''}
+      </div> ${includePrompt ? `<div class="text-[15.5px] text-slate-800">${renderRichContent(q.prompt, q.prompt_images, resolveImageSrc)}</div>` : ''}
 
       ${isGroup ? renderGroupSubQuestions(q, ch) : renderSingleAnswerWidget(q, ch)}
-    </div>
-  `;
+    </div> `;
 }
 
 function renderSingleAnswerWidget(q, ch) {
@@ -464,8 +479,7 @@ function renderSingleAnswerWidget(q, ch) {
   if (q.type === 'mcq') {
     const opts = q.choice || [];
     return `
-      <div class="space-y-3">
-        ${opts.map((opt, k) => {
+      <div class="space-y-3"> ${opts.map((opt, k) => {
           const isSelected = draft === k;
           const isCorrect = k === q.answer;
           let cls = 'choice-card';
@@ -486,21 +500,17 @@ function renderSingleAnswerWidget(q, ch) {
           return `
             <div class="${cls}" data-mcq-pick="${k}">
               <div class="choice-badge">${locked && isCorrect ? '✓' : (locked && ch.userAnswer === k && !isCorrect ? '✕' : 'ABCD'[k])}</div>
-              <div class="text-[15px] text-slate-800 flex-1 min-w-0 leading-snug">${fmtText(opt)}</div>
-              ${action}
-            </div>
-          `;
+              <div class="text-[15px] text-slate-800 flex-1 min-w-0 leading-snug">${fmtText(opt)}</div> ${action}
+            </div> `;
         }).join('')}
-      </div>
-    `;
+      </div> `;
   }
 
   if (q.type === 'tf') {
     const sts = q.choice || [];
     const dObj = draft || {};
     return `
-      <div class="space-y-3">
-        ${sts.map((st, k) => {
+      <div class="space-y-3"> ${sts.map((st, k) => {
           const key = st.key || 'abcd'[k];
           const picked = dObj[key];
           const isOk = locked && picked === st.answer;
@@ -512,16 +522,13 @@ function renderSingleAnswerWidget(q, ch) {
                   <button class="btn btn-sm ${picked === true ? 'btn-accent' : 'btn-outline'}" data-tf-pick="${esc(key)}" data-tf-val="true" ${locked ? 'disabled' : ''}>Đúng</button>
                   <button class="btn btn-sm ${picked === false ? 'btn-accent' : 'btn-outline'}" data-tf-pick="${esc(key)}" data-tf-val="false" ${locked ? 'disabled' : ''}>Sai</button>
                 </div>
-              </div>
-              ${locked ? `<div class="text-xs mt-2 text-slate-600">Đáp án đúng: <b>${st.answer ? 'Đúng' : 'Sai'}</b>${st.explanation ? ' — ' + fmtText(st.explanation) : ''}</div>` : ''}
-            </div>
-          `;
+              </div> ${locked ? `<div class="text-xs mt-2 text-slate-600">Đáp án đúng: <b>${st.answer ? 'Đúng' : 'Sai'}</b>${st.explanation ? ' — ' + fmtText(st.explanation) : ''}</div>` : ''}
+            </div> `;
         }).join('')}
         ${!locked
           ? `<button id="qz-check-btn" class="btn btn-accent">Check</button>`
           : `<button data-open-exp class="btn btn-dark btn-sm">Explain</button>`}
-      </div>
-    `;
+      </div> `;
   }
 
   // Short answer
@@ -529,13 +536,10 @@ function renderSingleAnswerWidget(q, ch) {
   return `
     <div class="space-y-3">
       <div class="flex flex-wrap items-center gap-2">
-        <input id="qz-short-inp" class="inp !w-64 font-bold text-base ${locked ? (ch.status === 'correct' ? 'border-emerald-500 bg-emerald-50' : 'border-rose-500 bg-rose-50') : ''}"
-          value="${esc(draft ?? '')}" placeholder="Nhập đáp số..." ${locked ? 'disabled' : ''} />
-        ${!locked ? `<button id="qz-check-btn" class="btn btn-accent">Check</button>` : `<button data-open-exp class="btn btn-dark btn-sm">Explain</button>`}
-      </div>
-      ${locked ? `<div class="text-sm font-semibold text-slate-700">Đáp án chuẩn: <span class="text-emerald-700 font-extrabold">${esc(ansText)}</span></div>` : ''}
-    </div>
-  `;
+        <input id="qz-short-inp" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" name="ans_${esc(q.id)}_${Date.now()}" class="inp !w-64 font-bold text-base ${locked ? (ch.status === 'correct' ? 'border-emerald-500 bg-emerald-50' : 'border-rose-500 bg-rose-50') : ''}"
+          value="${esc(draft ?? '')}" placeholder="Nhập đáp số..." ${locked ? 'disabled' : ''} /> ${!locked ? `<button id="qz-check-btn" class="btn btn-accent">Check</button>` : `<button data-open-exp class="btn btn-dark btn-sm">Explain</button>`}
+      </div> ${locked ? `<div class="text-sm font-semibold text-slate-700">Đáp án chuẩn: <span class="text-emerald-700 font-extrabold">${esc(ansText)}</span></div>` : ''}
+    </div> `;
 }
 
 function renderGroupSubQuestions(q, ch) {
@@ -544,8 +548,7 @@ function renderGroupSubQuestions(q, ch) {
   const locked = !!ch;
 
   return `
-    <div class="space-y-5">
-      ${subs.map((sq, si) => {
+    <div class="space-y-5"> ${subs.map((sq, si) => {
         const val = dObj[sq.id];
         return `
           <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/40 space-y-3">
@@ -553,11 +556,8 @@ function renderGroupSubQuestions(q, ch) {
               <span class="bg-slate-800 text-white text-xs font-bold px-2 py-0.5 rounded">Ý ${si + 1}</span>
               <span class="text-xs font-semibold text-slate-500">${esc(QUESTION_TYPES[sq.type] || sq.type)}</span>
             </div>
-            <div class="text-sm text-slate-800">${renderRichContent(sq.prompt, sq.prompt_images, resolveImageSrc)}</div>
-
-            ${sq.type === 'mcq' ? `
-              <div class="space-y-2">
-                ${(sq.choice || []).map((opt, k) => {
+            <div class="text-sm text-slate-800">${renderRichContent(sq.prompt, sq.prompt_images, resolveImageSrc)}</div> ${sq.type === 'mcq' ? `
+              <div class="space-y-2"> ${(sq.choice || []).map((opt, k) => {
                   const sel = val === k;
                   const isOk = k === sq.answer;
                   let cls = 'choice-card !py-2.5';
@@ -570,18 +570,13 @@ function renderGroupSubQuestions(q, ch) {
                     <div class="${cls}" data-sub-mcq="${esc(sq.id)}" data-sub-k="${k}">
                       <div class="choice-badge !w-6 !h-6 !text-xs">${'ABCD'[k]}</div>
                       <div class="text-sm flex-1">${fmtText(opt)}</div>
-                    </div>
-                  `;
+                    </div> `;
                 }).join('')}
-              </div>
-            ` : sq.type === 'short' ? `
+              </div> ` : sq.type === 'short' ? `
               <div class="space-y-1">
-                <input class="inp !w-52 font-semibold" data-sub-short="${esc(sq.id)}" value="${esc(val ?? '')}" placeholder="Nhập đáp số..." ${locked ? 'disabled' : ''} />
-                ${locked ? `<div class="text-xs text-emerald-700 font-bold">Đáp án: ${esc(Array.isArray(sq.answer) ? sq.answer[0] : sq.answer)}</div>` : ''}
-              </div>
-            ` : `
-              <div class="space-y-2">
-                ${(sq.choice || []).map((st, k) => {
+                <input type="text" autocomplete="off" spellcheck="false" name="sub_${esc(sq.id)}_${Date.now()}" class="inp !w-52 font-semibold" data-sub-short="${esc(sq.id)}" value="${esc(val ?? '')}" placeholder="Nhập đáp số..." ${locked ? 'disabled' : ''} /> ${locked ? `<div class="text-xs text-emerald-700 font-bold">Đáp án: ${esc(Array.isArray(sq.answer) ? sq.answer[0] : sq.answer)}</div>` : ''}
+              </div> ` : `
+              <div class="space-y-2"> ${(sq.choice || []).map((st, k) => {
                   const key = st.key || 'abcd'[k];
                   const pv = (val || {})[key];
                   return `
@@ -591,33 +586,26 @@ function renderGroupSubQuestions(q, ch) {
                         <button class="btn btn-sm !py-1 !px-2 ${pv === true ? 'btn-accent' : 'btn-outline'}" data-sub-tf="${esc(sq.id)}" data-tf-k="${esc(key)}" data-tf-v="true" ${locked ? 'disabled' : ''}>Đúng</button>
                         <button class="btn btn-sm !py-1 !px-2 ${pv === false ? 'btn-accent' : 'btn-outline'}" data-sub-tf="${esc(sq.id)}" data-tf-k="${esc(key)}" data-tf-v="false" ${locked ? 'disabled' : ''}>Sai</button>
                       </div>
-                    </div>
-                  `;
+                    </div> `;
                 }).join('')}
-              </div>
-            `}
-          </div>
-        `;
+              </div> `}
+          </div> `;
       }).join('')}
 
-      <div class="flex gap-2">
-        ${!locked
+      <div class="flex gap-2"> ${!locked
           ? `<button id="qz-check-btn" class="btn btn-accent">Check toàn bộ câu chùm</button>`
           : `<button data-open-exp class="btn btn-dark btn-sm">Explain</button>`}
       </div>
-    </div>
-  `;
+    </div> `;
 }
 
 function renderExplanationPanel(q) {
   return `
     <div class="space-y-4">
-      <h4 class="font-extrabold text-base text-slate-900">Lời giải chi tiết</h4>
-      ${q.explanation || (q.explanation_images && q.explanation_images.length)
+      <h4 class="font-extrabold text-base text-slate-900">Lời giải chi tiết</h4> ${q.explanation || (q.explanation_images && q.explanation_images.length)
         ? renderRichContent(q.explanation || '', q.explanation_images || [], resolveImageSrc)
         : `<p class="text-slate-400 italic">Câu hỏi này chưa có lời giải.</p>`}
-    </div>
-  `;
+    </div> `;
 }
 
 function renderInfoPanel(q, subj, diff) {
@@ -633,14 +621,12 @@ function renderInfoPanel(q, subj, diff) {
         <div>
           <div class="text-xs font-semibold text-slate-400">Difficulty</div>
           <div class="font-bold mt-0.5 flex items-center gap-1.5">
-            <span class="w-2.5 h-2.5 rounded-full" style="background:${diff.color}"></span>
-            ${esc(diff.label)}
+            <span class="w-2.5 h-2.5 rounded-full" style="background:${diff.color}"></span> ${esc(diff.label)}
           </div>
         </div>
         <div class="col-span-2">
           <div class="text-xs font-semibold text-slate-400">Domain / Skill</div>
-          <div class="font-bold text-slate-900 mt-0.5">
-            ${breadcrumbs.length ? breadcrumbs.map((b) => `<div class="text-sm">${esc(b)}</div>`).join('') : '<span class="text-slate-400 font-normal">Chưa xác định</span>'}
+          <div class="font-bold text-slate-900 mt-0.5"> ${breadcrumbs.length ? breadcrumbs.map((b) => `<div class="text-sm">${esc(b)}</div>`).join('') : '<span class="text-slate-400 font-normal">Chưa xác định</span>'}
           </div>
         </div>
         <div class="col-span-2">
@@ -652,8 +638,7 @@ function renderInfoPanel(q, subj, diff) {
           <div class="font-mono text-xs text-slate-600 mt-0.5">${esc(q.id)}</div>
         </div>
       </div>
-    </div>
-  `;
+    </div> `;
 }
 
 function renderNavigationPopup() {
@@ -671,32 +656,22 @@ function renderNavigationPopup() {
       <!-- Multi-select filters (Type + Difficulty + Topic) -->
       <div class="p-3 border-b border-slate-100 space-y-2.5 bg-slate-50/70 text-xs">
         <div class="flex flex-wrap gap-1.5 items-center">
-          <span class="font-bold text-slate-500 mr-1">Dạng:</span>
-          ${Object.entries(QUESTION_TYPE_SHORT).map(([k, v]) => `
-            <button data-nf-type="${k}" class="px-2 py-1 rounded-md font-semibold cursor-pointer border ${sess.navFilter.types.has(k) ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-600 border-slate-200'}">${esc(v)}</button>
-          `).join('')}
+          <span class="font-bold text-slate-500 mr-1">Dạng:</span> ${Object.entries(QUESTION_TYPE_SHORT).map(([k, v]) => `
+            <button data-nf-type="${k}" class="px-2 py-1 rounded-md font-semibold cursor-pointer border ${sess.navFilter.types.has(k) ? 'bg-sky-600 text-white border-sky-600' : 'bg-white text-slate-600 border-slate-200'}">${esc(v)}</button> `).join('')}
         </div>
         <div class="flex flex-wrap gap-1.5 items-center">
-          <span class="font-bold text-slate-500 mr-1">Độ khó:</span>
-          ${state.config.difficulties.map((d) => `
+          <span class="font-bold text-slate-500 mr-1">Độ khó:</span> ${state.config.difficulties.map((d) => `
             <button data-nf-diff="${esc(d.id)}" class="px-2 py-1 rounded-md font-semibold cursor-pointer border flex items-center gap-1 ${sess.navFilter.difficulties.has(d.id) ? 'text-white border-transparent' : 'bg-white text-slate-600 border-slate-200'}" style="${sess.navFilter.difficulties.has(d.id) ? `background:${d.color}` : ''}">
-              <span class="w-2 h-2 rounded-full" style="background:${sess.navFilter.difficulties.has(d.id) ? '#fff' : d.color}"></span>
-              ${esc(d.label)}
-            </button>
-          `).join('')}
-        </div>
-        ${uniqueNodes.length > 1 ? `
+              <span class="w-2 h-2 rounded-full" style="background:${sess.navFilter.difficulties.has(d.id) ? '#fff' : d.color}"></span> ${esc(d.label)}
+            </button> `).join('')}
+        </div> ${uniqueNodes.length > 1 ? `
           <div class="flex flex-wrap gap-1.5 items-center">
-            <span class="font-bold text-slate-500 mr-1">Chủ đề:</span>
-            ${uniqueNodes.map((n) => `
-              <button data-nf-node="${esc(n.id)}" class="px-2 py-1 rounded-md font-semibold cursor-pointer border ${sess.navFilter.nodeIds.has(n.id) ? 'bg-violet-600 text-white border-violet-600' : 'bg-white text-slate-600 border-slate-200'}">${esc(n.name)}</button>
-            `).join('')}
-          </div>
-        ` : ''}
+            <span class="font-bold text-slate-500 mr-1">Chủ đề:</span> ${uniqueNodes.map((n) => `
+              <button data-nf-node="${esc(n.id)}" class="px-2 py-1 rounded-md font-semibold cursor-pointer border ${sess.navFilter.nodeIds.has(n.id) ? 'bg-violet-600 text-white border-violet-600' : 'bg-white text-slate-600 border-slate-200'}">${esc(n.name)}</button> `).join('')}
+          </div> ` : ''}
       </div>
 
-      <div class="p-3 overflow-y-auto flex flex-wrap gap-2">
-        ${filtered.map(({ q, i }) => {
+      <div class="p-3 overflow-y-auto flex flex-wrap gap-2"> ${filtered.map(({ q, i }) => {
           const ch = sess.checked[q.id];
           const diff = getDifficulty(q.difficulty);
           const sv = isSaved(q.id);
@@ -704,16 +679,12 @@ function renderNavigationPopup() {
           if (i === sess.idx) cls.push('current');
           if (ch) cls.push(`st-${ch.status}`);
           return `
-            <button class="${cls.join(' ')}" data-nav-jump="${i}" title="${esc(diff.label)}">
-              ${i + 1}
-              <span class="diff-dot" style="background:${diff.color}"></span>
-              ${sv ? `<span class="save-dot">★</span>` : ''}
-            </button>
-          `;
+            <button class="${cls.join(' ')}" data-nav-jump="${i}" title="${esc(diff.label)}"> ${i + 1}
+              <span class="diff-dot" style="background:${diff.color}"></span> ${sv ? `<span class="save-dot"></span>` : ''}
+            </button> `;
         }).join('') || `<div class="text-xs text-slate-400 p-2">Không có câu khớp bộ lọc.</div>`}
       </div>
-    </div>
-  `;
+    </div> `;
 }
 
 function bindQuizEvents() {
@@ -725,11 +696,11 @@ function bindQuizEvents() {
     destroyQuizTimer();
     const back = sess.backHash;
     activeQuiz = null;
-    location.hash = back;
+    safeNavigate(back);
   };
   $('#qz-pause').onclick = () => { sess.paused = !sess.paused; renderQuizShell(); };
   $('#qz-hide-timer').onclick = () => { sess.hideTimer = !sess.hideTimer; renderQuizShell(); };
-  $('#qz-finish').onclick = finishSession;
+  $('#qz-finish')?.addEventListener('click', () => finishSession(false));
 
   $('#qz-save-btn')?.addEventListener('click', () => {
     toggleSavedQuestion(q.id);
@@ -843,8 +814,8 @@ function bindQuizEvents() {
       sess.idx++;
       initRushTimeForQuestion(sess.questions[sess.idx]);
       renderQuizShell();
-    } else {
-      finishSession();
+    } else if (sess.mode !== 'practice') {
+      finishSession(false);
     }
   };
 
@@ -888,41 +859,40 @@ function bindQuizEvents() {
 }
 
 function openEvaluationModal(q) {
-  const subjNodes = state.config.nodes.filter((n) => !q.subject || n.subjectId === q.subject);
+  const subjId = q.subject || state.config.subjects[0]?.id || '';
+  const assignableTopics = getAssignableTopics(subjId);
+  const lessons = getLessonNodes(subjId);
   const body = openModal(`
-    <h3 class="text-lg font-bold">🏷️ Evaluation — Câu <span class="font-mono text-sky-700">${esc(q.id)}</span></h3>
+    <h3 class="text-lg font-bold">Evaluation — Câu <span class="font-mono text-sky-700">${esc(q.id)}</span></h3>
     <div class="space-y-4 mt-4">
       <div>
         <label class="text-xs font-semibold text-slate-600">Độ khó</label>
-        <div class="flex flex-wrap gap-2 mt-2">
-          ${state.config.difficulties.map((d) => `
-            <button data-ev-diff="${esc(d.id)}" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer border ${q.difficulty === d.id ? 'text-white border-transparent' : 'bg-white text-slate-700 border-slate-200'}" style="${q.difficulty === d.id ? `background:${d.color}` : ''}">
-              ${esc(d.label)}
-            </button>
-          `).join('')}
+        <div class="flex flex-wrap gap-2 mt-2"> ${state.config.difficulties.map((d) => `
+            <button data-ev-diff="${esc(d.id)}" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer border ${q.difficulty === d.id ? 'text-white border-transparent' : 'bg-white text-slate-700 border-slate-200'}" style="${q.difficulty === d.id ? `background:${d.color}` : ''}"> ${esc(d.label)}
+            </button> `).join('')}
         </div>
       </div>
       <div>
-        <label class="text-xs font-semibold text-slate-600">Xếp vào chủ đề (chọn nhiều)</label>
-        <div class="mt-1 max-h-40 overflow-y-auto border border-slate-200 rounded-xl p-2 space-y-1">
-          ${subjNodes.map((n) => `
+        <label class="text-xs font-semibold text-slate-600">Xếp vào chủ đề (chỉ cấp Chủ đề, không chọn cấp Bài)</label>
+        <div class="mt-1 max-h-40 overflow-y-auto border border-slate-200 rounded-xl p-2 space-y-1"> ${assignableTopics.map((n) => `
             <label class="flex items-center gap-2 text-xs p-1 rounded hover:bg-slate-50 cursor-pointer">
               <input type="checkbox" value="${esc(n.id)}" data-ev-node ${(q.nodeIds || []).includes(n.id) ? 'checked' : ''} />
               <span>${esc(getNodeBreadcrumb(n.id).join(' › '))}</span>
-            </label>
-          `).join('')}
+            </label> `).join('') || `<div class="text-xs text-slate-400 p-1">Chưa có chủ đề con nào.</div>`}
         </div>
       </div>
-      <div class="pt-2 border-t border-slate-100">
-        <label class="text-xs font-semibold text-slate-600">Hoặc tạo chủ đề mới & gán ngay</label>
-        <input id="ev-new-topic" class="inp mt-1" placeholder="Tên chủ đề mới..." />
+      <div class="pt-2 border-t border-slate-100 space-y-2">
+        <label class="text-xs font-semibold text-slate-600">Hoặc tạo chủ đề mới bên trong một Bài & gán ngay</label>
+        <select id="ev-parent-lesson" class="inp !py-1.5 !text-xs">
+          ${lessons.map((l) => `<option value="${esc(l.id)}">Bài: ${esc(l.name)}</option>`).join('') || `<option value="">— Chưa có Bài nào —</option>`}
+        </select>
+        <input id="ev-new-topic" class="inp" placeholder="Tên chủ đề mới..." />
       </div>
     </div>
     <div class="flex justify-end gap-2 mt-6">
       <button class="btn btn-outline" id="ev-cancel">Hủy</button>
       <button class="btn btn-primary" id="ev-save">Lưu đánh giá</button>
-    </div>
-  `, 'max-w-md');
+    </div> `, 'max-w-md');
 
   let chosenDiff = q.difficulty;
   body.querySelectorAll('[data-ev-diff]').forEach((btn) => {
@@ -942,7 +912,12 @@ function openEvaluationModal(q) {
     const nodeIds = [...body.querySelectorAll('[data-ev-node]:checked')].map((el) => el.value);
     const newName = $('#ev-new-topic', body).value.trim();
     if (newName) {
-      const newNode = { id: uid('ND'), subjectId: q.subject || state.config.subjects[0]?.id || '', parentId: '', name: newName };
+      const parentId = $('#ev-parent-lesson', body).value;
+      if (!parentId) {
+        toast('Hãy tạo ít nhất một cấp Bài trước khi tạo Chủ đề!', 'warn');
+        return;
+      }
+      const newNode = { id: uid('ND'), subjectId: subjId, parentId, name: newName };
       state.config.nodes.push(newNode);
       nodeIds.push(newNode.id);
       await saveConfig(`Add topic ${newName}`);

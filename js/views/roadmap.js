@@ -2,7 +2,7 @@
 // Roadmap View — roadmap.sh-style Interactive Node Board
 // ==========================================================
 
-import { state, isDevMode, saveConfig, saveUserState, getNode } from '../store.js';
+import { state, isDevMode, saveConfig, saveUserState, getNode, getAssignableTopics, getNodeBreadcrumb } from '../store.js';
 import { $, esc, openModal, closeModal, confirmDialog, uid, toast } from '../utils.js';
 
 let activeRoadmapId = null;
@@ -21,26 +21,19 @@ export function renderRoadmap(container, rerender) {
     <div class="fade-in max-w-6xl mx-auto space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 class="text-2xl font-extrabold text-slate-900">🗺️ Roadmap</h1>
+          <h1 class="text-2xl font-extrabold text-slate-900"> Roadmap</h1>
           <p class="text-sm text-slate-500 mt-0.5">Lộ trình học tập trực quan kiểu roadmap.sh — bấm vào từng bước để mở bài viết hoặc chủ đề trong Question Bank.</p>
         </div>
-        <div class="flex flex-wrap gap-2">
-          ${dev ? `<button id="btn-rm-new" class="btn btn-outline btn-sm">＋ Roadmap mới</button>` : ''}
+        <div class="flex flex-wrap gap-2"> ${dev ? `<button id="btn-rm-new" class="btn btn-outline btn-sm">＋ Roadmap mới</button>` : ''}
           ${dev && rm ? `
             <button id="btn-rm-add-node" class="btn btn-primary btn-sm">＋ Thêm Node</button>
-            <button id="btn-rm-add-edge" class="btn btn-outline btn-sm">🔗 Nối Node</button>
-            <button id="btn-rm-del" class="btn btn-soft-danger btn-sm">🗑</button>
-          ` : ''}
+            <button id="btn-rm-add-edge" class="btn btn-outline btn-sm"> Nối Node</button>
+            <button id="btn-rm-del" class="btn btn-soft-danger btn-sm">Xóa</button> ` : ''}
         </div>
-      </div>
-
-      ${roadmaps.length > 1 ? `
-        <div class="flex flex-wrap gap-2">
-          ${roadmaps.map((r) => `
-            <button data-rm-tab="${esc(r.id)}" class="btn btn-sm ${r.id === rm?.id ? 'btn-dark' : 'btn-outline'}">${esc(r.title)}</button>
-          `).join('')}
-        </div>
-      ` : ''}
+      </div> ${roadmaps.length > 1 ? `
+        <div class="flex flex-wrap gap-2"> ${roadmaps.map((r) => `
+            <button data-rm-tab="${esc(r.id)}" class="btn btn-sm ${r.id === rm?.id ? 'btn-dark' : 'btn-outline'}">${esc(r.title)}</button> `).join('')}
+        </div> ` : ''}
 
       ${rm ? `
         <div class="card p-4">
@@ -52,8 +45,7 @@ export function renderRoadmap(container, rerender) {
             <div class="flex flex-wrap gap-3 text-[11px] font-semibold text-slate-600">
               <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-200 border border-slate-900 inline-block"></span> Cột mốc</span>
               <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-sky-100 border border-sky-700 inline-block"></span> Chủ đề QB</span>
-              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-100 border border-emerald-700 inline-block"></span> Tài liệu</span>
-              ${dev ? `<span class="text-slate-400">• Kéo thả node để sắp xếp</span>` : ''}
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-100 border border-emerald-700 inline-block"></span> Tài liệu</span> ${dev ? `<span class="text-slate-400">• Kéo thả node để sắp xếp</span>` : ''}
             </div>
           </div>
 
@@ -63,8 +55,7 @@ export function renderRoadmap(container, rerender) {
                 <marker id="rm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                   <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155" />
                 </marker>
-              </defs>
-              ${edges.map((e) => {
+              </defs> ${edges.map((e) => {
                 const a = nodes.find((n) => n.id === e.from);
                 const b = nodes.find((n) => n.id === e.to);
                 if (!a || !b) return '';
@@ -76,31 +67,23 @@ export function renderRoadmap(container, rerender) {
               }).join('')}
             </svg>
 
-            <div class="relative" style="width: 1400px; height: 800px;">
-              ${nodes.map((n) => {
+            <div class="relative" style="width: 1400px; height: 800px;"> ${nodes.map((n) => {
                 const done = !!state.user.roadmapDone?.[n.id];
                 const typeCls = done ? 'node-done' : n.kind === 'topic' ? 'node-topic' : n.kind === 'material' ? 'node-material' : '';
                 return `
                   <div class="roadmap-node ${typeCls}" data-node-id="${esc(n.id)}" style="left:${n.x || 40}px; top:${n.y || 40}px;">
                     <div class="flex items-start justify-between gap-2">
-                      <div class="font-bold text-sm text-slate-900 leading-snug">${done ? '✓ ' : ''}${esc(n.title)}</div>
-                      ${dev ? `<button class="text-[11px] opacity-60 hover:opacity-100 cursor-pointer" data-edit-node="${esc(n.id)}" title="Sửa">✏️</button>` : ''}
-                    </div>
-                    ${n.note ? `<div class="text-[11px] text-slate-600 mt-1 line-clamp-2">${esc(n.note)}</div>` : ''}
-                  </div>
-                `;
+                      <div class="font-bold text-sm text-slate-900 leading-snug">${done ? '✓ ' : ''}${esc(n.title)}</div> ${dev ? `<button class="text-[11px] font-semibold opacity-70 hover:opacity-100 cursor-pointer" data-edit-node="${esc(n.id)}" title="Sửa">Sửa</button>` : ''}
+                    </div> ${n.note ? `<div class="text-[11px] text-slate-600 mt-1 line-clamp-2">${esc(n.note)}</div>` : ''}
+                  </div> `;
               }).join('')}
             </div>
           </div>
-        </div>
-      ` : `
+        </div> ` : `
         <div class="card p-12 text-center text-slate-400">
-          <div class="text-4xl mb-2">🗺️</div>
-          Chưa có roadmap nào. ${dev ? 'Bấm “＋ Roadmap mới” để bắt đầu.' : ''}
-        </div>
-      `}
-    </div>
-  `;
+          <div class="text-4xl mb-2"></div> Chưa có roadmap nào. ${dev ? 'Bấm “＋ Roadmap mới” để bắt đầu.' : ''}
+        </div> `}
+    </div> `;
 
   // Switch roadmap tab
   container.querySelectorAll('[data-rm-tab]').forEach((btn) => {
@@ -115,17 +98,14 @@ export function renderRoadmap(container, rerender) {
     const linkedNode = n.linkNodeId ? getNode(n.linkNodeId) : null;
     const done = !!state.user.roadmapDone?.[n.id];
     const body = openModal(`
-      <h3 class="text-lg font-extrabold text-slate-900">${esc(n.title)}</h3>
-      ${n.note ? `<p class="text-sm text-slate-600 mt-2 leading-relaxed">${esc(n.note)}</p>` : ''}
-      <div class="flex flex-wrap gap-2 mt-4">
-        ${linkedNode ? `<a href="#/quiz/node/${esc(linkedNode.id)}" class="btn btn-primary btn-sm" onclick="document.getElementById('modal-root').click()">▶ Luyện chủ đề: ${esc(linkedNode.name)}</a>` : ''}
+      <h3 class="text-lg font-extrabold text-slate-900">${esc(n.title)}</h3> ${n.note ? `<p class="text-sm text-slate-600 mt-2 leading-relaxed">${esc(n.note)}</p>` : ''}
+      <div class="flex flex-wrap gap-2 mt-4"> ${linkedNode ? `<a href="#/quiz/node/${esc(linkedNode.id)}" class="btn btn-primary btn-sm" onclick="document.getElementById('modal-top-close')?.click()"> Luyện chủ đề: ${esc(linkedNode.name)}</a>` : ''}
         ${n.linkUrl ? `<a href="${esc(n.linkUrl)}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">↗ Mở tài liệu / bài viết</a>` : ''}
         ${dev ? `<button id="nd-toggle-done" class="btn btn-outline btn-sm">${done ? '↩ Bỏ hoàn thành' : '✓ Đánh dấu hoàn thành'}</button>` : ''}
       </div>
       <div class="flex justify-end mt-6">
         <button class="btn btn-ghost btn-sm" id="nd-close">Đóng</button>
-      </div>
-    `, 'max-w-md');
+      </div> `, 'max-w-md');
     $('#nd-close', body).onclick = closeModal;
     $('#nd-toggle-done', body)?.addEventListener('click', async () => {
       if (done) delete state.user.roadmapDone[n.id];
@@ -142,7 +122,7 @@ export function renderRoadmap(container, rerender) {
       ? structuredClone(existing)
       : { id: uid('RN'), title: '', kind: 'milestone', x: 120, y: 120, note: '', linkNodeId: '', linkUrl: '' };
     const body = openModal(`
-      <h3 class="text-lg font-bold">${existing ? '✏️ Chỉnh sửa Node' : '＋ Thêm Node mới'}</h3>
+      <h3 class="text-lg font-bold">${existing ? ' Chỉnh sửa Node' : '＋ Thêm Node mới'}</h3>
       <div class="space-y-3 mt-4">
         <div>
           <label class="text-xs font-semibold text-slate-600">Tên bước</label>
@@ -163,8 +143,7 @@ export function renderRoadmap(container, rerender) {
         <div>
           <label class="text-xs font-semibold text-slate-600">Liên kết chủ đề Question Bank</label>
           <select id="rn-link-node" class="inp mt-1">
-            <option value="">— Không liên kết —</option>
-            ${(state.config.nodes || []).map((qn) => `<option value="${esc(qn.id)}" ${qn.id === n.linkNodeId ? 'selected' : ''}>${esc(qn.name)}</option>`).join('')}
+            <option value="">— Không liên kết —</option> ${getAssignableTopics().map((qn) => `<option value="${esc(qn.id)}" ${qn.id === n.linkNodeId ? 'selected' : ''}>${esc(getNodeBreadcrumb(qn.id).join(' › '))}</option>`).join('')}
           </select>
         </div>
         <div>
@@ -172,14 +151,12 @@ export function renderRoadmap(container, rerender) {
           <input id="rn-link-url" class="inp mt-1" value="${esc(n.linkUrl || '')}" placeholder="https://..." />
         </div>
       </div>
-      <div class="flex items-center justify-between gap-2 mt-6">
-        ${existing ? `<button class="btn btn-soft-danger btn-sm" id="rn-del">🗑 Xóa node</button>` : `<span></span>`}
+      <div class="flex items-center justify-between gap-2 mt-6"> ${existing ? `<button class="btn btn-soft-danger btn-sm" id="rn-del"> Xóa node</button>` : `<span></span>`}
         <div class="flex gap-2">
           <button class="btn btn-outline" id="rn-cancel">Hủy</button>
           <button class="btn btn-primary" id="rn-save">Lưu</button>
         </div>
-      </div>
-    `, 'max-w-md');
+      </div> `, 'max-w-md');
     $('#rn-cancel', body).onclick = closeModal;
     $('#rn-del', body)?.addEventListener('click', async () => {
       rm.nodes = rm.nodes.filter((x) => x.id !== n.id);
@@ -283,8 +260,7 @@ export function renderRoadmap(container, rerender) {
       <div class="flex justify-end gap-2 mt-6">
         <button class="btn btn-outline" id="rm-c">Hủy</button>
         <button class="btn btn-primary" id="rm-ok">Tạo</button>
-      </div>
-    `, 'max-w-sm');
+      </div> `, 'max-w-sm');
     $('#rm-c', body).onclick = closeModal;
     $('#rm-ok', body).onclick = async () => {
       const title = $('#rm-t', body).value.trim();
@@ -303,7 +279,7 @@ export function renderRoadmap(container, rerender) {
   $('#btn-rm-add-edge')?.addEventListener('click', () => {
     if (nodes.length < 2) return toast('Cần ít nhất 2 node để nối!', 'warn');
     const body = openModal(`
-      <h3 class="text-lg font-bold">🔗 Nối hai Node</h3>
+      <h3 class="text-lg font-bold"> Nối hai Node</h3>
       <div class="space-y-3 mt-4">
         <div>
           <label class="text-xs font-semibold text-slate-600">Từ node</label>
@@ -320,8 +296,7 @@ export function renderRoadmap(container, rerender) {
       <div class="flex justify-end gap-2 mt-6">
         <button class="btn btn-outline" id="ed-c">Hủy</button>
         <button class="btn btn-primary" id="ed-ok">Tạo mũi tên</button>
-      </div>
-    `, 'max-w-sm');
+      </div> `, 'max-w-sm');
     $('#ed-c', body).onclick = closeModal;
     $('#ed-ok', body).onclick = async () => {
       const from = $('#ed-from', body).value;
