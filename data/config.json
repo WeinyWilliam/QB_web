@@ -265,6 +265,19 @@
         "ND_shrcjucq"
       ],
       "rules": []
+    },
+    {
+      "id": "ST_1u4r2hny",
+      "title": "Phân tích số liệu nhanh hơn tích phân số liệu",
+      "subjectId": "toan",
+      "count": 2,
+      "totalTimeSec": 180,
+      "difficulties": [],
+      "types": [],
+      "nodeIds": [
+        "ND_z5v08wis"
+      ],
+      "rules": []
     }
   ]
 }
