@@ -7035,7 +7035,7 @@
     ],
     "type": "mcq",
     "difficulty": "unknown",
-    "prompt": "Xác định từ viết sai chính tả trong câu văn sau: “ _Ở dưới gần cụm lá sả, hai ba chú mái tơ thi nhau dụi đất, thỉnh thoảng lại rũ cánh phành phạch_ ”. (Theo Tô Hoài)",
+    "prompt": "Xác định từ viết sai chính tả trong câu văn sau: “ Ở dưới gần cụm lá sả, hai ba chú mái tơ thi nhau dụi đất, thỉnh thoảng lại rũ cánh phành phạch”. (Theo Tô Hoài)",
     "prompt_images": [],
     "choice": [
       "lá sả.",
@@ -7044,11 +7044,11 @@
       "không có từ sai."
     ],
     "answer": 1,
-    "explanation": "Căn cứ các bài chính tả về _d/r/gi_ Từ viết sai “ _dụi đất_ ”. Sửa lại “ _rụi đất_ ”. **→ Chọn B.**",
+    "explanation": "Căn cứ các bài chính tả về d/r/gi \nTừ viết sai “ dụi đất ”. \nSửa lại “ rụi đất ”. → Chọn B.",
     "explanation_images": [],
     "credit": "ĐÁP ÁN - 300 CÂU TRẮC NGHIỆM TIẾNG VIỆT KỲ THI ĐÁNH GIÁ NĂNG LỰC V-ACT 2027.md",
     "sub_questions": [],
-    "updatedAt": "2027-01-02T10:16:15.389Z"
+    "updatedAt": "2027-01-02T12:35:22.047Z"
   },
   {
     "id": "TV79",
