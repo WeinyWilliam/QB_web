@@ -67,12 +67,6 @@
       "name": "Algebra"
     },
     {
-      "id": "nd_quad",
-      "subjectId": "toan",
-      "parentId": "nd_alg",
-      "name": "Phương trình bậc hai"
-    },
-    {
       "id": "nd_cs",
       "subjectId": "rw",
       "parentId": "",
@@ -209,15 +203,5 @@
     }
   ],
   "fullTests": [],
-  "shortTests": [
-    {
-      "id": "st_demo",
-      "title": "Short Test Toán 5 phút",
-      "subjectId": "toan",
-      "count": 3,
-      "totalTimeSec": 300,
-      "difficulties": [],
-      "nodeIds": []
-    }
-  ]
+  "shortTests": []
 }
