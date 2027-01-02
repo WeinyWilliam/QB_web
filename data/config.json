@@ -124,16 +124,7 @@
     }
   ],
   "combos": [],
-  "tests": [
-    {
-      "id": "tst_demo",
-      "title": "Kiểm tra thử Toán — Chương Đại số",
-      "subjectId": "toan",
-      "date": "2027-01-15",
-      "link": "#/qb/toan",
-      "note": "Ôn tập phương trình bậc nhất & bậc hai"
-    }
-  ],
+  "tests": [],
   "updates": [
     {
       "id": "UPD_ofds0zcl",
