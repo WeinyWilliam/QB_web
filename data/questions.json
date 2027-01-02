@@ -2,9 +2,7 @@
   {
     "id": "Q_DEMO_1",
     "subject": "toan",
-    "nodeIds": [
-      "nd_lin"
-    ],
+    "nodeIds": [],
     "type": "mcq",
     "difficulty": "nb",
     "prompt": "Giải phương trình bậc nhất sau: $$2x + 6 = 14$$ Giá trị của $x$ là bao nhiêu?",
@@ -25,9 +23,7 @@
   {
     "id": "Q_DEMO_2",
     "subject": "toan",
-    "nodeIds": [
-      "nd_quad"
-    ],
+    "nodeIds": [],
     "type": "tf",
     "difficulty": "th",
     "prompt": "Xét phương trình $x^2 - 5x + 6 = 0$. Các khẳng định sau đúng hay sai?",
@@ -68,9 +64,7 @@
   {
     "id": "Q_DEMO_3",
     "subject": "toan",
-    "nodeIds": [
-      "nd_lin"
-    ],
+    "nodeIds": [],
     "type": "short",
     "difficulty": "vd",
     "prompt": "Tính giá trị biểu thức $A = \\frac{3^2 + 4^2}{5}$.",
