@@ -101,6 +101,12 @@
       "subjectId": "toan",
       "parentId": "ND_bg96sy86",
       "name": "VNno1"
+    },
+    {
+      "id": "ND_yn4tlfyi",
+      "subjectId": "rw",
+      "parentId": "nd_cs",
+      "name": "Các dạng khác"
     }
   ],
   "difficulties": [
