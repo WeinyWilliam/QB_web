@@ -6,22 +6,86 @@
     "bannerImage": ""
   },
   "subjects": [
-    { "id": "toan", "n": "Toán", "e": "", "c1": "#0ea5e9", "c2": "#2563eb", "bg": "" },
-    { "id": "rw", "n": "Reading & Writing", "e": "", "c1": "#ec4899", "c2": "#a855f7", "bg": "" }
+    {
+      "id": "toan",
+      "n": "Toán",
+      "e": "",
+      "c1": "#0ea5e9",
+      "c2": "#2563eb",
+      "bg": ""
+    },
+    {
+      "id": "rw",
+      "n": "Reading & Writing",
+      "e": "",
+      "c1": "#ec4899",
+      "c2": "#a855f7",
+      "bg": ""
+    }
   ],
   "nodes": [
-    { "id": "nd_alg", "subjectId": "toan", "parentId": "", "name": "Algebra" },
-    { "id": "nd_lin", "subjectId": "toan", "parentId": "nd_alg", "name": "Linear equations in one variable" },
-    { "id": "nd_quad", "subjectId": "toan", "parentId": "nd_alg", "name": "Phương trình bậc hai" },
-    { "id": "nd_cs", "subjectId": "rw", "parentId": "", "name": "Craft and Structure" },
-    { "id": "nd_wic", "subjectId": "rw", "parentId": "nd_cs", "name": "Words in Context" }
+    {
+      "id": "nd_alg",
+      "subjectId": "toan",
+      "parentId": "",
+      "name": "Algebra"
+    },
+    {
+      "id": "nd_lin",
+      "subjectId": "toan",
+      "parentId": "nd_alg",
+      "name": "Linear equations in one variable"
+    },
+    {
+      "id": "nd_quad",
+      "subjectId": "toan",
+      "parentId": "nd_alg",
+      "name": "Phương trình bậc hai"
+    },
+    {
+      "id": "nd_cs",
+      "subjectId": "rw",
+      "parentId": "",
+      "name": "Craft and Structure"
+    },
+    {
+      "id": "nd_wic",
+      "subjectId": "rw",
+      "parentId": "nd_cs",
+      "name": "Words in Context"
+    }
   ],
   "difficulties": [
-    { "id": "nb", "label": "Nhận biết", "color": "#22c55e", "seconds": 45 },
-    { "id": "th", "label": "Thông hiểu", "color": "#eab308", "seconds": 75 },
-    { "id": "vd", "label": "Vận dụng", "color": "#ef4444", "seconds": 120 },
-    { "id": "vdc", "label": "Vận dụng cao", "color": "#a855f7", "seconds": 180 },
-    { "id": "unknown", "label": "Chưa xác định", "color": "#94a3b8", "seconds": 90 }
+    {
+      "id": "nb",
+      "label": "Nhận biết",
+      "color": "#22c55e",
+      "seconds": 45
+    },
+    {
+      "id": "th",
+      "label": "Thông hiểu",
+      "color": "#eab308",
+      "seconds": 75
+    },
+    {
+      "id": "vd",
+      "label": "Vận dụng",
+      "color": "#ef4444",
+      "seconds": 120
+    },
+    {
+      "id": "vdc",
+      "label": "Vận dụng cao",
+      "color": "#a855f7",
+      "seconds": 180
+    },
+    {
+      "id": "unknown",
+      "label": "Chưa xác định",
+      "color": "#94a3b8",
+      "seconds": 90
+    }
   ],
   "combos": [],
   "tests": [
@@ -55,8 +119,12 @@
       "subjectId": "toan",
       "icon": "",
       "cover": "",
-      "linkedNodeIds": ["nd_lin"],
-      "linkedQuestionIds": ["Q_DEMO_1"]
+      "linkedNodeIds": [
+        "nd_lin"
+      ],
+      "linkedQuestionIds": [
+        "Q_DEMO_1"
+      ]
     }
   ],
   "roadmaps": [
@@ -65,13 +133,42 @@
       "title": "Lộ trình Toán cơ bản",
       "description": "Ví dụ roadmap kiểu roadmap.sh — bạn có thể kéo thả và chỉnh sửa trong Dev mode.",
       "nodes": [
-        { "id": "rn_1", "title": "Algebra", "kind": "milestone", "x": 180, "y": 40, "note": "Nền tảng đại số" },
-        { "id": "rn_2", "title": "Linear equations", "kind": "topic", "x": 60, "y": 170, "note": "Luyện tập trong Question Bank", "linkNodeId": "nd_lin" },
-        { "id": "rn_3", "title": "Phương trình bậc hai", "kind": "topic", "x": 320, "y": 170, "note": "Công thức nghiệm & Vi-ét", "linkNodeId": "nd_quad" }
+        {
+          "id": "rn_1",
+          "title": "Algebra",
+          "kind": "milestone",
+          "x": 180,
+          "y": 40,
+          "note": "Nền tảng đại số"
+        },
+        {
+          "id": "rn_2",
+          "title": "Linear equations",
+          "kind": "topic",
+          "x": 60,
+          "y": 170,
+          "note": "Luyện tập trong Question Bank",
+          "linkNodeId": "nd_lin"
+        },
+        {
+          "id": "rn_3",
+          "title": "Phương trình bậc hai",
+          "kind": "topic",
+          "x": 425,
+          "y": 83,
+          "note": "Công thức nghiệm & Vi-ét",
+          "linkNodeId": "nd_quad"
+        }
       ],
       "edges": [
-        { "from": "rn_1", "to": "rn_2" },
-        { "from": "rn_1", "to": "rn_3" }
+        {
+          "from": "rn_1",
+          "to": "rn_2"
+        },
+        {
+          "from": "rn_1",
+          "to": "rn_3"
+        }
       ]
     }
   ],
