@@ -67,12 +67,6 @@
       "name": "Algebra"
     },
     {
-      "id": "nd_lin",
-      "subjectId": "toan",
-      "parentId": "nd_alg",
-      "name": "Linear equations in one variable"
-    },
-    {
       "id": "nd_quad",
       "subjectId": "toan",
       "parentId": "nd_alg",
