@@ -112,23 +112,7 @@
       "createdAt": "2027-01-01T10:00:00.000Z"
     }
   ],
-  "materials": [
-    {
-      "id": "mat_demo",
-      "title": "Tài liệu mẫu: Ôn tập Phương trình bậc nhất",
-      "url": "https://drive.google.com/file/d/1example/view",
-      "description": "Thay bằng link Google Drive thật của bạn trong chế độ Dev mode.",
-      "subjectId": "toan",
-      "icon": "",
-      "cover": "",
-      "linkedNodeIds": [
-        "nd_lin"
-      ],
-      "linkedQuestionIds": [
-        "Q_DEMO_1"
-      ]
-    }
-  ],
+  "materials": [],
   "roadmaps": [
     {
       "id": "rm_demo",
