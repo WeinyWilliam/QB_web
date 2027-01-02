@@ -5255,5 +5255,1155 @@
       }
     ],
     "updatedAt": "2027-01-02T07:58:29.239Z"
+  },
+  {
+    "id": "TV1",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả?",
+    "prompt_images": [],
+    "choice": [
+      "Bạc mạng",
+      "Bạt mạng",
+      "Bạt mạn",
+      "Bạc mạn"
+    ],
+    "answer": 1,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV2",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả với nghĩa \"đứng ngoài nhìn, không tham gia\"?",
+    "prompt_images": [],
+    "choice": [
+      "Bàng quang",
+      "Bàn quan",
+      "Bàng quan",
+      "Bàn quang"
+    ],
+    "answer": 2,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV3",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả với nghĩa \"dặn dò kĩ lưỡng\"?",
+    "prompt_images": [],
+    "choice": [
+      "Căn vặn",
+      "Căn dặn",
+      "Căng dặn",
+      "Căng vặn"
+    ],
+    "answer": 1,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV4",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả với nghĩa \"cản trở không cho đi qua\"?",
+    "prompt_images": [],
+    "choice": [
+      "Chặng đường",
+      "Chặn đường",
+      "Chặng đàng",
+      "Chặn đàng"
+    ],
+    "answer": 1,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV5",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả với nghĩa \"cầm bút, bắt đầu soạn thảo\"?",
+    "prompt_images": [],
+    "choice": [
+      "Chắp bút",
+      "Chấp bút",
+      "Chắp bức",
+      "Chấp bức"
+    ],
+    "answer": 1,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV6",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả?",
+    "prompt_images": [],
+    "choice": [
+      "Chín mùi",
+      "Chính mùi",
+      "Chín muồi",
+      "Chính muồi"
+    ],
+    "answer": 2,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV7",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả?",
+    "prompt_images": [],
+    "choice": [
+      "Chính chắn",
+      "Chín chắn",
+      "Chín chắng",
+      "Chính chắng"
+    ],
+    "answer": 1,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV8",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả?",
+    "prompt_images": [],
+    "choice": [
+      "Chỉnh chu",
+      "Chỉnh tru",
+      "Chỉn chu",
+      "Chỉn tru"
+    ],
+    "answer": 2,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV9",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả?",
+    "prompt_images": [],
+    "choice": [
+      "Chua sót",
+      "Xua xót",
+      "Chua xót",
+      "Xua sót"
+    ],
+    "answer": 2,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV10",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả?",
+    "prompt_images": [],
+    "choice": [
+      "Chuẩn đoán",
+      "Chẩn đoán",
+      "Chuẩn đoáng",
+      "Chẩn đoáng"
+    ],
+    "answer": 1,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV11",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả?",
+    "prompt_images": [],
+    "choice": [
+      "Cọ sát",
+      "Cọ xác",
+      "Cọ xát",
+      "Cọ sác"
+    ],
+    "answer": 2,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV12",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả với nghĩa \"tranh cướp, cướp đoạt\"?",
+    "prompt_images": [],
+    "choice": [
+      "Dành giật",
+      "Giành dật",
+      "Dành dật",
+      "Giành giật"
+    ],
+    "answer": 3,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV13",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả?",
+    "prompt_images": [],
+    "choice": [
+      "Dấu diếm",
+      "Giấu diếm",
+      "Dấu giếm",
+      "Giấu giếm"
+    ],
+    "answer": 3,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV14",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả?",
+    "prompt_images": [],
+    "choice": [
+      "Dè xẻn",
+      "Giè sẻn",
+      "Dè sẻn",
+      "Giè xẻn"
+    ],
+    "answer": 2,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV15",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả?",
+    "prompt_images": [],
+    "choice": [
+      "Đầy ấp",
+      "Đầy ắp",
+      "Đầy ắc",
+      "Đầy ấc"
+    ],
+    "answer": 1,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV16",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả?",
+    "prompt_images": [],
+    "choice": [
+      "Đuề huề",
+      "Đề huề",
+      "Đuề hề",
+      "Đề hề"
+    ],
+    "answer": 1,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV17",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả?",
+    "prompt_images": [],
+    "choice": [
+      "Điểm xuyến",
+      "Điểm xuyết",
+      "Điểm suyết",
+      "Điểm suyến"
+    ],
+    "answer": 1,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV18",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả với nghĩa \"người đọc\"?",
+    "prompt_images": [],
+    "choice": [
+      "Đọc giả",
+      "Độc giã",
+      "Độc giả",
+      "Đọc giã"
+    ],
+    "answer": 2,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV19",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả?",
+    "prompt_images": [],
+    "choice": [
+      "Đường xá",
+      "Đường sá",
+      "Đàng xá",
+      "Đàng sá"
+    ],
+    "answer": 1,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV20",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả với nghĩa \"luận điểm mới trong khoa học\"?",
+    "prompt_images": [],
+    "choice": [
+      "Giả thiết",
+      "Dả thuyết",
+      "Giả thuyết",
+      "Dả thiết"
+    ],
+    "answer": 2,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV21",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả?",
+    "prompt_images": [],
+    "choice": [
+      "Hàm xúc",
+      "Hàm súc",
+      "Hàn súc",
+      "Hàn xúc"
+    ],
+    "answer": 1,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV22",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả với nghĩa \"ngày nào cũng vậy\"?",
+    "prompt_images": [],
+    "choice": [
+      "Hàng ngày",
+      "Hằng ngày",
+      "Hằng ngài",
+      "Hàng ngài"
+    ],
+    "answer": 1,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV23",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả?",
+    "prompt_images": [],
+    "choice": [
+      "Khắc khe",
+      "Khắt khe",
+      "Khắc ke",
+      "Khắt ke"
+    ],
+    "answer": 1,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV24",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả với nghĩa \"hào hiệp, rộng rãi\"?",
+    "prompt_images": [],
+    "choice": [
+      "Khẳng khái",
+      "Khảng khái",
+      "Cả A & B đều đúng",
+      "Không có từ nào đúng"
+    ],
+    "answer": 1,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV25",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả?",
+    "prompt_images": [],
+    "choice": [
+      "Lãng mạng",
+      "Lãng mạn",
+      "Lảng mạng",
+      "Lảng mạn"
+    ],
+    "answer": 1,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV26",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả với nghĩa \"dồn tâm trí vào một việc đến mức quên việc khác\"?",
+    "prompt_images": [],
+    "choice": [
+      "Mãi mê",
+      "Mải mê",
+      "Mãi mệt",
+      "Mải mệt"
+    ],
+    "answer": 1,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV27",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả?",
+    "prompt_images": [],
+    "choice": [
+      "Mùi mẫn",
+      "Muồi mẫn",
+      "Mùi mẩn",
+      "Muồi mẩn"
+    ],
+    "answer": 1,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV28",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả với nghĩa \"đảm nhiệm, giữ chức vụ\"?",
+    "prompt_images": [],
+    "choice": [
+      "Nhận chức",
+      "Nhậm chức",
+      "Nhận chứt",
+      "Nhậm chứt"
+    ],
+    "answer": 1,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV29",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả với nghĩa \"chỉ nói chứ không làm\"?",
+    "prompt_images": [],
+    "choice": [
+      "Nói suôn",
+      "Nói suông",
+      "Nói xuôn",
+      "Nói xuông"
+    ],
+    "answer": 1,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV30",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả với nghĩa \"nghe loáng thoáng, nghe lời đồn\"?",
+    "prompt_images": [],
+    "choice": [
+      "Nghe phong phanh",
+      "Nghe phong thanh",
+      "Nghe phong phang",
+      "Nghe phong thang"
+    ],
+    "answer": 1,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV31",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả?",
+    "prompt_images": [],
+    "choice": [
+      "Phố sá",
+      "Phố xá",
+      "Phố sác",
+      "Phố xác"
+    ],
+    "answer": 1,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV32",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả?",
+    "prompt_images": [],
+    "choice": [
+      "Sáng lạng",
+      "Xáng lạn",
+      "Xán lạn",
+      "Sáng lạn"
+    ],
+    "answer": 2,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV33",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả?",
+    "prompt_images": [],
+    "choice": [
+      "Sát nhập",
+      "Xát nhập",
+      "Sáp nhập",
+      "Xáp nhập"
+    ],
+    "answer": 2,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV34",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả?",
+    "prompt_images": [],
+    "choice": [
+      "Xe xua",
+      "Se sua",
+      "Xe sua",
+      "Se xua"
+    ],
+    "answer": 1,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV35",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả?",
+    "prompt_images": [],
+    "choice": [
+      "Xớn xác",
+      "Sớn xác",
+      "Xớn sác",
+      "Sớn sác"
+    ],
+    "answer": 3,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV36",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả?",
+    "prompt_images": [],
+    "choice": [
+      "Suông sẻ",
+      "Suôn xẻ",
+      "Suôn sẻ",
+      "Suông xẻ"
+    ],
+    "answer": 2,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV37",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả với nghĩa \"đi đến tận nơi để quan sát, mở rộng hiểu biết\"?",
+    "prompt_images": [],
+    "choice": [
+      "Thăm quan",
+      "Tham quan",
+      "Thăm quang",
+      "Tham quang"
+    ],
+    "answer": 1,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV38",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả với nghĩa \"người chuyên lao động trí óc, có học thức\"?",
+    "prompt_images": [],
+    "choice": [
+      "Tri thức",
+      "Trí thức",
+      "Tri thứt",
+      "Trí thứt"
+    ],
+    "answer": 1,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV39",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả?",
+    "prompt_images": [],
+    "choice": [
+      "Tựu chung",
+      "Tựu trung",
+      "Tụu chung",
+      "Tụu trung"
+    ],
+    "answer": 1,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV40",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả với nghĩa \"đi đến ngắm cảnh\"?",
+    "prompt_images": [],
+    "choice": [
+      "Vãn cảnh",
+      "Vãng cảnh",
+      "Vãn cãnh",
+      "Vãng cãnh"
+    ],
+    "answer": 1,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV41",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả?",
+    "prompt_images": [],
+    "choice": [
+      "Vô hình chung",
+      "Vô hình trung",
+      "Vô hình chưng",
+      "Vô hình trưng"
+    ],
+    "answer": 1,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV42",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả?",
+    "prompt_images": [],
+    "choice": [
+      "Xạo sự",
+      "Sạo sự",
+      "Xạo xự",
+      "Sạo xự"
+    ],
+    "answer": 2,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV43",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả?",
+    "prompt_images": [],
+    "choice": [
+      "Xoay sở",
+      "Soay xở",
+      "Xoay xở",
+      "Soay sở"
+    ],
+    "answer": 2,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV44",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả?",
+    "prompt_images": [],
+    "choice": [
+      "Xúc tích",
+      "Súc tích",
+      "Xúc tít",
+      "Súc tít"
+    ],
+    "answer": 1,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV45",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả với nghĩa \"chỗ thiếu sót, nhược điểm\"?",
+    "prompt_images": [],
+    "choice": [
+      "Yếu điểm",
+      "Điểm yếu",
+      "Yếu điễm",
+      "Điễm yếu"
+    ],
+    "answer": 1,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV46",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả?",
+    "prompt_images": [],
+    "choice": [
+      "Chia sẽ",
+      "Chia xẻ",
+      "Chia sẻ",
+      "Chia xẽ"
+    ],
+    "answer": 2,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV47",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả?",
+    "prompt_images": [],
+    "choice": [
+      "Chỉnh sữa",
+      "Chỉnh sửa",
+      "Chĩnh sửa",
+      "Chĩnh sữa"
+    ],
+    "answer": 1,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV48",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả?",
+    "prompt_images": [],
+    "choice": [
+      "Có lẻ",
+      "Cổ máy",
+      "Cả A & B đều đúng",
+      "Không có từ nào đúng"
+    ],
+    "answer": 3,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV49",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả?",
+    "prompt_images": [],
+    "choice": [
+      "Kỹ niệm",
+      "Kỉ niệm",
+      "Kĩ niệm",
+      "Cả A & C đều đúng"
+    ],
+    "answer": 1,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
+  },
+  {
+    "id": "TV50",
+    "subject": "rw",
+    "nodeIds": [
+      "nd_wic"
+    ],
+    "type": "mcq",
+    "difficulty": "unknown",
+    "prompt": "Từ nào sau đây viết đúng chính tả?",
+    "prompt_images": [],
+    "choice": [
+      "Mạnh dạng",
+      "Mạnh dạn",
+      "Mạng dạng",
+      "Mạng dạn"
+    ],
+    "answer": 1,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "75_Cau_Trac_Nghiem_Chinh_Ta_Tieng_Viet.md",
+    "sub_questions": [],
+    "updatedAt": "2027-01-02T09:49:18.283Z"
   }
 ]
