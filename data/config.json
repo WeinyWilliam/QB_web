@@ -344,6 +344,19 @@
         "ND_z5v08wis"
       ],
       "rules": []
+    },
+    {
+      "id": "ST_u9cc92bh",
+      "title": "Shotgun tiếng Việt",
+      "subjectId": "rw",
+      "count": 30,
+      "totalTimeSec": 300,
+      "difficulties": [],
+      "types": [],
+      "nodeIds": [
+        "nd_wic"
+      ],
+      "rules": []
     }
   ]
 }
