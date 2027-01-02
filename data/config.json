@@ -89,6 +89,12 @@
       "subjectId": "rw",
       "parentId": "nd_cs",
       "name": "Words in Context"
+    },
+    {
+      "id": "ND_a8zzk6y1",
+      "subjectId": "toan",
+      "parentId": "",
+      "name": "Logic"
     }
   ],
   "difficulties": [
