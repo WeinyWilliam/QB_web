@@ -1,46 +1,5 @@
 [
   {
-    "id": "Q_DEMO_2",
-    "subject": "toan",
-    "nodeIds": [],
-    "type": "tf",
-    "difficulty": "th",
-    "prompt": "Xét phương trình $x^2 - 5x + 6 = 0$. Các khẳng định sau đúng hay sai?",
-    "prompt_images": [],
-    "choice": [
-      {
-        "key": "a",
-        "text": "Biệt thức $\\Delta = 1$.",
-        "answer": true,
-        "explanation": "$\\Delta = (-5)^2 - 4(1)(6) = 1$."
-      },
-      {
-        "key": "b",
-        "text": "Phương trình vô nghiệm.",
-        "answer": false,
-        "explanation": "Vì $\\Delta > 0$ nên phương trình có 2 nghiệm phân biệt."
-      },
-      {
-        "key": "c",
-        "text": "Tổng hai nghiệm bằng $5$.",
-        "answer": true,
-        "explanation": "Theo Vi-ét: $x_1 + x_2 = 5$."
-      },
-      {
-        "key": "d",
-        "text": "Tích hai nghiệm bằng $-6$.",
-        "answer": false,
-        "explanation": "Theo Vi-ét: $x_1 x_2 = 6$."
-      }
-    ],
-    "answer": null,
-    "explanation": "Áp dụng công thức biệt thức $\\Delta = b^2 - 4ac$ và hệ thức Vi-ét.",
-    "explanation_images": [],
-    "credit": "QB Web Sample",
-    "sub_questions": [],
-    "updatedAt": "2027-01-02T07:07:40.298Z"
-  },
-  {
     "id": "Q_DEMO_3",
     "subject": "toan",
     "nodeIds": [],
