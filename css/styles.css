@@ -43,20 +43,12 @@ html, body {
   background: #94a3b8;
 }
 
-/* Animations */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes popIn {
-  from { opacity: 0; transform: scale(0.96); }
-  to { opacity: 1; transform: scale(1); }
-}
+/* Smooth non-flickering utility classes (no opacity-0 flash on rerenders) */
 .fade-in {
-  animation: fadeIn 0.2s ease-out forwards;
+  opacity: 1;
 }
 .pop-in {
-  animation: popIn 0.18s ease-out forwards;
+  opacity: 1;
 }
 
 /* Common form controls & buttons */
@@ -472,19 +464,22 @@ html, body {
   opacity: 0.85;
 }
 
-/* Mobile drawer */
+/* Mobile drawer — overlay like Ref-Check1, no reserved flex gap */
 @media (max-width: 1023px) {
   .sidebar-shell {
-    position: fixed;
+    position: fixed !important;
     top: 0;
     left: 0;
     bottom: 0;
-    z-index: 45;
+    width: 260px;
+    z-index: 50;
     transform: translateX(-100%);
     transition: transform 0.22s ease;
+    box-shadow: none;
   }
   .sidebar-shell.open {
     transform: translateX(0);
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.25);
   }
 }
 
