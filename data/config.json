@@ -145,6 +145,14 @@
   "tests": [],
   "updates": [
     {
+      "id": "UPD_e2s6wd9v",
+      "type": "edit",
+      "questionId": "TV112",
+      "subjectId": "rw",
+      "note": "Cập nhật nội dung / đáp án",
+      "createdAt": "2027-01-02T14:35:34.084Z"
+    },
+    {
       "id": "UPD_ri4190ko",
       "type": "edit",
       "questionId": "TV79",
