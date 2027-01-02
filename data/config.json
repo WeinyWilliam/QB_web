@@ -252,5 +252,19 @@
     }
   ],
   "fullTests": [],
-  "shortTests": []
+  "shortTests": [
+    {
+      "id": "ST_p0ddffwd",
+      "title": "Two logic a day, keep the gate open",
+      "subjectId": "toan",
+      "count": 2,
+      "totalTimeSec": 480,
+      "difficulties": [],
+      "types": [],
+      "nodeIds": [
+        "ND_shrcjucq"
+      ],
+      "rules": []
+    }
+  ]
 }
