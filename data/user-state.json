@@ -235,6 +235,318 @@
     "TV156"
   ],
   "timerLogs": [],
-  "rushSessions": [],
+  "rushSessions": [
+    {
+      "id": "SESS_e3cwdmmz",
+      "title": "Shotgun tiếng Việt",
+      "subjectId": "rw",
+      "mode": "short-test",
+      "pace": "",
+      "createdAt": "2027-01-02T12:43:54.173Z",
+      "totalTime": 285,
+      "items": [
+        {
+          "qid": "TV76",
+          "subjectId": "rw",
+          "difficulty": "unknown",
+          "nodeIds": [
+            "nd_wic"
+          ],
+          "status": "correct",
+          "seconds": 8
+        },
+        {
+          "qid": "TV155",
+          "subjectId": "rw",
+          "difficulty": "unknown",
+          "nodeIds": [
+            "nd_wic"
+          ],
+          "status": "correct",
+          "seconds": 12
+        },
+        {
+          "qid": "TV103",
+          "subjectId": "rw",
+          "difficulty": "unknown",
+          "nodeIds": [
+            "nd_wic"
+          ],
+          "status": "wrong",
+          "seconds": 8
+        },
+        {
+          "qid": "TV116",
+          "subjectId": "rw",
+          "difficulty": "unknown",
+          "nodeIds": [
+            "nd_wic"
+          ],
+          "status": "correct",
+          "seconds": 36
+        },
+        {
+          "qid": "TV112",
+          "subjectId": "rw",
+          "difficulty": "unknown",
+          "nodeIds": [
+            "nd_wic"
+          ],
+          "status": "wrong",
+          "seconds": 15
+        },
+        {
+          "qid": "TV157",
+          "subjectId": "rw",
+          "difficulty": "unknown",
+          "nodeIds": [
+            "nd_wic"
+          ],
+          "status": "wrong",
+          "seconds": 10
+        },
+        {
+          "qid": "TV2",
+          "subjectId": "rw",
+          "difficulty": "unknown",
+          "nodeIds": [
+            "nd_wic"
+          ],
+          "status": "correct",
+          "seconds": 7
+        },
+        {
+          "qid": "TV104",
+          "subjectId": "rw",
+          "difficulty": "unknown",
+          "nodeIds": [
+            "nd_wic"
+          ],
+          "status": "correct",
+          "seconds": 7
+        },
+        {
+          "qid": "TV62",
+          "subjectId": "rw",
+          "difficulty": "unknown",
+          "nodeIds": [
+            "nd_wic"
+          ],
+          "status": "correct",
+          "seconds": 4
+        },
+        {
+          "qid": "TV63",
+          "subjectId": "rw",
+          "difficulty": "unknown",
+          "nodeIds": [
+            "nd_wic"
+          ],
+          "status": "correct",
+          "seconds": 3
+        },
+        {
+          "qid": "Q_DEMO_4",
+          "subjectId": "rw",
+          "difficulty": "vdc",
+          "nodeIds": [
+            "nd_wic"
+          ],
+          "status": "tle",
+          "seconds": 9
+        },
+        {
+          "qid": "TV95",
+          "subjectId": "rw",
+          "difficulty": "unknown",
+          "nodeIds": [
+            "nd_wic"
+          ],
+          "status": "wrong",
+          "seconds": 10
+        },
+        {
+          "qid": "TV5",
+          "subjectId": "rw",
+          "difficulty": "unknown",
+          "nodeIds": [
+            "nd_wic"
+          ],
+          "status": "correct",
+          "seconds": 11
+        },
+        {
+          "qid": "TV46",
+          "subjectId": "rw",
+          "difficulty": "unknown",
+          "nodeIds": [
+            "nd_wic"
+          ],
+          "status": "correct",
+          "seconds": 4
+        },
+        {
+          "qid": "TV123",
+          "subjectId": "rw",
+          "difficulty": "unknown",
+          "nodeIds": [
+            "nd_wic"
+          ],
+          "status": "correct",
+          "seconds": 18
+        },
+        {
+          "qid": "TV35",
+          "subjectId": "rw",
+          "difficulty": "unknown",
+          "nodeIds": [
+            "nd_wic"
+          ],
+          "status": "correct",
+          "seconds": 7
+        },
+        {
+          "qid": "TV79",
+          "subjectId": "rw",
+          "difficulty": "unknown",
+          "nodeIds": [
+            "nd_wic"
+          ],
+          "status": "correct",
+          "seconds": 6
+        },
+        {
+          "qid": "TV154",
+          "subjectId": "rw",
+          "difficulty": "unknown",
+          "nodeIds": [
+            "nd_wic"
+          ],
+          "status": "correct",
+          "seconds": 21
+        },
+        {
+          "qid": "TV37",
+          "subjectId": "rw",
+          "difficulty": "unknown",
+          "nodeIds": [
+            "nd_wic"
+          ],
+          "status": "wrong",
+          "seconds": 10
+        },
+        {
+          "qid": "TV135",
+          "subjectId": "rw",
+          "difficulty": "unknown",
+          "nodeIds": [
+            "nd_wic"
+          ],
+          "status": "correct",
+          "seconds": 4
+        },
+        {
+          "qid": "TV15",
+          "subjectId": "rw",
+          "difficulty": "unknown",
+          "nodeIds": [
+            "nd_wic"
+          ],
+          "status": "correct",
+          "seconds": 4
+        },
+        {
+          "qid": "TV80",
+          "subjectId": "rw",
+          "difficulty": "unknown",
+          "nodeIds": [
+            "nd_wic"
+          ],
+          "status": "wrong",
+          "seconds": 12
+        },
+        {
+          "qid": "TV68",
+          "subjectId": "rw",
+          "difficulty": "unknown",
+          "nodeIds": [
+            "nd_wic"
+          ],
+          "status": "correct",
+          "seconds": 4
+        },
+        {
+          "qid": "TV126",
+          "subjectId": "rw",
+          "difficulty": "unknown",
+          "nodeIds": [
+            "nd_wic"
+          ],
+          "status": "wrong",
+          "seconds": 9
+        },
+        {
+          "qid": "TV159",
+          "subjectId": "rw",
+          "difficulty": "unknown",
+          "nodeIds": [
+            "nd_wic"
+          ],
+          "status": "correct",
+          "seconds": 6
+        },
+        {
+          "qid": "TV53",
+          "subjectId": "rw",
+          "difficulty": "unknown",
+          "nodeIds": [
+            "nd_wic"
+          ],
+          "status": "wrong",
+          "seconds": 4
+        },
+        {
+          "qid": "TV124",
+          "subjectId": "rw",
+          "difficulty": "unknown",
+          "nodeIds": [
+            "nd_wic"
+          ],
+          "status": "correct",
+          "seconds": 14
+        },
+        {
+          "qid": "TV13",
+          "subjectId": "rw",
+          "difficulty": "unknown",
+          "nodeIds": [
+            "nd_wic"
+          ],
+          "status": "wrong",
+          "seconds": 5
+        },
+        {
+          "qid": "TV158",
+          "subjectId": "rw",
+          "difficulty": "unknown",
+          "nodeIds": [
+            "nd_wic"
+          ],
+          "status": "correct",
+          "seconds": 6
+        },
+        {
+          "qid": "TV156",
+          "subjectId": "rw",
+          "difficulty": "unknown",
+          "nodeIds": [
+            "nd_wic"
+          ],
+          "status": "wrong",
+          "seconds": 11
+        }
+      ]
+    }
+  ],
   "roadmapDone": {}
 }
