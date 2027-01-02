@@ -9006,29 +9006,6 @@
     "updatedAt": "2027-01-02T10:16:15.390Z"
   },
   {
-    "id": "TV164",
-    "subject": "rw",
-    "nodeIds": [
-      "ND_yn4tlfyi"
-    ],
-    "type": "mcq",
-    "difficulty": "unknown",
-    "prompt": "_Thêm một tuổi đời, vậy là cái tuổi ba mươi đâu còn xa nữa. Vài năm nữa thôi mình sẽ trở thành một chị cán bộ già dặn đứng đắn. Nghĩ đến đó mình thoáng thấy buồn. Tuổi xuân của mình đã qua đi trong lửa khói, chiến tranh đã cướp mất hạnh phúc trong tình yêu và tuổi trẻ._ **_Ai lại không tha thiết với mùa xuân, ai lại không muốn cái sáng ngời trong đôi mắt và trên đôi môi căng mọng khi cuộc đời còn ở tuổi hai mươi?_** _Nhưng… tuổi hai mươi của thời đại này đã phải dẹp lại những ước mơ hạnh phúc mà lẽ ra họ phải có…_ ( _Nhật kí Đặng Thùy Trâm_ – NXB Hội Nhà Văn, 2005) Biện pháp tu từ nào được sử dụng trong câu văn in đậm ở đoạn trích trên?",
-    "prompt_images": [],
-    "choice": [
-      "Phép điệp, câu hỏi tu từ.",
-      "Nhân hóa, câu hỏi tu từ.",
-      "So sánh, câu hỏi tu từ.",
-      "Ẩn dụ, câu hỏi tu từ."
-    ],
-    "answer": 0,
-    "explanation": "Điệp ngữ “ _ai lại không_ ”. Câu hỏi tu từ: “ _Ai lại không tha thiết với mùa xuân, ai lại không muốn cái sáng ngời trong đôi mắt và trên đôi môi căng mọng khi cuộc đời còn ở tuổi hai mươi_ ?”. **Chọn A.",
-    "explanation_images": [],
-    "credit": "ĐÁP ÁN - 300 CÂU TRẮC NGHIỆM TIẾNG VIỆT KỲ THI ĐÁNH GIÁ NĂNG LỰC V-ACT 2027.md",
-    "sub_questions": [],
-    "updatedAt": "2027-01-02T09:58:56.323Z"
-  },
-  {
     "id": "TV165",
     "subject": "rw",
     "nodeIds": [
