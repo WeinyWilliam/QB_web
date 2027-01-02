@@ -188,7 +188,17 @@ function finishSession(skipConfirm = false) {
   destroyQuizTimer();
 
   const items = sess.questions.map((q) => {
-    const ch = sess.checked[q.id];
+    let ch = sess.checked[q.id];
+    // In short-test mode, grade all answers ONLY when finishing!
+    if (sess.mode === 'short-test' && !ch) {
+      const graded = evaluateSingleCheck(q);
+      const status = graded || 'tle';
+      ch = { status, userAnswer: sess.draftAnswers[q.id] ?? null };
+      sess.checked[q.id] = ch;
+      if (graded) {
+        recordAttempt(q.id, status === 'correct', sess.draftAnswers[q.id]);
+      }
+    }
     const status = ch ? ch.status : 'tle';
     return {
       qid: q.id,
@@ -363,10 +373,10 @@ function renderQuizShell() {
           <div id="qz-timer-display" class="font-mono font-extrabold text-lg text-slate-900 tabular-nums leading-none ${sess.hideTimer ? 'opacity-20' : ''}"> ${sess.hideTimer ? '••:••' : formatCurrentTimerText()}
           </div>
           <div class="flex items-center gap-2 mt-1">
-            <button id="qz-pause" class="text-[11px] px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold cursor-pointer"> ${sess.paused ? ' Resume' : ' Pause'}
-            </button>
-            <button id="qz-hide-timer" class="text-[11px] px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold cursor-pointer"> ${sess.hideTimer ? 'Show' : 'Hide'}
-            </button>
+            ${sess.mode === 'practice' ? `
+              <button id="qz-pause" class="text-[11px] px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold cursor-pointer">${sess.paused ? 'Resume' : 'Pause'}</button>
+            ` : ''}
+            <button id="qz-hide-timer" class="text-[11px] px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold cursor-pointer">${sess.hideTimer ? 'Show' : 'Hide'}</button>
           </div>
         </div>
 
@@ -425,7 +435,7 @@ function renderQuizShell() {
         <div class="flex items-center gap-2 overflow-x-auto"> ${dev ? `
             <button id="qz-adj-btn" class="btn btn-outline btn-sm border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100"> Adjustment</button>
             <button id="qz-eval-btn" class="btn btn-outline btn-sm border-violet-300 bg-violet-50 text-violet-800 hover:bg-violet-100"> Evaluation</button> ` : ''}
-          <button id="qz-exp-btn" class="btn btn-outline btn-sm"> Explanation</button>
+          ${sess.mode !== 'short-test' ? `<button id="qz-exp-btn" class="btn btn-outline btn-sm">Explanation</button>` : ''}
           <button id="qz-prev" class="btn btn-outline btn-sm" ${sess.idx === 0 ? 'disabled' : ''}>Previous</button>
           <button id="qz-next" class="btn btn-dark btn-sm" ${sess.mode === 'practice' && sess.idx >= sess.questions.length - 1 ? 'disabled' : ''}>${sess.mode !== 'practice' && sess.idx >= sess.questions.length - 1 ? 'Finish' : 'Next'}</button>
         </div>
@@ -474,7 +484,8 @@ function renderRightQuestionCard(q, ch, saved, diff, isGroup, includePrompt = fa
 
 function renderSingleAnswerWidget(q, ch) {
   const draft = activeQuiz.draftAnswers[q.id];
-  const locked = !!ch;
+  const isShortTest = activeQuiz.mode === 'short-test';
+  const locked = !!ch && !isShortTest;
 
   if (q.type === 'mcq') {
     const opts = q.choice || [];
@@ -494,7 +505,9 @@ function renderSingleAnswerWidget(q, ch) {
             }
           } else if (isSelected) {
             cls += ' selected';
-            action = `<button class="btn btn-accent btn-sm ml-auto shrink-0" id="qz-check-btn">Check</button>`;
+            if (!isShortTest) {
+              action = `<button class="btn btn-accent btn-sm ml-auto shrink-0" id="qz-check-btn">Check</button>`;
+            }
           }
 
           return `
@@ -525,9 +538,9 @@ function renderSingleAnswerWidget(q, ch) {
               </div> ${locked ? `<div class="text-xs mt-2 text-slate-600">Đáp án đúng: <b>${st.answer ? 'Đúng' : 'Sai'}</b>${st.explanation ? ' — ' + fmtText(st.explanation) : ''}</div>` : ''}
             </div> `;
         }).join('')}
-        ${!locked
+        ${!isShortTest ? (!locked
           ? `<button id="qz-check-btn" class="btn btn-accent">Check</button>`
-          : `<button data-open-exp class="btn btn-dark btn-sm">Explain</button>`}
+          : `<button data-open-exp class="btn btn-dark btn-sm">Explain</button>`) : ''}
       </div> `;
   }
 
@@ -537,7 +550,7 @@ function renderSingleAnswerWidget(q, ch) {
     <div class="space-y-3">
       <div class="flex flex-wrap items-center gap-2">
         <input id="qz-short-inp" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" name="ans_${esc(q.id)}_${Date.now()}" class="inp !w-64 font-bold text-base ${locked ? (ch.status === 'correct' ? 'border-emerald-500 bg-emerald-50' : 'border-rose-500 bg-rose-50') : ''}"
-          value="${esc(draft ?? '')}" placeholder="Nhập đáp số..." ${locked ? 'disabled' : ''} /> ${!locked ? `<button id="qz-check-btn" class="btn btn-accent">Check</button>` : `<button data-open-exp class="btn btn-dark btn-sm">Explain</button>`}
+          value="${esc(draft ?? '')}" placeholder="Nhập đáp số..." ${locked ? 'disabled' : ''} /> ${!isShortTest ? (!locked ? `<button id="qz-check-btn" class="btn btn-accent">Check</button>` : `<button data-open-exp class="btn btn-dark btn-sm">Explain</button>`) : ''}
       </div> ${locked ? `<div class="text-sm font-semibold text-slate-700">Đáp án chuẩn: <span class="text-emerald-700 font-extrabold">${esc(ansText)}</span></div>` : ''}
     </div> `;
 }
@@ -545,7 +558,8 @@ function renderSingleAnswerWidget(q, ch) {
 function renderGroupSubQuestions(q, ch) {
   const subs = q.sub_questions || [];
   const dObj = activeQuiz.draftAnswers[q.id] || {};
-  const locked = !!ch;
+  const isShortTest = activeQuiz.mode === 'short-test';
+  const locked = !!ch && !isShortTest;
 
   return `
     <div class="space-y-5"> ${subs.map((sq, si) => {
@@ -592,9 +606,9 @@ function renderGroupSubQuestions(q, ch) {
           </div> `;
       }).join('')}
 
-      <div class="flex gap-2"> ${!locked
+      <div class="flex gap-2"> ${!isShortTest ? (!locked
           ? `<button id="qz-check-btn" class="btn btn-accent">Check toàn bộ câu chùm</button>`
-          : `<button data-open-exp class="btn btn-dark btn-sm">Explain</button>`}
+          : `<button data-open-exp class="btn btn-dark btn-sm">Explain</button>`) : ''}
       </div>
     </div> `;
 }
@@ -698,7 +712,11 @@ function bindQuizEvents() {
     activeQuiz = null;
     safeNavigate(back);
   };
-  $('#qz-pause').onclick = () => { sess.paused = !sess.paused; renderQuizShell(); };
+  $('#qz-pause')?.addEventListener('click', () => {
+    if (sess.mode !== 'practice') return;
+    sess.paused = !sess.paused;
+    renderQuizShell();
+  });
   $('#qz-hide-timer').onclick = () => { sess.hideTimer = !sess.hideTimer; renderQuizShell(); };
   $('#qz-finish')?.addEventListener('click', () => finishSession(false));
 
@@ -776,10 +794,10 @@ function bindQuizEvents() {
       renderQuizShell();
     };
   });
-  $('#qz-exp-btn').onclick = () => {
+  $('#qz-exp-btn')?.addEventListener('click', () => {
     sess.sidePanel = sess.sidePanel === 'explanation' ? null : 'explanation';
     renderQuizShell();
-  };
+  });
   $('#qz-info-btn').onclick = () => {
     sess.sidePanel = sess.sidePanel === 'info' ? null : 'info';
     renderQuizShell();

@@ -172,14 +172,23 @@ export function renderQuestionRush(container, rerender) {
         return;
       }
 
-      launchQuizSession({
-        title: st.title,
-        questions: chosen,
-        backHash: '#/rush',
-        mode: 'short-test',
-        totalTimeSec: st.totalTimeSec || 600,
-        meta: { subjectId: st.subjectId },
-      });
+      const mins = Math.round((st.totalTimeSec || 600) / 60);
+      confirmDialog(
+        `Bắt đầu "${st.title}"?`,
+        `Bài gồm ${chosen.length} câu hỏi, tổng thời gian ${mins} phút. Đồng hồ sẽ chạy liên tục (không thể tạm dừng), bạn chỉ chọn đáp án và sẽ xem kết quả sau khi bấm Finish.`,
+        'Bắt đầu',
+        () => {
+          launchQuizSession({
+            title: st.title,
+            questions: chosen,
+            backHash: '#/rush',
+            mode: 'short-test',
+            totalTimeSec: st.totalTimeSec || 600,
+            meta: { subjectId: st.subjectId },
+          });
+        },
+        false
+      );
     };
   });
 
