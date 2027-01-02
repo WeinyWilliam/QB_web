@@ -5,8 +5,7 @@
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
-export const esc = (s) =>
-  String(s ?? '').replace(/[&<>"]/g, (c) => ({
+export const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({
     '&': '&amp;',
     '<': '&lt;',
     '>': '&gt;',
@@ -15,11 +14,9 @@ export const esc = (s) =>
 
 export const fmtText = (t) => esc(t).replace(/\n/g, '<br>');
 
-export const uid = (prefix = '') =>
-  (prefix ? prefix + '_' : '') + Math.random().toString(36).slice(2, 10);
+export const uid = (prefix = '') => (prefix ? prefix + '_' : '') + Math.random().toString(36).slice(2, 10);
 
-export const slugify = (s) =>
-  String(s ?? '')
+export const slugify = (s) => String(s ?? '')
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -104,10 +101,8 @@ export const renderImageBlock = (imgObj, resolveSrc = (s) => s) => {
   const wStyle = `width: ${Math.min(100, Math.max(15, im.width))}%;`;
   return `
     <figure class="${cls}" style="${im.align.startsWith('float') ? wStyle : ''}">
-      <img src="${esc(src)}" alt="${esc(im.caption || 'image')}" style="${!im.align.startsWith('float') ? wStyle : 'width:100%;'}" />
-      ${im.caption ? `<figcaption class="text-xs text-slate-500 mt-1 text-center">${esc(im.caption)}</figcaption>` : ''}
-    </figure>
-  `;
+      <img src="${esc(src)}" alt="${esc(im.caption || 'image')}" style="${!im.align.startsWith('float') ? wStyle : 'width:100%;'}" /> ${im.caption ? `<figcaption class="text-xs text-slate-500 mt-1 text-center">${esc(im.caption)}</figcaption>` : ''}
+    </figure> `;
 };
 
 export const renderRichContent = (text, images = [], resolveSrc = (s) => s) => {
@@ -134,8 +129,7 @@ export const toEmbedUrl = (url) => {
 };
 
 // Compress image file to data URL for lightweight storage
-export const readImageFile = (file, maxDim = 1200, quality = 0.82) =>
-  new Promise((resolve, reject) => {
+export const readImageFile = (file, maxDim = 1200, quality = 0.82) => new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = (e) => {
       const img = new Image();
@@ -190,19 +184,27 @@ export const toast = (msg, type = 'dark') => {
   }, 3000);
 };
 
-// Modal system
+// Modal system — close ONLY via X/Cancel button or Escape key (never outside click)
+let modalEscBound = false;
 export const openModal = (html, maxWidthClass = 'max-w-lg') => {
   const root = $('#modal-root');
   root.innerHTML = `
-    <div class="bg-white rounded-2xl w-full ${maxWidthClass} max-h-[92vh] flex flex-col shadow-2xl pop-in overflow-hidden">
-      <div class="overflow-y-auto p-6 flex-1" id="modal-body">${html}</div>
-    </div>
-  `;
+    <div class="bg-white rounded-2xl w-full ${maxWidthClass} max-h-[92vh] flex flex-col shadow-2xl pop-in overflow-hidden relative">
+      <button type="button" id="modal-top-close" class="absolute top-3.5 right-4 w-8 h-8 rounded-lg text-slate-400 hover:text-slate-800 hover:bg-slate-100 flex items-center justify-center font-bold cursor-pointer z-10" title="Đóng (Esc)">✕</button>
+      <div class="overflow-y-auto p-6 pr-10 flex-1" id="modal-body">${html}</div>
+    </div> `;
   root.classList.remove('hidden');
   root.classList.add('flex');
-  root.onclick = (e) => {
-    if (e.target === root) closeModal();
-  };
+  root.onclick = null; // Prevent accidental close on backdrop click
+  $('#modal-top-close', root).onclick = closeModal;
+  if (!modalEscBound) {
+    modalEscBound = true;
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !$('#modal-root')?.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+  }
   renderMath($('#modal-body'));
   return $('#modal-body');
 };
@@ -221,8 +223,7 @@ export const confirmDialog = (title, message, okText = 'Xác nhận', onConfirm,
     <div class="flex justify-end gap-2 mt-6">
       <button class="btn btn-outline" id="cf-cancel">Hủy</button>
       <button class="btn ${danger ? 'btn-danger' : 'btn-primary'}" id="cf-ok">${esc(okText)}</button>
-    </div>
-  `, 'max-w-md');
+    </div> `, 'max-w-md');
   $('#cf-cancel', body).onclick = closeModal;
   $('#cf-ok', body).onclick = async () => {
     closeModal();
@@ -230,12 +231,21 @@ export const confirmDialog = (title, message, okText = 'Xác nhận', onConfirm,
   };
 };
 
-// Subject gradient helper
+// Subject gradient helper (supports empty icon, no color, and adjustable bg opacity)
 export const subjectBgStyle = (s) => {
+  const noColor = !!s?.noColor;
   const c1 = s?.c1 || '#0ea5e9';
   const c2 = s?.c2 || '#2563eb';
+  const op = s?.bgOpacity !== undefined ? Math.min(100, Math.max(0, Number(s.bgOpacity))) : 60;
+  const alphaHex = Math.round((op / 100) * 255).toString(16).padStart(2, '0');
   if (s?.bg) {
-    return `background: linear-gradient(135deg, ${c1}d9, ${c2}d9), url('${s.bg}') center/cover no-repeat;`;
+    if (noColor) {
+      return `background: linear-gradient(rgba(15,23,42,${(op / 100).toFixed(2)}), rgba(15,23,42,${(op / 100).toFixed(2)})), url('${s.bg}') center/cover no-repeat;`;
+    }
+    return `background: linear-gradient(135deg, ${c1}${alphaHex}, ${c2}${alphaHex}), url('${s.bg}') center/cover no-repeat;`;
+  }
+  if (noColor) {
+    return `background: #334155;`;
   }
   return `background: linear-gradient(135deg, ${c1}, ${c2});`;
 };

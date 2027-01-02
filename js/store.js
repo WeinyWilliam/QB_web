@@ -6,12 +6,14 @@ import { DEFAULT_CONFIG, DEFAULT_USER_STATE, DEFAULT_DIFFICULTIES, DEFAULT_SUBJE
 import { uid, toast, slugify } from './utils.js';
 
 const CFG_KEY = 'qb_gh_cfg';
+const LOCAL_DEV_KEY = 'qb_local_dev_enabled';
 const LOCAL_CONFIG_KEY = 'qb_local_config';
 const LOCAL_QUESTIONS_KEY = 'qb_local_questions';
 const LOCAL_USER_KEY = 'qb_local_user_state';
 
 export const state = {
   gh: { repo: '', branch: 'main', token: '' },
+  localDev: localStorage.getItem(LOCAL_DEV_KEY) === '1',
   config: structuredClone(DEFAULT_CONFIG),
   questions: [],
   user: structuredClone(DEFAULT_USER_STATE),
@@ -52,8 +54,15 @@ function initGhConfig() {
 }
 initGhConfig();
 
-export const isDevMode = () => !!(state.gh.token && state.gh.repo);
-export const isConnectedGitHub = () => !!(state.gh.token && state.gh.repo);
+export const isGitHubMode = () => !!(state.gh.token && state.gh.repo);
+export const isLocalDevMode = () => !!state.localDev;
+export const isDevMode = () => isGitHubMode() || isLocalDevMode();
+export const isConnectedGitHub = () => isGitHubMode();
+
+export function setLocalDevMode(enabled) {
+  state.localDev = !!enabled;
+  localStorage.setItem(LOCAL_DEV_KEY, state.localDev ? '1' : '0');
+}
 
 export function saveGhConfig(next) {
   state.gh = {
@@ -262,7 +271,7 @@ async function fetchStaticJson(path) {
 
 export async function loadAllData() {
   try {
-    if (isDevMode()) {
+    if (isGitHubMode()) {
       const [cfgRes, qRes, uRes] = await Promise.all([
         ghGetJson('data/config.json'),
         ghGetJson('data/questions.json'),
@@ -271,6 +280,18 @@ export async function loadAllData() {
       state.config = normalizeConfig(cfgRes?.data);
       state.questions = Array.isArray(qRes?.data) ? qRes.data.map(normalizeQuestion) : [];
       state.user = normalizeUserState(uRes?.data);
+    } else if (isLocalDevMode()) {
+      const localCfg = JSON.parse(localStorage.getItem(LOCAL_CONFIG_KEY) || 'null');
+      const localQs = JSON.parse(localStorage.getItem(LOCAL_QUESTIONS_KEY) || 'null');
+      const localU = JSON.parse(localStorage.getItem(LOCAL_USER_KEY) || 'null');
+      const [cfg, qs, u] = await Promise.all([
+        localCfg ? Promise.resolve(localCfg) : fetchStaticJson('data/config.json').catch(() => null),
+        localQs ? Promise.resolve(localQs) : fetchStaticJson('data/questions.json').catch(() => null),
+        localU ? Promise.resolve(localU) : fetchStaticJson('data/user-state.json').catch(() => null),
+      ]);
+      state.config = normalizeConfig(cfg);
+      state.questions = (Array.isArray(qs) ? qs : []).map(normalizeQuestion);
+      state.user = normalizeUserState(u);
     } else {
       const [cfg, qs, u] = await Promise.all([
         fetchStaticJson('data/config.json').catch(() => null),
@@ -294,15 +315,19 @@ export async function loadAllData() {
 
 // Persist helpers
 export async function saveConfig(commitMsg = 'Update config') {
-  localStorage.setItem(LOCAL_CONFIG_KEY, JSON.stringify(state.config));
   if (!isDevMode()) {
-    toast('Hãy đăng nhập Dev mode để lưu lên GitHub.', 'warn');
+    toast('Hãy bật Local dev hoặc đăng nhập GitHub để lưu.', 'warn');
     return false;
+  }
+  localStorage.setItem(LOCAL_CONFIG_KEY, JSON.stringify(state.config));
+  if (!isGitHubMode()) {
+    toast('Đã lưu cục bộ (Local dev)', 'success');
+    return true;
   }
   try {
     toast('Đang lưu cấu hình lên GitHub...');
     await ghPutJson('data/config.json', state.config, commitMsg);
-    toast('Đã lưu cấu hình lên GitHub ✓', 'success');
+    toast('Đã lưu cấu hình lên GitHub', 'success');
     return true;
   } catch (e) {
     toast('Lỗi lưu config: ' + e.message, 'error');
@@ -311,15 +336,23 @@ export async function saveConfig(commitMsg = 'Update config') {
 }
 
 export async function saveQuestions(commitMsg = 'Update questions') {
-  localStorage.setItem(LOCAL_QUESTIONS_KEY, JSON.stringify(state.questions));
   if (!isDevMode()) {
-    toast('Hãy đăng nhập Dev mode để lưu lên GitHub.', 'warn');
+    toast('Hãy bật Local dev hoặc đăng nhập GitHub để lưu.', 'warn');
     return false;
+  }
+  try {
+    localStorage.setItem(LOCAL_QUESTIONS_KEY, JSON.stringify(state.questions));
+  } catch (e) {
+    toast('Dung lượng localStorage đầy, hãy kết nối GitHub để lưu ảnh.', 'warn');
+  }
+  if (!isGitHubMode()) {
+    toast('Đã lưu câu hỏi cục bộ (Local dev)', 'success');
+    return true;
   }
   try {
     toast('Đang lưu ngân hàng câu hỏi lên GitHub...');
     await ghPutJson('data/questions.json', state.questions, commitMsg);
-    toast('Đã lưu câu hỏi lên GitHub ✓', 'success');
+    toast('Đã lưu câu hỏi lên GitHub', 'success');
     return true;
   } catch (e) {
     toast('Lỗi lưu câu hỏi: ' + e.message, 'error');
@@ -330,10 +363,14 @@ export async function saveQuestions(commitMsg = 'Update questions') {
 export async function saveUserState(silent = true) {
   if (!isDevMode()) return false;
   localStorage.setItem(LOCAL_USER_KEY, JSON.stringify(state.user));
+  if (!isGitHubMode()) {
+    if (!silent) toast('Đã lưu tiến độ cục bộ (Local dev)', 'success');
+    return true;
+  }
   try {
     if (!silent) toast('Đang đồng bộ tiến độ...');
     await ghPutJson('data/user-state.json', state.user, 'Update dev user progress');
-    if (!silent) toast('Đã lưu tiến độ ✓', 'success');
+    if (!silent) toast('Đã lưu tiến độ', 'success');
     return true;
   } catch (e) {
     if (!silent) toast('Lỗi lưu tiến độ: ' + e.message, 'error');
@@ -356,21 +393,25 @@ export async function recordUpdate(type, payload) {
   }
 }
 
-// Resolve image src (supports cached zip dataURLs, data URLs, absolute URLs, relative GitHub paths)
+// Resolve image src (supports cached zip dataURLs, normalized slashes, data URLs, URLs, relative GitHub paths)
 export function resolveImageSrc(src) {
   if (!src) return '';
   if (src.startsWith('data:') || src.startsWith('http://') || src.startsWith('https://') || src.startsWith('blob:')) {
     return src;
   }
+  const normalized = src.replace(/\\/g, '/').replace(/^\.\//, '');
   if (state.imageCache[src]) return state.imageCache[src];
-  // If hosted locally or on GitHub Pages, relative path works directly
-  return src;
+  if (state.imageCache[normalized]) return state.imageCache[normalized];
+  const base = normalized.split('/').pop();
+  if (base && state.imageCache[base]) return state.imageCache[base];
+  if (base && state.imageCache[`images/${base}`]) return state.imageCache[`images/${base}`];
+  return normalized;
 }
 
-// Upload dataURL image to assets/images/ folder if Dev mode
+// Upload dataURL image to assets/images/ folder if connected to GitHub; keep dataURL in Local dev
 export async function uploadImageAsset(dataUrl, hint = 'img') {
   if (!dataUrl || !dataUrl.startsWith('data:')) return dataUrl;
-  if (!isDevMode()) return dataUrl;
+  if (!isGitHubMode()) return dataUrl;
   const ext = dataUrl.includes('image/png') ? 'png' : 'jpg';
   const path = `assets/images/${slugify(hint)}-${uid()}.` + ext;
   try {
@@ -383,18 +424,23 @@ export async function uploadImageAsset(dataUrl, hint = 'img') {
 }
 
 // Lookup helpers
-export const getSubject = (id) =>
-  state.config.subjects.find((s) => s.id === id) || state.config.subjects[0] || DEFAULT_SUBJECTS[0];
+export const getSubject = (id) => state.config.subjects.find((s) => s.id === id) || state.config.subjects[0] || DEFAULT_SUBJECTS[0];
 
-export const getDifficulty = (id) =>
-  state.config.difficulties.find((d) => d.id === id) ||
+export const getDifficulty = (id) => state.config.difficulties.find((d) => d.id === id) ||
   state.config.difficulties.find((d) => d.id === 'unknown') ||
   DEFAULT_DIFFICULTIES[4];
 
 export const getNode = (id) => state.config.nodes.find((n) => n.id === id);
 
-export const getChildNodes = (subjectId, parentId = '') =>
-  state.config.nodes.filter((n) => n.subjectId === subjectId && (n.parentId || '') === (parentId || ''));
+export const getChildNodes = (subjectId, parentId = '') => state.config.nodes.filter((n) => n.subjectId === subjectId && (n.parentId || '') === (parentId || ''));
+
+// Root "Bài" (Lesson) nodes only — parent containers, questions cannot be assigned directly to these
+export const getLessonNodes = (subjectId = '') =>
+  state.config.nodes.filter((n) => !n.parentId && (!subjectId || n.subjectId === subjectId));
+
+// Assignable "Chủ đề" (Topic) / sub-branch nodes only — excludes root "Bài" nodes!
+export const getAssignableTopics = (subjectId = '') =>
+  state.config.nodes.filter((n) => !!n.parentId && (!subjectId || n.subjectId === subjectId));
 
 // Returns nodeId plus all descendant nodeIds
 export function getNodeWithDescendants(nodeId) {
@@ -470,7 +516,7 @@ export function toggleSavedQuestion(qid) {
     toast('Đã bỏ lưu câu hỏi');
   } else {
     state.user.saved.push(qid);
-    toast('Đã lưu câu hỏi ★', 'success');
+    toast('Đã lưu câu hỏi ', 'success');
   }
   saveUserState(true);
   return idx < 0;
@@ -539,7 +585,7 @@ export function startTimer() {
     notifyTimer();
     if (state.timer.remainingSec === 0) {
       stopTimer(true);
-      toast(`⏰ Hết giờ học: ${state.timer.label || 'Timer'}!`, 'success');
+      toast(` Hết giờ học: ${state.timer.label || 'Timer'}!`, 'success');
     }
   }, 1000);
   notifyTimer();

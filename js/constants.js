@@ -31,17 +31,17 @@ export const DEFAULT_DIFFICULTIES = [
 ];
 
 export const DEFAULT_SUBJECTS = [
-  { id: 'toan', n: 'Toán', e: '📐', c1: '#0ea5e9', c2: '#2563eb', bg: '' },
-  { id: 'li', n: 'Vật lí', e: '⚡', c1: '#f59e0b', c2: '#ea580c', bg: '' },
-  { id: 'hoa', n: 'Hoá học', e: '🧪', c1: '#10b981', c2: '#0d9488', bg: '' },
-  { id: 'rw', n: 'Reading & Writing', e: '📖', c1: '#ec4899', c2: '#a855f7', bg: '' },
+  { id: 'toan', n: 'Toán', e: '', c1: '#0ea5e9', c2: '#2563eb', bg: '' },
+  { id: 'li', n: 'Vật lí', e: '', c1: '#f59e0b', c2: '#ea580c', bg: '' },
+  { id: 'hoa', n: 'Hoá học', e: '', c1: '#10b981', c2: '#0d9488', bg: '' },
+  { id: 'rw', n: 'Reading & Writing', e: '', c1: '#ec4899', c2: '#a855f7', bg: '' },
 ];
 
 export const RUSH_PACES = [
-  { id: 'relaxed', label: 'Relaxed', desc: '1.5× thời gian mỗi câu', mult: 1.5, icon: '🏖️' },
-  { id: 'steady', label: 'Steady', desc: '1.25× thời gian mỗi câu', mult: 1.25, icon: '☕' },
-  { id: 'standard', label: 'Standard', desc: 'Thời gian chuẩn theo độ khó', mult: 1.0, icon: '⚡', recommended: true },
-  { id: 'blitz', label: 'Blitz', desc: '0.8× thời gian mỗi câu', mult: 0.8, icon: '🔥' },
+  { id: 'relaxed', label: 'Relaxed', desc: '1.5× thời gian mỗi câu', mult: 1.5, icon: '' },
+  { id: 'steady', label: 'Steady', desc: '1.25× thời gian mỗi câu', mult: 1.25, icon: '' },
+  { id: 'standard', label: 'Standard', desc: 'Thời gian chuẩn theo độ khó', mult: 1.0, icon: '', recommended: true },
+  { id: 'blitz', label: 'Blitz', desc: '0.8× thời gian mỗi câu', mult: 0.8, icon: '' },
 ];
 
 export const FORMULA_SNIPPETS = [

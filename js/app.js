@@ -1,5 +1,6 @@
 // ==========================================================
 // Main Entry & Hash Router for QB Web
+// Fixes scroll reset: only scrolls to top when route changes!
 // ==========================================================
 
 import { state, loadAllData, getNode, getNodeWithDescendants, getSubject, subscribeTimer } from './store.js';
@@ -13,8 +14,10 @@ import { renderQuestionManager } from './views/question-manager.js';
 import { renderPackImporter } from './views/pack-importer.js';
 import { launchQuizSession, destroyQuizTimer } from './views/quiz-engine.js';
 import { renderFullLengthTests } from './views/full-length-tests.js';
-import { renderQuestionRush } from './views/question-rush.js';
+import { renderQuestionRush, renderRushSessionReview } from './views/question-rush.js';
 import { renderSavedAndMistakes } from './views/saved-mistakes.js';
+
+let lastHash = null;
 
 // Keep sidebar mini timer updated on every view
 subscribeTimer((t) => {
@@ -30,27 +33,34 @@ subscribeTimer((t) => {
 function renderShell(activeKey, renderMainFn) {
   destroyQuizTimer();
   const root = $('#app');
+  const keepScroll = lastHash === location.hash;
+  const savedY = keepScroll ? window.scrollY : 0;
+
   root.innerHTML = `
     ${renderSidebar(activeKey)}
     <div class="flex-1 flex flex-col min-w-0 min-h-screen">
       <!-- Mobile top bar -->
       <header class="lg:hidden sticky top-0 z-30 h-14 bg-white border-b border-slate-200 px-4 flex items-center justify-between">
-        <button id="mobile-menu-btn" class="text-slate-700 text-xl font-bold cursor-pointer">☰</button>
+        <button id="mobile-menu-btn" aria-label="Mở menu" class="w-9 h-9 rounded-lg hover:bg-slate-100 text-slate-800 flex items-center justify-center cursor-pointer">
+          <span class="text-xl leading-none font-bold">&#9776;</span>
+        </button>
         <a href="#/" class="font-extrabold text-slate-900 no-underline">QB Web</a>
-        <div class="w-6"></div>
+        <div class="w-9"></div>
       </header>
       <main id="main-content" class="flex-1 p-5 md:p-8 min-w-0"></main>
-    </div>
-  `;
+    </div> `;
 
-  bindSidebarEvents(() => router());
+  bindSidebarEvents(() => router(true));
   $('#mobile-menu-btn')?.addEventListener('click', () => {
     $('#sidebar')?.classList.add('open');
     $('#sidebar-backdrop')?.classList.remove('hidden');
   });
 
   const main = $('#main-content');
-  renderMainFn(main, () => router());
+  renderMainFn(main, () => router(true));
+  if (keepScroll) {
+    window.scrollTo({ top: savedY, behavior: 'instant' });
+  }
 }
 
 function handleQuizRoute(parts) {
@@ -122,13 +132,18 @@ function handleQuizRoute(parts) {
   }
 }
 
-function router() {
-  const hash = location.hash.replace(/^#\/?/, '');
+function router(isRerender = false) {
+  const curHash = location.hash;
+  const hashChanged = curHash !== lastHash;
+  if (!isRerender && hashChanged) {
+    window.scrollTo(0, 0);
+  }
+  const hash = curHash.replace(/^#\/?/, '');
   const parts = hash ? hash.split('/') : [];
   const head = parts[0] || '';
-  window.scrollTo(0, 0);
 
   if (head === 'quiz') {
+    lastHash = curHash;
     handleQuizRoute(parts);
     return;
   }
@@ -158,7 +173,11 @@ function router() {
       renderShell('full-tests', (el, re) => renderFullLengthTests(el, re));
       break;
     case 'rush':
-      renderShell('rush', (el, re) => renderQuestionRush(el, re));
+      if (parts[1] === 'review' && parts[2]) {
+        renderShell('rush', (el, re) => renderRushSessionReview(el, parts[2], re));
+      } else {
+        renderShell('rush', (el, re) => renderQuestionRush(el, re));
+      }
       break;
     case 'saved':
       renderShell('saved', (el, re) => renderSavedAndMistakes(el, re));
@@ -166,17 +185,16 @@ function router() {
     default:
       renderShell('home', (el, re) => renderHome(el, re));
   }
+  lastHash = curHash;
 }
 
-window.addEventListener('hashchange', router);
+window.addEventListener('hashchange', () => router(false));
 
 (async () => {
   $('#app').innerHTML = `
     <div class="flex-1 flex flex-col items-center justify-center min-h-screen text-slate-500 gap-3">
-      <div class="text-4xl animate-bounce">☁️</div>
       <div class="font-semibold text-sm">Đang tải dữ liệu QB Web...</div>
-    </div>
-  `;
+    </div> `;
   await loadAllData();
-  router();
+  router(false);
 })();
