@@ -2,95 +2,54 @@
   {
     "id": "Q_DEMO_1",
     "subject": "toan",
-    "nodeIds": [
-      "nd_lin"
-    ],
+    "nodeIds": ["nd_lin"],
     "type": "mcq",
     "difficulty": "nb",
     "prompt": "Giải phương trình bậc nhất sau: $$2x + 6 = 14$$ Giá trị của $x$ là bao nhiêu?",
     "prompt_images": [],
-    "choice": [
-      "$x = 2$",
-      "$x = 3$",
-      "$x = 4$",
-      "$x = 5$"
-    ],
+    "choice": ["$x = 2$", "$x = 3$", "$x = 4$", "$x = 5$"],
     "answer": 2,
     "explanation": "Ta có $2x = 14 - 6 = 8 \\Rightarrow x = 4$.",
     "explanation_images": [],
-    "credit": "QB Web Sample",
-    "sub_questions": [],
-    "updatedAt": "2027-01-01T15:02:58.591Z"
+    "credit": "QB Web Sample"
   },
   {
     "id": "Q_DEMO_2",
     "subject": "toan",
-    "nodeIds": [
-      "nd_quad"
-    ],
+    "nodeIds": ["nd_quad"],
     "type": "tf",
     "difficulty": "th",
     "prompt": "Xét phương trình $x^2 - 5x + 6 = 0$. Các khẳng định sau đúng hay sai?",
     "prompt_images": [],
     "choice": [
-      {
-        "key": "a",
-        "text": "Biệt thức $\\Delta = 1$.",
-        "answer": true,
-        "explanation": "$\\Delta = (-5)^2 - 4(1)(6) = 1$."
-      },
-      {
-        "key": "b",
-        "text": "Phương trình vô nghiệm.",
-        "answer": false,
-        "explanation": "Vì $\\Delta > 0$ nên phương trình có 2 nghiệm phân biệt."
-      },
-      {
-        "key": "c",
-        "text": "Tổng hai nghiệm bằng $5$.",
-        "answer": true,
-        "explanation": "Theo Vi-ét: $x_1 + x_2 = 5$."
-      },
-      {
-        "key": "d",
-        "text": "Tích hai nghiệm bằng $-6$.",
-        "answer": false,
-        "explanation": "Theo Vi-ét: $x_1 x_2 = 6$."
-      }
+      { "key": "a", "text": "Biệt thức $\\Delta = 1$.", "answer": true, "explanation": "$\\Delta = (-5)^2 - 4(1)(6) = 1$." },
+      { "key": "b", "text": "Phương trình vô nghiệm.", "answer": false, "explanation": "Vì $\\Delta > 0$ nên phương trình có 2 nghiệm phân biệt." },
+      { "key": "c", "text": "Tổng hai nghiệm bằng $5$.", "answer": true, "explanation": "Theo Vi-ét: $x_1 + x_2 = 5$." },
+      { "key": "d", "text": "Tích hai nghiệm bằng $-6$.", "answer": false, "explanation": "Theo Vi-ét: $x_1 x_2 = 6$." }
     ],
     "answer": null,
     "explanation": "Áp dụng công thức biệt thức $\\Delta = b^2 - 4ac$ và hệ thức Vi-ét.",
     "explanation_images": [],
-    "credit": "QB Web Sample",
-    "sub_questions": [],
-    "updatedAt": "2027-01-01T15:02:58.591Z"
+    "credit": "QB Web Sample"
   },
   {
     "id": "Q_DEMO_3",
     "subject": "toan",
-    "nodeIds": [
-      "nd_lin"
-    ],
+    "nodeIds": ["nd_lin"],
     "type": "short",
     "difficulty": "vd",
     "prompt": "Tính giá trị biểu thức $A = \\frac{3^2 + 4^2}{5}$.",
     "prompt_images": [],
     "choice": [],
-    "answer": [
-      "5"
-    ],
+    "answer": ["5"],
     "explanation": "$3^2 + 4^2 = 9 + 16 = 25 \\Rightarrow A = 25/5 = 5$.",
     "explanation_images": [],
-    "credit": "QB Web Sample",
-    "sub_questions": [],
-    "updatedAt": "2027-01-01T15:02:58.591Z"
+    "credit": "QB Web Sample"
   },
   {
     "id": "Q_DEMO_4",
     "subject": "rw",
-    "nodeIds": [
-      "nd_wic"
-    ],
+    "nodeIds": ["nd_wic"],
     "type": "group",
     "difficulty": "vdc",
     "prompt": "Text 1\n\nVisitors to Chicago's Shedd Aquarium can encounter many forms of marine life native to the Great Lakes, including the largest fish species indigenous to these waterways: the lake sturgeon.\n\nText 2\n\nLake sturgeons, despite a period of ongoing threats of population loss, are not classified as endangered today thanks to successful conservation efforts.",
@@ -106,15 +65,9 @@
         "type": "mcq",
         "prompt": "Both texts discuss which species?",
         "prompt_images": [],
-        "choice": [
-          "Great Lakes trout",
-          "Lake sturgeon",
-          "Salmon",
-          "Bass"
-        ],
+        "choice": ["Great Lakes trout", "Lake sturgeon", "Salmon", "Bass"],
         "answer": 1,
-        "explanation": "Cả hai đoạn đều nói về lake sturgeon.",
-        "explanation_images": []
+        "explanation": "Cả hai đoạn đều nói về lake sturgeon."
       },
       {
         "id": "SQ_DEMO_2",
@@ -122,196 +75,9 @@
         "prompt": "How many texts are provided above? (Enter a number)",
         "prompt_images": [],
         "choice": [],
-        "answer": [
-          "2"
-        ],
-        "explanation": "Có 2 đoạn: Text 1 và Text 2.",
-        "explanation_images": []
+        "answer": ["2"],
+        "explanation": "Có 2 đoạn: Text 1 và Text 2."
       }
-    ],
-    "updatedAt": "2027-01-01T15:02:58.591Z"
-  },
-  {
-    "id": "SMP_MCQ_1",
-    "subject": "toan",
-    "nodeIds": [
-      "nd_lin"
-    ],
-    "type": "mcq",
-    "difficulty": "nb",
-    "prompt": "Câu hỏi mẫu dạng Trắc nghiệm 4 phương án có kèm hình ảnh bên dưới. Giá trị của $2^3 + 2$ là:",
-    "prompt_images": [
-      {
-        "id": "img_f6q6pptf",
-        "src": "images/Check-1.png",
-        "caption": "Ảnh kiểm tra (Check-1.png)",
-        "width": 55,
-        "align": "center",
-        "position": "after"
-      }
-    ],
-    "choice": [
-      "8",
-      "10",
-      "12",
-      "14"
-    ],
-    "answer": 0,
-    "explanation": "Ta có $2^3 = 8$, suy ra $8 + 2 = 10$.",
-    "explanation_images": [],
-    "credit": "Sample.zip",
-    "sub_questions": [],
-    "updatedAt": "2027-01-01T15:25:03.622Z"
-  },
-  {
-    "id": "SMP_TF_1",
-    "subject": "toan",
-    "nodeIds": [],
-    "type": "tf",
-    "difficulty": "th",
-    "prompt": "Câu hỏi mẫu dạng Đúng / Sai. Xét hàm số $f(x) = x^2$:",
-    "prompt_images": [],
-    "choice": [
-      {
-        "key": "a",
-        "text": "$f(2) = 4$.",
-        "answer": true,
-        "explanation": "$2^2 = 4$."
-      },
-      {
-        "key": "b",
-        "text": "$f(-2) = -4$.",
-        "answer": false,
-        "explanation": "$(-2)^2 = 4$."
-      },
-      {
-        "key": "c",
-        "text": "Hàm số đồng biến trên $(0; +\\infty)$.",
-        "answer": true,
-        "explanation": "Đạo hàm $f'(x)=2x>0$ với $x>0$."
-      },
-      {
-        "key": "d",
-        "text": "Đồ thị đi qua gốc tọa độ $O(0;0)$.",
-        "answer": true,
-        "explanation": "$f(0)=0$."
-      }
-    ],
-    "answer": null,
-    "explanation": "Lời giải tổng quát có thể chèn ảnh như bên dưới.",
-    "explanation_images": [
-      {
-        "id": "img_256j4kuy",
-        "src": "images/Check-1.png",
-        "caption": "",
-        "width": 45,
-        "align": "left",
-        "position": "after"
-      }
-    ],
-    "credit": "Sample.zip",
-    "sub_questions": [],
-    "updatedAt": "2027-01-01T15:13:12.818Z"
-  },
-  {
-    "id": "SMP_SHORT_1",
-    "subject": "toan",
-    "nodeIds": [],
-    "type": "short",
-    "difficulty": "vd",
-    "prompt": "Câu hỏi mẫu dạng Điền số. Tìm nghiệm dương của phương trình $x^2 - 16 = 0$.",
-    "prompt_images": [
-      {
-        "id": "img_wmx73mzq",
-        "src": "images/Check-1.png",
-        "caption": "",
-        "width": 40,
-        "align": "right",
-        "position": "before"
-      }
-    ],
-    "choice": [],
-    "answer": [
-      "4"
-    ],
-    "explanation": "$x^2 = 16 \\Rightarrow x = 4$ (vì $x > 0$).",
-    "explanation_images": [],
-    "credit": "Sample.zip",
-    "sub_questions": [],
-    "updatedAt": "2027-01-01T15:13:12.818Z"
-  },
-  {
-    "id": "SMP_GROUP_1",
-    "subject": "toan",
-    "nodeIds": [],
-    "type": "group",
-    "difficulty": "vdc",
-    "prompt": "Đoạn văn dùng chung cho Câu hỏi chùm (Group Question).\n\nHình ảnh Check-1.png được hiển thị bên khung trái để học sinh vừa đọc vừa trả lời nhiều câu hỏi nhỏ thuộc cả 3 dạng (4 phương án, Đúng/Sai, Điền số) ở khung phải.",
-    "prompt_images": [
-      {
-        "id": "img_fd4t7vt4",
-        "src": "images/Check-1.png",
-        "caption": "",
-        "width": 60,
-        "align": "center",
-        "position": "after"
-      }
-    ],
-    "choice": [],
-    "answer": null,
-    "explanation": "Lời giải chung cho cả câu hỏi chùm.",
-    "explanation_images": [],
-    "credit": "Sample.zip",
-    "sub_questions": [
-      {
-        "id": "SMP_GROUP_1_A",
-        "type": "mcq",
-        "prompt": "Ý 1 (Trắc nghiệm 4 phương án): $3 \\times 3$ bằng:",
-        "prompt_images": [],
-        "choice": [
-          "6",
-          "9",
-          "12",
-          "15"
-        ],
-        "answer": 1,
-        "explanation": "$3 \\times 3 = 9$.",
-        "explanation_images": []
-      },
-      {
-        "id": "SMP_GROUP_1_B",
-        "type": "tf",
-        "prompt": "Ý 2 (Đúng/Sai): Đánh giá các phát biểu sau:",
-        "prompt_images": [],
-        "choice": [
-          {
-            "key": "a",
-            "text": "Câu hỏi chùm có thể chứa câu hỏi 4 phương án.",
-            "answer": true
-          },
-          {
-            "key": "b",
-            "text": "Câu hỏi chùm không thể chứa câu điền số.",
-            "answer": false
-          }
-        ],
-        "answer": null,
-        "explanation": "",
-        "explanation_images": []
-      },
-      {
-        "id": "SMP_GROUP_1_C",
-        "type": "short",
-        "prompt": "Ý 3 (Điền số): Có bao nhiêu ý con trong câu hỏi chùm này?",
-        "prompt_images": [],
-        "choice": [],
-        "answer": [
-          "3"
-        ],
-        "explanation": "Có 3 ý con.",
-        "explanation_images": []
-      }
-    ],
-    "updatedAt": "2027-01-01T15:13:12.819Z"
+    ]
   }
 ]
