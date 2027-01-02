@@ -7902,29 +7902,6 @@
     "updatedAt": "2027-01-02T10:16:15.390Z"
   },
   {
-    "id": "TV116",
-    "subject": "rw",
-    "nodeIds": [
-      "nd_wic"
-    ],
-    "type": "mcq",
-    "difficulty": "unknown",
-    "prompt": "_Nếu có đi vòng quả đất tròn Người mong con mỏi mòn chắc không ai ngoài mẹ Cái vòng tay mở ra từ tấm bé Cứ rộng dần theo con trẻ lớn lên_ ( _Ngày xưa có mẹ_ – Thanh Nguyên) Hình ảnh “ _cái vòng tay_ ” trong đoạn thơ có nghĩa là gì?",
-    "prompt_images": [],
-    "choice": [
-      "Sự che chở, bảo vệ.",
-      "Sự nâng niu, chiều chuộng.",
-      "Sự phụ thuộc.",
-      "Sự gắn bó, chia sẻ. #"
-    ],
-    "answer": 0,
-    "explanation": "Hình ảnh “ _cái vòng tay_ ” trong câu thơ “ _Cái vòng tay mở ra từ tấm bé_ ” gợi đến vòng tay ẵm bồng, vòng tay đón đứa trẻ trong những bước chập chững đầu tiên. Vì vậy, hình ảnh “cái vòng tay” thể hiện sự chăm sóc, yêu thương của mẹ dành cho con. Đặt trong cả đoạn thơ, hình ảnh này còn gợi đến sự chăm sóc, che chở, sẵn sàng đón con vào lòng, đem đến cho con sự vững tâm, tin tưởng. Do đó, xét các phương án, phương án A là phương án gần nhất. **Chọn A.",
-    "explanation_images": [],
-    "credit": "ĐÁP ÁN - 300 CÂU TRẮC NGHIỆM TIẾNG VIỆT KỲ THI ĐÁNH GIÁ NĂNG LỰC V-ACT 2027.md",
-    "sub_questions": [],
-    "updatedAt": "2027-01-02T10:16:15.390Z"
-  },
-  {
     "id": "TV117",
     "subject": "rw",
     "nodeIds": [
