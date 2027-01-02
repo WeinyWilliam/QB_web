@@ -1,26 +1,5 @@
 [
   {
-    "id": "Q_DEMO_1",
-    "subject": "toan",
-    "nodeIds": [],
-    "type": "mcq",
-    "difficulty": "nb",
-    "prompt": "Giải phương trình bậc nhất sau: $$2x + 6 = 14$$ Giá trị của $x$ là bao nhiêu?",
-    "prompt_images": [],
-    "choice": [
-      "$x = 2$",
-      "$x = 3$",
-      "$x = 4$",
-      "$x = 5$"
-    ],
-    "answer": 2,
-    "explanation": "Ta có $2x = 14 - 6 = 8 \\Rightarrow x = 4$.",
-    "explanation_images": [],
-    "credit": "QB Web Sample",
-    "sub_questions": [],
-    "updatedAt": "2027-01-02T07:07:40.298Z"
-  },
-  {
     "id": "Q_DEMO_2",
     "subject": "toan",
     "nodeIds": [],
