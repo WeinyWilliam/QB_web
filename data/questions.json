@@ -130,5 +130,2146 @@
       }
     ],
     "updatedAt": "2027-01-02T07:07:40.298Z"
+  },
+  {
+    "id": "Logic1",
+    "subject": "toan",
+    "nodeIds": [
+      "ND_shrcjucq"
+    ],
+    "type": "group",
+    "difficulty": "vd",
+    "prompt": "Trong một cuộc thi Olympic, năm giải thưởng cao nhất được trao cho các học sinh M, N, P, Q, R. Dưới đây là các thông tin của buổi trao giải:\n– N hoặc Q được giải tư;\n– R được giải cao hơn M;\n– P không được giải ba.",
+    "prompt_images": [],
+    "choice": [],
+    "answer": null,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "MH2018-2025",
+    "sub_questions": [
+      {
+        "id": "Logic1_A",
+        "type": "mcq",
+        "prompt": "Danh sách nào dưới đây có thể là thứ tự các học sinh đạt giải, từ giải nhất đến giải năm?",
+        "prompt_images": [],
+        "choice": [
+          "M, P, N, Q, R",
+          "P, R, N, M, Q",
+          "N, P, R, Q, M",
+          "R, Q, P, N, M"
+        ],
+        "answer": 2,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic1_B",
+        "type": "mcq",
+        "prompt": "Nếu Q đạt giải năm thì M sẽ đạt giải nào?",
+        "prompt_images": [],
+        "choice": [
+          "Giải nhất",
+          "Giải nhì",
+          "Giải ba",
+          "Giải tư"
+        ],
+        "answer": 2,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic1_C",
+        "type": "mcq",
+        "prompt": "Nếu M đạt giải nhì thì phát biểu nào sau đây có thể sai?",
+        "prompt_images": [],
+        "choice": [
+          "N không đạt giải ba",
+          "P không đạt giải tư",
+          "Q không được giải nhất",
+          "R không được giải ba"
+        ],
+        "answer": 0,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic1_D",
+        "type": "mcq",
+        "prompt": "Nếu P đạt giải cao hơn N đúng 2 bậc thì phát biểu nào sau đây nêu đầy đủ và chính xác danh sách các học sinh có thể đạt giải nhì?",
+        "prompt_images": [],
+        "choice": [
+          "P",
+          "M, R",
+          "P, R",
+          "M, P, R"
+        ],
+        "answer": 2,
+        "explanation": "",
+        "explanation_images": []
+      }
+    ],
+    "updatedAt": "2027-01-02T07:24:33.169Z"
+  },
+  {
+    "id": "Logic2",
+    "subject": "toan",
+    "nodeIds": [
+      "ND_shrcjucq"
+    ],
+    "type": "group",
+    "difficulty": "vd",
+    "prompt": "Nhân dịp tổ chức buổi lễ 20/11, đội văn nghệ của trường định sẽ biểu diễn 5 tiết mục là: đơn ca nam, đơn ca nữ, song ca nam nữ, tốp ca học sinh và tốp ca giáo viên. Thứ tự các tiết mục tuân theo các ràng buộc sau đây:\n- Song ca nam nữ phải được biểu diễn trước đơn ca nữ.\n- Tốp ca học sinh phải được biểu diễn trước tốp ca giáo viên.\n- Đơn ca nam và tốp ca học sinh phải được biểu diễn liền kề nhau.",
+    "prompt_images": [],
+    "choice": [],
+    "answer": null,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "MH2026",
+    "sub_questions": [
+      {
+        "id": "Logic2_A",
+        "type": "mcq",
+        "prompt": "Có bao nhiêu tiết mục có thể biểu diễn ở vị trí thứ hai?",
+        "prompt_images": [],
+        "choice": [
+          "năm",
+          "bốn",
+          "ba",
+          "hai"
+        ],
+        "answer": 2,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic2_B",
+        "type": "mcq",
+        "prompt": "Nếu tốp ca giáo viên được biểu diễn trước đơn ca nữ thì điều nào sau đây không thể đúng?",
+        "prompt_images": [],
+        "choice": [
+          "Đơn ca nam được biểu diễn ở vị trí thứ hai",
+          "Đơn ca nữ được biểu diễn ở vị trí thứ tư",
+          "Song ca nam nữ được biểu diễn đầu tiên",
+          "Tốp ca học sinh được biểu diễn đầu tiên"
+        ],
+        "answer": 1,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic2_C",
+        "type": "mcq",
+        "prompt": "Nếu đơn ca nữ và tốp ca giáo viên không được biểu diễn kề nhau thì điều nào sau đây có thể đúng?",
+        "prompt_images": [],
+        "choice": [
+          "Đơn ca nam được biểu diễn cuối cùng",
+          "Đơn ca nữ được biểu diễn thứ tư",
+          "Song ca nam nữ biểu diễn thứ ba",
+          "Tốp ca học sinh biểu diễn thứ hai"
+        ],
+        "answer": 3,
+        "explanation": "",
+        "explanation_images": []
+      }
+    ],
+    "updatedAt": "2027-01-02T07:24:33.169Z"
+  },
+  {
+    "id": "Logic3",
+    "subject": "toan",
+    "nodeIds": [
+      "ND_shrcjucq"
+    ],
+    "type": "group",
+    "difficulty": "vd",
+    "prompt": "Có 6 vận động viên M, N, P, Q, R, S xếp thành một hàng dọc theo thứ tự từ 1 đến 6. Biết rằng P đứng trước Q ba vị trí; N đứng trước M ba vị trí; S đứng trước R.",
+    "prompt_images": [],
+    "choice": [],
+    "answer": null,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "CT2022_2",
+    "sub_questions": [
+      {
+        "id": "Logic3_A",
+        "type": "mcq",
+        "prompt": "Liệt kê nào dưới đây là phù hợp với vị trí của các vận động viên, theo thứ tự từ 1 đến 6?",
+        "prompt_images": [],
+        "choice": [
+          "N, M, R, Q, S, P",
+          "P, S, N, Q, R, M",
+          "S, N, P, R, Q, M",
+          "P, N, S, M, Q, R"
+        ],
+        "answer": 1,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic3_B",
+        "type": "mcq",
+        "prompt": "Nếu S ở vị trí thứ 3 thì ai ở vị trí thứ 2?",
+        "prompt_images": [],
+        "choice": [
+          "P hoặc M",
+          "Q hoặc R",
+          "N hoặc P",
+          "M hoặc Q"
+        ],
+        "answer": 2,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic3_C",
+        "type": "mcq",
+        "prompt": "Nếu P đứng sau N thì phát biểu nào sau đây đúng?",
+        "prompt_images": [],
+        "choice": [
+          "R và Q đều không ở vị trí thứ 4",
+          "P và N không đứng cạnh nhau",
+          "S và P đều không ở vị trí thứ 1",
+          "Q đứng sau M"
+        ],
+        "answer": 3,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic3_D",
+        "type": "mcq",
+        "prompt": "Nếu M đứng trước Q một vị trí thì phát biểu nào sau đây đúng?",
+        "prompt_images": [],
+        "choice": [
+          "P và S đứng cạnh nhau",
+          "M hoặc P đứng ở vị trí thứ 3",
+          "N đứng trước P một vị trí",
+          "R ở vị trí thứ 4"
+        ],
+        "answer": 2,
+        "explanation": "",
+        "explanation_images": []
+      }
+    ],
+    "updatedAt": "2027-01-02T07:24:33.169Z"
+  },
+  {
+    "id": "Logic4",
+    "subject": "toan",
+    "nodeIds": [
+      "ND_shrcjucq"
+    ],
+    "type": "group",
+    "difficulty": "vd",
+    "prompt": "Phòng khám sắp xếp lịch nội soi buổi sáng từ 08h00 đến 11h00 cho 6 bệnh nhân F, G, H, J, K, và L. Mỗi ca khám kéo dài 30 phút, bắt đầu từ ca đầu tiên lúc 08h00 và kết thúc với ca cuối cùng lúc 10h30. Lịch khám tuân theo các tiêu chí sau:\n– J được khám trước H.\n– G được khám trước K.\n– G được khám ngay trước hoặc ngay sau L.\n– Có đúng một bệnh nhân được khám giữa J và L.",
+    "prompt_images": [],
+    "choice": [],
+    "answer": null,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "CT2025_1",
+    "sub_questions": [
+      {
+        "id": "Logic4_A",
+        "type": "mcq",
+        "prompt": "Lịch nội soi (theo thứ tự) nào dưới đây có thể thỏa mãn các tiêu chí trên?",
+        "prompt_images": [],
+        "choice": [
+          "F, L, G, K, J, H",
+          "H, J, G, L, K, F",
+          "F, G, K, J, H, L",
+          "J, G, L, H, K, F"
+        ],
+        "answer": 3,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic4_B",
+        "type": "mcq",
+        "prompt": "Có thể xác định chính xác thứ tự thực hiện nội soi của các bệnh nhân nếu",
+        "prompt_images": [],
+        "choice": [
+          "J khám lúc 08h00",
+          "L khám lúc 08h00",
+          "H khám lúc 09h30",
+          "J khám lúc 10h00"
+        ],
+        "answer": 3,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic4_C",
+        "type": "mcq",
+        "prompt": "Nếu F không được khám lúc 08h00 thì điều nào có thể đúng?",
+        "prompt_images": [],
+        "choice": [
+          "H khám lúc 09h00",
+          "G khám lúc 10h00",
+          "J khám lúc 08h30",
+          "H khám lúc 10h30"
+        ],
+        "answer": 3,
+        "explanation": "",
+        "explanation_images": []
+      }
+    ],
+    "updatedAt": "2027-01-02T07:24:33.169Z"
+  },
+  {
+    "id": "Logic5",
+    "subject": "toan",
+    "nodeIds": [
+      "ND_shrcjucq"
+    ],
+    "type": "group",
+    "difficulty": "vd",
+    "prompt": "Một liên hoan sân khấu chuyên nghiệp có sáu đoàn nghệ thuật tham dự là: J, K, N, Q, R, S. Các buổi trình diễn của các đoàn được diễn ra vào ba ngày liên tiếp là thứ Tư, thứ Năm và thứ Sáu; mỗi ngày có hai đoàn trình diễn, một đoàn trình diễn buổi sáng và một đoàn trình diễn buổi chiều. Lịch diễn tuân thủ các ràng buộc sau:\n– J phải trình diễn buổi sáng, cùng ngày với K hoặc Q;\n– R phải trình diễn buổi chiều, cùng ngày với N hoặc S;\n– Q phải trình diễn vào ngày trước ngày trình diễn của K và N.",
+    "prompt_images": [],
+    "choice": [],
+    "answer": null,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "CT2022_1",
+    "sub_questions": [
+      {
+        "id": "Logic5_A",
+        "type": "mcq",
+        "prompt": "Lịch trình diễn nào sau đây là chấp nhận được, theo thứ tự từ sáng thứ Tư đến chiều thứ Sáu?",
+        "prompt_images": [],
+        "choice": [
+          "J, K, Q, S, N, R",
+          "J, Q, K, N, S, R",
+          "Q, S, J, K, R, N",
+          "Q, N, S, R, J, K"
+        ],
+        "answer": 1,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic5_B",
+        "type": "mcq",
+        "prompt": "Lịch trình diễn của đoàn nào không thể diễn ra vào sáng thứ Năm?",
+        "prompt_images": [],
+        "choice": [
+          "J",
+          "N",
+          "K",
+          "Q"
+        ],
+        "answer": 3,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic5_C",
+        "type": "mcq",
+        "prompt": "Nếu K trình diễn vào sáng thứ Sáu thì điều nào sau đây có thể đúng?",
+        "prompt_images": [],
+        "choice": [
+          "Q trình diễn vào sáng thứ Tư",
+          "R trình diễn vào chiều thứ Sáu",
+          "J trình diễn vào sáng thứ Năm",
+          "N trình diễn vào chiều thứ Năm"
+        ],
+        "answer": 2,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic5_D",
+        "type": "mcq",
+        "prompt": "Nếu Q trình diễn vào buổi sáng thì đoàn nào sau đây không thể trình diễn vào thứ Năm?",
+        "prompt_images": [],
+        "choice": [
+          "J",
+          "S",
+          "R",
+          "K"
+        ],
+        "answer": 1,
+        "explanation": "",
+        "explanation_images": []
+      }
+    ],
+    "updatedAt": "2027-01-02T07:24:33.169Z"
+  },
+  {
+    "id": "Logic6",
+    "subject": "toan",
+    "nodeIds": [
+      "ND_shrcjucq"
+    ],
+    "type": "group",
+    "difficulty": "vd",
+    "prompt": "Trong một phiên họp thương lượng cho một hiệp ước, có 6 đại diện thương mại K, L, M, N, O, P ngồi quanh một bàn tròn với 6 ghế ngồi; mỗi ghế một người. Thứ tự ngồi thỏa mãn các điều kiện sau:\n– P ngồi cạnh N;\n– L ngồi cạnh M hoặc N, hoặc cả M, N;\n– K không ngồi cạnh M;\n– Nếu O ngồi cạnh P thì O không ngồi cạnh M.",
+    "prompt_images": [],
+    "choice": [],
+    "answer": null,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "CT2022_1",
+    "sub_questions": [
+      {
+        "id": "Logic6_A",
+        "type": "mcq",
+        "prompt": "Sắp xếp nào sau đây phù hợp với các dữ kiện đã nêu theo thứ tự từ vị trí ngồi của K?",
+        "prompt_images": [],
+        "choice": [
+          "K, P, N, M, O, L",
+          "K, L, M, O, P, N",
+          "K, O, P, N, L, M",
+          "K, L, M, P, N, O"
+        ],
+        "answer": 3,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic6_B",
+        "type": "mcq",
+        "prompt": "Nếu L ngồi cạnh P thì hai đại diện nào sau đây ngồi cạnh nhau?",
+        "prompt_images": [],
+        "choice": [
+          "L và O",
+          "L và N",
+          "M và N",
+          "K và O"
+        ],
+        "answer": 3,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic6_C",
+        "type": "mcq",
+        "prompt": "Nếu K ngồi cạnh L và P thì M phải ngồi cạnh hai đại diện nào?",
+        "prompt_images": [],
+        "choice": [
+          "O và P",
+          "L và N",
+          "N và O",
+          "L và O"
+        ],
+        "answer": 3,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic6_D",
+        "type": "mcq",
+        "prompt": "Nếu N ngồi cạnh M, thì K có thể ngồi cạnh hai đại diện nào?",
+        "prompt_images": [],
+        "choice": [
+          "L và P",
+          "L và M",
+          "P và O",
+          "N và O"
+        ],
+        "answer": 2,
+        "explanation": "",
+        "explanation_images": []
+      }
+    ],
+    "updatedAt": "2027-01-02T07:24:33.169Z"
+  },
+  {
+    "id": "Logic7",
+    "subject": "toan",
+    "nodeIds": [
+      "ND_shrcjucq"
+    ],
+    "type": "group",
+    "difficulty": "vd",
+    "prompt": "Ban tổ chức một chương trình văn nghệ cần sắp xếp 7 tiết mục M, N, P, Q, R, S, T để biểu diễn. Thứ tự biểu diễn được thực hiện theo quy luật sau:\n– P phải được biểu diễn ngay trước Q.\n– T phải được biểu diễn sau P.\n– Có đúng 2 tiết mục được biểu diễn xen giữa M và R. Tiết mục M có thể được biểu diễn trước hoặc sau R.",
+    "prompt_images": [],
+    "choice": [],
+    "answer": null,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "CT2019",
+    "sub_questions": [
+      {
+        "id": "Logic7_A",
+        "type": "mcq",
+        "prompt": "Nếu tiết mục M được biểu diễn ở vị trí thứ hai thì tiết mục nào được biểu diễn ở vị trí thứ ba?",
+        "prompt_images": [],
+        "choice": [
+          "T",
+          "N",
+          "P",
+          "Q"
+        ],
+        "answer": 2,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic7_B",
+        "type": "mcq",
+        "prompt": "Tiết mục T có thể được biểu diễn ở bất kỳ vị trí nào, trừ vị trí",
+        "prompt_images": [],
+        "choice": [
+          "thứ hai",
+          "thứ ba",
+          "thứ tư",
+          "thứ năm"
+        ],
+        "answer": 0,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic7_C",
+        "type": "mcq",
+        "prompt": "Nếu hai tiết mục N và S phải được xếp ở thứ tự xa nhau nhất thì các tiết mục thứ nhất, thứ hai và thứ ba có thể là",
+        "prompt_images": [],
+        "choice": [
+          "M, N, P",
+          "S, M, T",
+          "N, M, P",
+          "N, P, Q"
+        ],
+        "answer": 2,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic7_D",
+        "type": "mcq",
+        "prompt": "Tiết mục M được biểu diễn ở vị trí thứ mấy để có thể xác định được thứ tự biểu diễn của Q một cách duy nhất?",
+        "prompt_images": [],
+        "choice": [
+          "Thứ nhất",
+          "Thứ ba",
+          "Thứ năm",
+          "Thứ bảy"
+        ],
+        "answer": 2,
+        "explanation": "",
+        "explanation_images": []
+      }
+    ],
+    "updatedAt": "2027-01-02T07:24:33.170Z"
+  },
+  {
+    "id": "Logic8",
+    "subject": "toan",
+    "nodeIds": [
+      "ND_shrcjucq"
+    ],
+    "type": "group",
+    "difficulty": "vd",
+    "prompt": "Một dãy phòng khách sạn được đánh số từ 1 đến 7 theo thứ tự từ trái sang phải. Bảy vị khách gồm R, S, T, U, V, W và X được sắp xếp vào 7 phòng, mỗi người một phòng. Phòng của T nằm bên trái phòng của R; nếu S ở phòng số 4 thì U ở phòng số 5; nếu U ở phòng số 6 thì S ở phòng số 7; V và W không ở cạnh phòng nhau.",
+    "prompt_images": [],
+    "choice": [],
+    "answer": null,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "CT2025_2",
+    "sub_questions": [
+      {
+        "id": "Logic8_A",
+        "type": "mcq",
+        "prompt": "Liệt kê nào dưới đây không thể là danh sách các vị khách theo thứ tự phòng?",
+        "prompt_images": [],
+        "choice": [
+          "T, R, S, U, V, X, W",
+          "X, S, U, V, T, R, W",
+          "T, X, S, U, V, R, W",
+          "V, U, T, S, X, R, W"
+        ],
+        "answer": 3,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic8_B",
+        "type": "mcq",
+        "prompt": "Nếu V và W ở phòng số 5 và phòng số 7 thì 2 người nào dưới đây không thể ở phòng số 6?",
+        "prompt_images": [],
+        "choice": [
+          "S và T",
+          "R và S",
+          "X và R",
+          "T và U"
+        ],
+        "answer": 3,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic8_C",
+        "type": "mcq",
+        "prompt": "Nếu T ở phòng số 3, S ở phòng số 4 thì phát biểu nào sau đây luôn đúng?",
+        "prompt_images": [],
+        "choice": [
+          "R ở trái V",
+          "X ở 1 hoặc 2",
+          "X, T cạnh nhau",
+          "W trái T"
+        ],
+        "answer": 1,
+        "explanation": "",
+        "explanation_images": []
+      }
+    ],
+    "updatedAt": "2027-01-02T07:24:33.170Z"
+  },
+  {
+    "id": "Logic9",
+    "subject": "toan",
+    "nodeIds": [
+      "ND_shrcjucq"
+    ],
+    "type": "group",
+    "difficulty": "vd",
+    "prompt": "Một họa sĩ có 8 bức tranh A, B, C, D, E, F, G, H được sắp xếp treo trên tường của phòng tranh theo thứ tự từ trái sang phải. Dưới đây là các yêu cầu của họa sĩ:\n– H xếp ở vị trí thứ 3.\n– C xếp sau D nhưng trước F.\n– H xếp sau D nhưng trước A và E.\n– B xếp sau A.\n– E xếp trước G.\n– Nếu F hoặc A xếp thứ 5 thì E xếp thứ 7.",
+    "prompt_images": [],
+    "choice": [],
+    "answer": null,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "CT2021",
+    "sub_questions": [
+      {
+        "id": "Logic9_A",
+        "type": "mcq",
+        "prompt": "Cách xếp nào dưới đây có thể thỏa mãn các yêu cầu của họa sĩ?",
+        "prompt_images": [],
+        "choice": [
+          "D, H, C, F, E, G, A, B",
+          "D, C, H, F, A, E, B, G",
+          "D, C, F, H, A, B, E, G",
+          "D, C, H, A, F, B, E, G"
+        ],
+        "answer": 3,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic9_B",
+        "type": "mcq",
+        "prompt": "Nếu F xếp thứ 5 thì khẳng định nào dưới đây đúng?",
+        "prompt_images": [],
+        "choice": [
+          "C xếp sau H",
+          "B xếp sau G",
+          "B xếp trước E",
+          "F xếp trước A"
+        ],
+        "answer": 2,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic9_C",
+        "type": "mcq",
+        "prompt": "Khẳng định nào dưới đây chắc chắn sai?",
+        "prompt_images": [],
+        "choice": [
+          "B xếp cạnh H",
+          "G xếp trước F",
+          "B xếp sau H",
+          "A xếp thứ 6"
+        ],
+        "answer": 0,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic9_D",
+        "type": "mcq",
+        "prompt": "Nếu A không được xếp ở vị trí 4, 6, 7 thì khẳng định nào dưới đây đúng?",
+        "prompt_images": [],
+        "choice": [
+          "A xếp thứ 8",
+          "F xếp thứ 4",
+          "E xếp thứ 5",
+          "G xếp thứ 7"
+        ],
+        "answer": 1,
+        "explanation": "",
+        "explanation_images": []
+      }
+    ],
+    "updatedAt": "2027-01-02T07:24:33.170Z"
+  },
+  {
+    "id": "Logic10",
+    "subject": "toan",
+    "nodeIds": [
+      "ND_shrcjucq"
+    ],
+    "type": "group",
+    "difficulty": "vd",
+    "prompt": "Có 9 tay vợt K, L, M, N, P, Q, R, S, T được xếp hạng từ 1 (cao nhất) đến 9 (thấp nhất) trong bảng xếp hạng quốc gia. Biết không có hai tay vợt nào được xếp cùng hạng; M được xếp hạng 1 hoặc 9; K có hạng cao hơn L và N; L có hạng cao hơn Q và R; N có hạng cao hơn P; Q có hạng cao hơn S; S có hạng cao hơn T.",
+    "prompt_images": [],
+    "choice": [],
+    "answer": null,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "CT2026_2",
+    "sub_questions": [
+      {
+        "id": "Logic10_A",
+        "type": "mcq",
+        "prompt": "Liệt kê nào dưới đây có thể là bảng xếp hạng của 9 tay vợt theo thứ tự từ 1 đến 9?",
+        "prompt_images": [],
+        "choice": [
+          "K, R, N, P, L, Q, S, T, M",
+          "L, R, K, N, P, Q, S, T, M",
+          "K, L, N, P, Q, S, T, M, R",
+          "M, K, L, N, Q, S, R, T, P"
+        ],
+        "answer": 3,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic10_B",
+        "type": "mcq",
+        "prompt": "Nếu P được xếp hạng 3 thì danh sách đầy đủ các tay vợt có thể được xếp hạng 6 là:",
+        "prompt_images": [],
+        "choice": [
+          "R, S",
+          "Q, S",
+          "Q, R",
+          "Q, R, S"
+        ],
+        "answer": 3,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic10_C",
+        "type": "mcq",
+        "prompt": "Số tối đa các tay vợt có thể được xếp hạng giữa P và Q là:",
+        "prompt_images": [],
+        "choice": [
+          "2",
+          "5",
+          "3",
+          "4"
+        ],
+        "answer": 3,
+        "explanation": "",
+        "explanation_images": []
+      }
+    ],
+    "updatedAt": "2027-01-02T07:24:33.170Z"
+  },
+  {
+    "id": "Logic11",
+    "subject": "toan",
+    "nodeIds": [
+      "ND_shrcjucq"
+    ],
+    "type": "group",
+    "difficulty": "vd",
+    "prompt": "Trong một chuyến công tác, mỗi ngày ông A tham gia đúng một trong ba sự kiện M, N, P; mỗi sự kiện sẽ tham gia một hoặc hai ngày trong toàn chuyến công tác. Kế hoạch tham gia các sự kiện của ông A được lập theo cách sau:\n– Ngày thứ nhất không tham gia sự kiện P.\n– Ngày đầu và ngày cuối tham gia cùng một sự kiện.\n– Sau ngày tham gia sự kiện M (lần thứ nhất), chỉ tham gia sự kiện N đúng một lần.\n– Trong ba ngày đầu có đúng một ngày tham gia sự kiện N.",
+    "prompt_images": [],
+    "choice": [],
+    "answer": null,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "CT2024_2",
+    "sub_questions": [
+      {
+        "id": "Logic11_A",
+        "type": "mcq",
+        "prompt": "Liệt kê nào sau đây có thể là danh sách đầy đủ các sự kiện mà ông A tham gia, theo thứ tự từ ngày đầu đến ngày cuối?",
+        "prompt_images": [],
+        "choice": [
+          "N, P, M, M, N",
+          "P, M, N, M, N, P",
+          "N, P, M, N, M",
+          "M, P, P, N, N, M"
+        ],
+        "answer": 0,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic11_B",
+        "type": "mcq",
+        "prompt": "Nếu chuyến công tác của ông A chỉ có bốn ngày thì điều nào sau đây phải đúng?",
+        "prompt_images": [],
+        "choice": [
+          "Có đúng hai ngày tham gia sự kiện N",
+          "Ngày thứ hai tham gia sự kiện P",
+          "Ngày thứ tư tham gia sự kiện N",
+          "Có đúng một ngày tham gia sự kiện P"
+        ],
+        "answer": 3,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic11_C",
+        "type": "mcq",
+        "prompt": "Ngày nào sau đây ông A không thể tham gia sự kiện P?",
+        "prompt_images": [],
+        "choice": [
+          "Ngày cuối cùng",
+          "Ngày thứ hai",
+          "Ngày thứ tư",
+          "Ngày thứ ba"
+        ],
+        "answer": 0,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic11_D",
+        "type": "mcq",
+        "prompt": "Nếu chuyến công tác của ông A có sáu ngày và ngày thứ năm ông tham gia sự kiện P thì điều nào sau đây phải đúng?",
+        "prompt_images": [],
+        "choice": [
+          "Ngày thứ ba tham gia sự kiện P",
+          "Ngày thứ tư tham gia sự kiện N",
+          "Ngày thứ nhất tham gia sự kiện M",
+          "Ngày thứ nhất tham gia sự kiện N"
+        ],
+        "answer": 3,
+        "explanation": "",
+        "explanation_images": []
+      }
+    ],
+    "updatedAt": "2027-01-02T07:24:33.170Z"
+  },
+  {
+    "id": "Logic12",
+    "subject": "toan",
+    "nodeIds": [
+      "ND_shrcjucq"
+    ],
+    "type": "group",
+    "difficulty": "vd",
+    "prompt": "Tại một hội nghị thượng đỉnh, ban tổ chức cần phải sắp xếp thứ tự phát biểu của 4 trên 5 đại biểu là Q, R, T, S, U. Sắp xếp phải thỏa mãn các điều kiện dưới đây:\n- Nếu Q phát biểu thì Q phải phát biểu ngay trước T.\n- S không phát biểu thứ hai hoặc thứ tư.\n- Nếu U không phát biểu thì R phải phát biểu thứ hai.\n- Nếu R phát biểu thứ hai thì U không phát biểu.",
+    "prompt_images": [],
+    "choice": [],
+    "answer": null,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "CT2023_2",
+    "sub_questions": [
+      {
+        "id": "Logic12_A",
+        "type": "mcq",
+        "prompt": "Danh sách nào sau đây có thể là thứ tự phát biểu của 4 đại biểu được chọn?",
+        "prompt_images": [],
+        "choice": [
+          "S, R, T, Q",
+          "T, S, R, U",
+          "U, R, Q, T",
+          "R, U, S, T"
+        ],
+        "answer": 3,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic12_B",
+        "type": "mcq",
+        "prompt": "Đại biểu nào sau đây phải tham gia phát biểu?",
+        "prompt_images": [],
+        "choice": [
+          "R",
+          "T",
+          "U",
+          "S"
+        ],
+        "answer": 1,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic12_C",
+        "type": "mcq",
+        "prompt": "Điều nào sau đây không thể đúng?",
+        "prompt_images": [],
+        "choice": [
+          "T phát biểu ngay trước R",
+          "R phát biểu ngay trước S",
+          "U phát biểu ngay trước T",
+          "S phát biểu ngay trước Q"
+        ],
+        "answer": 1,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic12_D",
+        "type": "mcq",
+        "prompt": "Nếu U phát biểu đầu tiên thì điều nào sau đây phải đúng?",
+        "prompt_images": [],
+        "choice": [
+          "Q phát biểu thứ hai",
+          "S không tham gia phát biểu",
+          "R phát biểu thứ tư",
+          "T phát biểu thứ hai"
+        ],
+        "answer": 2,
+        "explanation": "",
+        "explanation_images": []
+      }
+    ],
+    "updatedAt": "2027-01-02T07:24:33.170Z"
+  },
+  {
+    "id": "Logic13",
+    "subject": "toan",
+    "nodeIds": [
+      "ND_shrcjucq"
+    ],
+    "type": "group",
+    "difficulty": "vd",
+    "prompt": "Một công ty đang sắp xếp lịch trình cho 5 nhân viên M, N, P, Q, R để tham gia các buổi huấn luyện trong bảy ngày, từ ngày thứ nhất đến ngày thứ bảy. Hai nhân viên khác nhau sẽ được huấn luyện trong hai ngày khác nhau. Lịch huấn luyện phải tuân thủ các điều kiện sau:\n- Ngày thứ sáu là một trong những ngày không có nhân viên nào tham gia huấn luyện.\n- R phải được huấn luyện trước N.\n- M được huấn luyện vào ngày ngay trước ngày mà Q được huấn luyện.\n- P là người thứ ba được huấn luyện.",
+    "prompt_images": [],
+    "choice": [],
+    "answer": null,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "CT2026_1",
+    "sub_questions": [
+      {
+        "id": "Logic13_A",
+        "type": "mcq",
+        "prompt": "Nếu P được huấn luyện vào ngày thứ tư, điều nào sau đây phải đúng?",
+        "prompt_images": [],
+        "choice": [
+          "M được huấn luyện vào ngày thứ nhất",
+          "M được huấn luyện vào ngày thứ hai",
+          "Không có nhân viên nào được huấn luyện vào ngày thứ ba",
+          "R được huấn luyện vào ngày thứ năm"
+        ],
+        "answer": 3,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic13_B",
+        "type": "mcq",
+        "prompt": "Nhân viên R có thể được huấn luyện vào ngày thứ mấy dưới đây?",
+        "prompt_images": [],
+        "choice": [
+          "Ngày thứ hai",
+          "Ngày thứ ba",
+          "Ngày thứ tư",
+          "Ngày thứ bảy"
+        ],
+        "answer": 2,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic13_C",
+        "type": "mcq",
+        "prompt": "Ngày nào dưới đây bắt buộc phải có một nhân viên được huấn luyện?",
+        "prompt_images": [],
+        "choice": [
+          "Ngày thứ nhất",
+          "Ngày thứ hai",
+          "Ngày thứ ba",
+          "Ngày thứ tư"
+        ],
+        "answer": 1,
+        "explanation": "",
+        "explanation_images": []
+      }
+    ],
+    "updatedAt": "2027-01-02T07:24:33.170Z"
+  },
+  {
+    "id": "Logic14",
+    "subject": "toan",
+    "nodeIds": [
+      "ND_shrcjucq"
+    ],
+    "type": "group",
+    "difficulty": "vd",
+    "prompt": "Một nhóm năm học sinh M, N, P, Q, R xếp thành một hàng dọc trước một quầy nước giải khát. Dưới đây là các thông tin ghi nhận được từ các học sinh trên:\n– M, P, R là nam; N, Q là nữ;\n– M đứng ngay trước Q;\n– N đứng ở vị trí thứ nhất hoặc thứ hai;\n– Học sinh đứng sau cùng là nam.",
+    "prompt_images": [],
+    "choice": [],
+    "answer": null,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "MH2018-2020",
+    "sub_questions": [
+      {
+        "id": "Logic14_A",
+        "type": "mcq",
+        "prompt": "Thứ tự (từ đầu đến cuối) xếp hàng của các học sinh phù hợp với các thông tin được ghi nhận là",
+        "prompt_images": [],
+        "choice": [
+          "M, N, Q, R, P",
+          "N, M, Q, P, R",
+          "R, M, Q, N, P",
+          "R, N, P, M, Q"
+        ],
+        "answer": 1,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic14_B",
+        "type": "mcq",
+        "prompt": "Nếu P đứng ở vị trí thứ hai thì khẳng định nào sau đây là sai?",
+        "prompt_images": [],
+        "choice": [
+          "P đứng ngay trước M",
+          "N đứng ngay trước R",
+          "Q đứng trước R",
+          "N đứng trước Q"
+        ],
+        "answer": 1,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic14_C",
+        "type": "mcq",
+        "prompt": "Hai vị trí nào sau đây phải là hai học sinh khác giới tính (nam – nữ)?",
+        "prompt_images": [],
+        "choice": [
+          "Thứ hai và ba",
+          "Thứ hai và năm",
+          "Thứ ba và tư",
+          "Thứ ba và năm"
+        ],
+        "answer": 2,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic14_D",
+        "type": "mcq",
+        "prompt": "Nếu học sinh đứng thứ tư là nam thì câu nào sau đây sai?",
+        "prompt_images": [],
+        "choice": [
+          "R không đứng đầu",
+          "N không đứng thứ hai",
+          "M không đứng thứ ba",
+          "P không đứng thứ tư"
+        ],
+        "answer": 3,
+        "explanation": "",
+        "explanation_images": []
+      }
+    ],
+    "updatedAt": "2027-01-02T07:24:33.170Z"
+  },
+  {
+    "id": "Logic15",
+    "subject": "toan",
+    "nodeIds": [
+      "ND_shrcjucq"
+    ],
+    "type": "group",
+    "difficulty": "vd",
+    "prompt": "Có 7 học sinh được xếp ngồi vào 7 ghế trong một hàng từ trái sang phải. Trong đó có 4 học sinh nam là M, N, P, Q và 3 học sinh nữ là X, Y, Z. Chỗ ngồi của học sinh được xếp theo các nguyên tắc:\n– Mỗi ghế chỉ có 1 học sinh ngồi;\n– Các học sinh nam không ngồi cạnh nhau;\n– P ngồi ở ghế thứ năm (từ trái qua phải);\n– Y ngồi ở phía bên phải P;\n– M ngồi cạnh X.",
+    "prompt_images": [],
+    "choice": [],
+    "answer": null,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "MH2022-2024",
+    "sub_questions": [
+      {
+        "id": "Logic15_A",
+        "type": "mcq",
+        "prompt": "M và X (không nhất thiết theo thứ tự) không thể ngồi ở vị trí nào sau đây?",
+        "prompt_images": [],
+        "choice": [
+          "thứ nhất và thứ hai",
+          "thứ hai và thứ ba",
+          "thứ ba và thứ tư",
+          "thứ sáu và thứ bảy"
+        ],
+        "answer": 3,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic15_B",
+        "type": "mcq",
+        "prompt": "Trường hợp nào sau đây không thể xảy ra?",
+        "prompt_images": [],
+        "choice": [
+          "N và Q ngồi bên phải M",
+          "N và X ngồi bên phải M",
+          "N và Q ngồi bên trái M",
+          "Q và X ngồi bên phải M"
+        ],
+        "answer": 2,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic15_C",
+        "type": "mcq",
+        "prompt": "Nếu Z ngồi cạnh P và M thì phát biểu nào sau đây có thể sai?",
+        "prompt_images": [],
+        "choice": [
+          "M và P ngồi bên phải X",
+          "M và Y ngồi bên phải X",
+          "M và Z ngồi bên trái Y",
+          "M và X ngồi bên trái Q"
+        ],
+        "answer": 3,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic15_D",
+        "type": "mcq",
+        "prompt": "Nếu không có học sinh nữ nào ngồi cạnh cả M và P thì phát biểu nào sau đây có thể đúng?",
+        "prompt_images": [],
+        "choice": [
+          "Q ngồi bên trái P",
+          "X ngồi bên trái M",
+          "Z ngồi bên trái M",
+          "Z ngồi bên trái X"
+        ],
+        "answer": 0,
+        "explanation": "",
+        "explanation_images": []
+      }
+    ],
+    "updatedAt": "2027-01-02T07:24:33.170Z"
+  },
+  {
+    "id": "Logic16",
+    "subject": "toan",
+    "nodeIds": [
+      "ND_shrcjucq"
+    ],
+    "type": "group",
+    "difficulty": "vd",
+    "prompt": "Có 6 người sống ở các tầng khác nhau của một tòa nhà 6 tầng với các thông tin sau: H và U ở căn hộ có 1 phòng ngủ; J, S và Y ở căn hộ có 2 phòng ngủ; M ở căn hộ có 3 phòng ngủ; căn hộ ở tầng 2 có 2 phòng ngủ; M sống ở tầng thấp hơn S; J sống ở tầng thấp hơn U; căn hộ ở tầng 5 hơn căn hộ ở tầng 3 một phòng ngủ.",
+    "prompt_images": [],
+    "choice": [],
+    "answer": null,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "CT2023_1",
+    "sub_questions": [
+      {
+        "id": "Logic16_A",
+        "type": "mcq",
+        "prompt": "Câu nào dưới đây không thể đúng?",
+        "prompt_images": [],
+        "choice": [
+          "Y sống ở tầng 2",
+          "M sống ở tầng 5",
+          "S sống ở tầng 3",
+          "J sống ở tầng 1"
+        ],
+        "answer": 2,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic16_B",
+        "type": "mcq",
+        "prompt": "H không thể sống ở tầng nào dưới đây?",
+        "prompt_images": [],
+        "choice": [
+          "Tầng 3",
+          "Tầng 6",
+          "Tầng 5",
+          "Tầng 4"
+        ],
+        "answer": 2,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic16_C",
+        "type": "mcq",
+        "prompt": "Nếu Y sống ở tầng 1 thì hai người nào dưới đây không thể sống ở 2 tầng kề nhau?",
+        "prompt_images": [],
+        "choice": [
+          "J và U",
+          "M và S",
+          "J và M",
+          "H và M"
+        ],
+        "answer": 2,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic16_D",
+        "type": "mcq",
+        "prompt": "Nếu S sống ở tầng 4 thì câu nào dưới đây không thể đúng?",
+        "prompt_images": [],
+        "choice": [
+          "J ở tầng 2 và H ở tầng 3",
+          "Y ở tầng 2 và H ở tầng 3",
+          "Y ở tầng 2 và U ở tầng 3",
+          "J ở tầng 2 và U ở tầng 3"
+        ],
+        "answer": 2,
+        "explanation": "",
+        "explanation_images": []
+      }
+    ],
+    "updatedAt": "2027-01-02T07:24:33.170Z"
+  },
+  {
+    "id": "Logic17",
+    "subject": "toan",
+    "nodeIds": [
+      "ND_shrcjucq"
+    ],
+    "type": "group",
+    "difficulty": "vd",
+    "prompt": "Một biên tập viên sẽ biên tập bảy bài báo, mỗi lần một bài. Ba trong số các bài báo G, H và J thuộc chủ đề tài chính; ba bài báo khác Q, R và S thuộc chủ đề dinh dưỡng; và bài báo còn lại, Y, thuộc chủ đề động vật hoang dã. Thứ tự biên tập các bài báo phải tuân theo các điều kiện sau:\n- Các bài báo liên tiếp không được thuộc cùng một chủ đề.\n- S chỉ có thể được biên tập trước Q nếu Q là bài viết thứ ba được biên tập.\n- S phải được biên tập trước Y.\n- J phải được biên tập trước G, và G phải được biên tập trước R.",
+    "prompt_images": [],
+    "choice": [],
+    "answer": null,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "CT2026_1",
+    "sub_questions": [
+      {
+        "id": "Logic17_A",
+        "type": "mcq",
+        "prompt": "Trường hợp nào là một thứ tự hợp lệ để biên tập các bài báo, từ thứ nhất đến thứ bảy?",
+        "prompt_images": [],
+        "choice": [
+          "Q, G, S, H, Y, J, R",
+          "Q, J, S, H, Y, G, R",
+          "J, Q, S, G, H, Y, R",
+          "Q, J, Y, H, S, G, R"
+        ],
+        "answer": 1,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic17_B",
+        "type": "mcq",
+        "prompt": "Nếu G là bài báo thứ tư được biên tập, khẳng định nào dưới đây có thể đúng?",
+        "prompt_images": [],
+        "choice": [
+          "Y là bài viết thứ sáu được biên tập",
+          "J là bài viết thứ nhất được biên tập",
+          "S là bài viết thứ năm được biên tập",
+          "Q là bài viết thứ hai được biên tập"
+        ],
+        "answer": 0,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic17_C",
+        "type": "mcq",
+        "prompt": "Thứ tự biên tập các bài báo sẽ được xác định hoàn toàn nếu điều nào sau đây là đúng?",
+        "prompt_images": [],
+        "choice": [
+          "H là bài viết thứ tư được biên tập",
+          "R là bài viết thứ bảy được biên tập",
+          "H là bài viết thứ sáu được biên tập",
+          "R là bài viết thứ tư được biên tập"
+        ],
+        "answer": 3,
+        "explanation": "",
+        "explanation_images": []
+      }
+    ],
+    "updatedAt": "2027-01-02T07:24:33.170Z"
+  },
+  {
+    "id": "Logic18",
+    "subject": "toan",
+    "nodeIds": [
+      "ND_shrcjucq"
+    ],
+    "type": "group",
+    "difficulty": "vd",
+    "prompt": "Trong một chương trình tư vấn tuyển sinh có 7 khách mời tham gia tư vấn, gồm 4 nam là M, N, P, Q và 3 nữ là X, Y, Z. Kết thúc chương trình, các khách mời đã giải đáp 7 câu hỏi. Thông tin được ghi nhận trong chương trình là:\n– Mỗi người giải đáp tối đa hai câu và không có người nào giải đáp hai câu liên tiếp.\n– Câu đầu tiên và câu cuối cùng được giải đáp bởi hai khách mời nữ.\n– Q giải đáp hai câu và Y giải đáp sau khi Q đã giải đáp xong.\n– Nếu N giải đáp ít nhất một câu thì M cũng giải đáp ít nhất một câu.\n– P hoặc không giải đáp câu nào hoặc giải đáp hai câu.",
+    "prompt_images": [],
+    "choice": [],
+    "answer": null,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "CT2024_1",
+    "sub_questions": [
+      {
+        "id": "Logic18_A",
+        "type": "mcq",
+        "prompt": "Liệt kê nào sau đây có thể là danh sách giải đáp của các khách mời, theo thứ tự từ đầu đến cuối?",
+        "prompt_images": [],
+        "choice": [
+          "Z, M, Q, Z, X, Q, Y",
+          "X, P, N, Q, P, Q, Y",
+          "X, M, Q, N, Q, P, Y",
+          "Z, Q, M, Q, Y, N, Z"
+        ],
+        "answer": 0,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic18_B",
+        "type": "mcq",
+        "prompt": "Nếu người giải đáp câu thứ tư cũng là người giải đáp câu thứ sáu thì phát biểu nào sau đây chắc chắn đúng?",
+        "prompt_images": [],
+        "choice": [
+          "Z không giải đáp câu thứ bảy",
+          "N không giải đáp câu thứ tư",
+          "P không giải đáp câu thứ năm",
+          "Q không giải đáp câu thứ hai"
+        ],
+        "answer": 0,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic18_C",
+        "type": "mcq",
+        "prompt": "Nếu N giải đáp hai câu thì phương án nào sau đây có thể đúng?",
+        "prompt_images": [],
+        "choice": [
+          "P giải đáp câu thứ hai",
+          "Z giải đáp câu thứ ba",
+          "Q giải đáp câu thứ năm",
+          "Y giải đáp câu thứ sáu"
+        ],
+        "answer": 2,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic18_D",
+        "type": "mcq",
+        "prompt": "Hai khách mời nào sau đây có ít nhất một người không giải đáp câu nào?",
+        "prompt_images": [],
+        "choice": [
+          "N và P",
+          "M và P",
+          "X và Z",
+          "M và X"
+        ],
+        "answer": 0,
+        "explanation": "",
+        "explanation_images": []
+      }
+    ],
+    "updatedAt": "2027-01-02T07:24:33.170Z"
+  },
+  {
+    "id": "Logic19",
+    "subject": "toan",
+    "nodeIds": [
+      "ND_shrcjucq"
+    ],
+    "type": "group",
+    "difficulty": "vd",
+    "prompt": "Một đoàn xe ngoại giao gồm 5 xe chở 3 nhà ngoại giao chạy nối đuôi nhau; mỗi xe gồm 1 tài xế và tối đa 1 nhà ngoại giao. Năm tài xế là T, U, V, W, X; ba nhà ngoại giao là S, Y, Z. Trong đó S, T, U, V là nữ; W, X, Y, Z là nam. Hai xe đầu không có nam. Xe do tài xế T lái ở phía sau xe chở Z và phía trước xe do W lái.",
+    "prompt_images": [],
+    "choice": [],
+    "answer": null,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "CT2019",
+    "sub_questions": [
+      {
+        "id": "Logic19_A",
+        "type": "mcq",
+        "prompt": "Câu nào dưới đây là đầy đủ và chính xác danh sách các xe có thể có nữ?",
+        "prompt_images": [],
+        "choice": [
+          "Các xe 1, 2",
+          "Các xe 1, 2, 4",
+          "Các xe 1, 2, 3, 4",
+          "Các xe 1, 2, 4, 5"
+        ],
+        "answer": 3,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic19_B",
+        "type": "mcq",
+        "prompt": "Nếu S ở xe 5 thì câu nào dưới đây có thể sai?",
+        "prompt_images": [],
+        "choice": [
+          "T và Y đi cùng xe",
+          "X và Z đi cùng xe",
+          "U và V đi kề nhau",
+          "V và X đi kề nhau"
+        ],
+        "answer": 3,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic19_C",
+        "type": "mcq",
+        "prompt": "Nếu S và V trên 2 xe kề nhau thì tài xế nào dưới đây chắc chắn không chở nhà ngoại giao nào?",
+        "prompt_images": [],
+        "choice": [
+          "T",
+          "U",
+          "V",
+          "W"
+        ],
+        "answer": 2,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic19_D",
+        "type": "mcq",
+        "prompt": "Nếu đúng là có 1 xe ở giữa xe chở S và xe do U lái thì xe nào dưới đây chở Y?",
+        "prompt_images": [],
+        "choice": [
+          "Xe 2",
+          "Xe 3",
+          "Xe 4",
+          "Xe 5"
+        ],
+        "answer": 3,
+        "explanation": "",
+        "explanation_images": []
+      }
+    ],
+    "updatedAt": "2027-01-02T07:24:33.170Z"
+  },
+  {
+    "id": "Logic20",
+    "subject": "toan",
+    "nodeIds": [
+      "ND_shrcjucq"
+    ],
+    "type": "group",
+    "difficulty": "vd",
+    "prompt": "Có hai giỏ trái cây, một giỏ màu xanh và một giỏ màu đỏ. Trong hai giỏ chứa 2 quả táo, 2 quả cam và 3 quả xoài. Dưới đây là các thông tin của hai giỏ trái cây:\n– Mỗi giỏ chứa ít nhất 2 quả.\n– Giỏ đỏ chứa ít nhất 1 quả táo.\n– Nếu 3 quả xoài được xếp cùng một giỏ thì 2 quả táo được xếp trong giỏ còn lại.\n– Nếu có một giỏ chứa 2 quả táo và 1 quả xoài thì giỏ đó cũng chứa 2 quả cam.",
+    "prompt_images": [],
+    "choice": [],
+    "answer": null,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "CT2023_1",
+    "sub_questions": [
+      {
+        "id": "Logic20_A",
+        "type": "mcq",
+        "prompt": "Nếu mỗi giỏ chứa 1 quả cam thì số táo và xoài ở giỏ xanh có thể là",
+        "prompt_images": [],
+        "choice": [
+          "2 táo và 2 xoài",
+          "1 táo và 1 xoài",
+          "1 táo và 3 xoài",
+          "2 táo và 1 xoài"
+        ],
+        "answer": 1,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic20_B",
+        "type": "mcq",
+        "prompt": "Phát biểu nào sau đây luôn đúng?",
+        "prompt_images": [],
+        "choice": [
+          "Giỏ xanh chứa ít nhất 1 quả xoài",
+          "Giỏ đỏ chứa ít nhất 1 quả xoài",
+          "Giỏ xanh chứa ít nhất 1 quả cam",
+          "Giỏ xanh chứa ít nhất một quả táo"
+        ],
+        "answer": 0,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic20_C",
+        "type": "mcq",
+        "prompt": "Nếu 3 quả xoài được xếp cùng một giỏ thì điều nào sau đây đúng?",
+        "prompt_images": [],
+        "choice": [
+          "Có 3 quả xoài trong giỏ xanh",
+          "Mỗi giỏ chứa 1 quả cam",
+          "Có 2 quả cam trong giỏ đỏ",
+          "Mỗi giỏ chứa 1 quả táo"
+        ],
+        "answer": 0,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic20_D",
+        "type": "mcq",
+        "prompt": "Nếu giỏ đỏ chứa đúng 2 quả thì phát biểu nào sau đây luôn đúng?",
+        "prompt_images": [],
+        "choice": [
+          "Cả 2 quả táo đều thuộc giỏ đỏ",
+          "Mỗi giỏ chứa 1 quả táo",
+          "Cả 2 quả cam đều thuộc giỏ xanh",
+          "Cả 3 quả xoài đều thuộc giỏ xanh"
+        ],
+        "answer": 2,
+        "explanation": "",
+        "explanation_images": []
+      }
+    ],
+    "updatedAt": "2027-01-02T07:24:33.170Z"
+  },
+  {
+    "id": "Logic21",
+    "subject": "toan",
+    "nodeIds": [
+      "ND_shrcjucq"
+    ],
+    "type": "group",
+    "difficulty": "vd",
+    "prompt": "Trong ba ngày liên tiếp thứ Hai, thứ Ba, thứ Tư, mỗi ngày phải có đúng hai nhân viên trực ở quầy lễ tân của công ty. Có ba nhân viên X, Y, Z sẽ đảm nhận công việc này với các điều kiện sau:\n– Y và Z mỗi người phải trực ít nhất một ngày.\n– X phải trực ít nhất hai ngày.\n– Hai nhân viên giống nhau không cùng trực trong hai ngày liên tiếp.\n– Nếu Z trực vào thứ Hai thì người còn lại trong hôm đó phải là Y.",
+    "prompt_images": [],
+    "choice": [],
+    "answer": null,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "CT2024_2",
+    "sub_questions": [
+      {
+        "id": "Logic21_A",
+        "type": "mcq",
+        "prompt": "Liệt kê nào sau đây có thể là lịch trực của các nhân viên ở quầy lễ tân?",
+        "prompt_images": [],
+        "choice": [
+          "Thứ Hai: X, Y; thứ Ba: X, Y; thứ Tư: X, Z",
+          "Thứ Hai: X, Z; thứ Ba: X, Y; thứ Tư: Y, Z",
+          "Thứ Hai: Y, Z; thứ Ba: X, Y; thứ Tư: Y, Z",
+          "Thứ Hai: X, Y; thứ Ba: X, Z; thứ Tư: Y, Z"
+        ],
+        "answer": 3,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic21_B",
+        "type": "mcq",
+        "prompt": "Nếu Y trực vào các ngày thứ Hai và thứ Ba thì điều nào sau đây phải đúng?",
+        "prompt_images": [],
+        "choice": [
+          "Z trực vào thứ Ba",
+          "X trực vào thứ Hai",
+          "Z trực vào thứ Hai",
+          "X trực vào thứ Tư"
+        ],
+        "answer": 3,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic21_C",
+        "type": "mcq",
+        "prompt": "Nếu Z trực vào ngày thứ Hai và thứ Tư thì điều nào sau đây phải đúng?",
+        "prompt_images": [],
+        "choice": [
+          "X và Z trực vào thứ Ba",
+          "X và Y trực vào thứ Ba",
+          "X và Z trực vào thứ Hai",
+          "Y và Z trực vào thứ Ba"
+        ],
+        "answer": 1,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic21_D",
+        "type": "mcq",
+        "prompt": "Nếu Z chỉ trực một ngày thì điều nào sau đây có thể đúng?",
+        "prompt_images": [],
+        "choice": [
+          "Y và Z trực vào thứ Ba",
+          "Y và Z trực vào thứ Hai",
+          "X và Z trực vào thứ Tư",
+          "X và Z trực vào thứ Hai"
+        ],
+        "answer": 0,
+        "explanation": "",
+        "explanation_images": []
+      }
+    ],
+    "updatedAt": "2027-01-02T07:24:33.170Z"
+  },
+  {
+    "id": "Logic22",
+    "subject": "toan",
+    "nodeIds": [
+      "ND_shrcjucq"
+    ],
+    "type": "group",
+    "difficulty": "vd",
+    "prompt": "Một nhà máy có ba phân xưởng I, II, III sản xuất 5 loại sản phẩm: M, N, P, Q, R; mỗi phân xưởng sản xuất 2 hoặc 3 loại sản phẩm. Sự sắp xếp thỏa mãn các điều kiện sau: phân xưởng nào sản xuất R thì sản xuất N; loại sản phẩm nào được Phân xưởng II sản xuất thì cũng được Phân xưởng I sản xuất; chỉ một trong ba phân xưởng sản xuất P và phân xưởng đó không sản xuất M.",
+    "prompt_images": [],
+    "choice": [],
+    "answer": null,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "CT2024_1",
+    "sub_questions": [
+      {
+        "id": "Logic22_A",
+        "type": "mcq",
+        "prompt": "Liệt kê nào sau đây có thể là phương án sắp xếp sản xuất của nhà máy tại mỗi phân xưởng?",
+        "prompt_images": [],
+        "choice": [
+          "Phân xưởng I: M, N, R; Phân xưởng II: M, N, Q; Phân xưởng III: P, Q",
+          "Phân xưởng I: M, N, Q; Phân xưởng II: M, N, Q; Phân xưởng III: N, P, R",
+          "Phân xưởng I: M, P, Q; Phân xưởng II: M, Q; Phân xưởng III: N, R",
+          "Phân xưởng I: M, P, R; Phân xưởng II: N, R; Phân xưởng III: M, Q, R"
+        ],
+        "answer": 1,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic22_B",
+        "type": "mcq",
+        "prompt": "Liệt kê nào sau đây là danh sách đầy đủ và chính xác các phân xưởng có thể sản xuất P?",
+        "prompt_images": [],
+        "choice": [
+          "I, II, III",
+          "III",
+          "I, II",
+          "I, III"
+        ],
+        "answer": 3,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic22_C",
+        "type": "mcq",
+        "prompt": "Nếu Phân xưởng II sản xuất 3 loại sản phẩm thì sản phẩm nào sau đây phải được Phân xưởng III sản xuất?",
+        "prompt_images": [],
+        "choice": [
+          "M",
+          "Q",
+          "P",
+          "N"
+        ],
+        "answer": 2,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic22_D",
+        "type": "mcq",
+        "prompt": "Nếu mỗi phân xưởng sản xuất đúng 3 loại sản phẩm thì Phân xưởng I phải sản xuất sản phẩm nào sau đây?",
+        "prompt_images": [],
+        "choice": [
+          "Q",
+          "R",
+          "N",
+          "P"
+        ],
+        "answer": 2,
+        "explanation": "",
+        "explanation_images": []
+      }
+    ],
+    "updatedAt": "2027-01-02T07:24:33.170Z"
+  },
+  {
+    "id": "Logic23",
+    "subject": "toan",
+    "nodeIds": [
+      "ND_shrcjucq"
+    ],
+    "type": "group",
+    "difficulty": "vd",
+    "prompt": "Một công ty có bảy bộ phận F, H, I, L, P, S, T cần chuyển đến một tòa nhà 3 tầng vừa mới xây xong. Tầng 1 là tầng dưới cùng, tầng 3 là tầng trên cùng. Việc bố trí các bộ phận theo các yêu cầu sau:\n– Mỗi bộ phận chỉ ở một tầng.\n– Mỗi tầng được bố trí tối đa bốn bộ phận.\n– P phải cùng tầng với T.\n– H phải được bố trí tầng liền trên I.\n– L phải chiếm toàn bộ 1 tầng.",
+    "prompt_images": [],
+    "choice": [],
+    "answer": null,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "CT2021",
+    "sub_questions": [
+      {
+        "id": "Logic23_A",
+        "type": "mcq",
+        "prompt": "Danh sách nào dưới đây có thể là bố trí phù hợp các bộ phận trong tòa nhà?",
+        "prompt_images": [],
+        "choice": [
+          "F, H, S ở tầng 1; I, P, T ở tầng 2; L ở tầng 3",
+          "L ở tầng 1; I, S, T ở tầng 2; F, H, P ở tầng 3",
+          "L ở tầng 1; I, S, F ở tầng 2; H, P, T ở tầng 3",
+          "I, S ở tầng 1; L ở tầng 2; F, H, P, T ở tầng 3"
+        ],
+        "answer": 2,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic23_B",
+        "type": "mcq",
+        "prompt": "Nếu I và P được bố trí ở tầng 2 thì điều nào dưới đây có thể đúng?",
+        "prompt_images": [],
+        "choice": [
+          "H được bố trí ở tầng 1",
+          "F được bố trí ở tầng 2",
+          "S được bố trí ở tầng 1",
+          "L được bố trí ở tầng 3"
+        ],
+        "answer": 1,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic23_C",
+        "type": "mcq",
+        "prompt": "Danh sách nào dưới đây không thể là bố trí của bất kỳ một tầng nào?",
+        "prompt_images": [],
+        "choice": [
+          "H, P, S, T",
+          "F, I, P, T",
+          "F, H, P, T",
+          "F, P, S, T"
+        ],
+        "answer": 3,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic23_D",
+        "type": "mcq",
+        "prompt": "Nếu F và S được bố trí chung một tầng thì khẳng định nào dưới đây đúng?",
+        "prompt_images": [],
+        "choice": [
+          "Tầng 2 có 3 bộ phận",
+          "Tầng 3 có 3 bộ phận",
+          "Tầng 3 có 2 bộ phận",
+          "Tầng 2 có 2 bộ phận"
+        ],
+        "answer": 0,
+        "explanation": "",
+        "explanation_images": []
+      }
+    ],
+    "updatedAt": "2027-01-02T07:24:33.170Z"
+  },
+  {
+    "id": "Logic24",
+    "subject": "toan",
+    "nodeIds": [
+      "ND_shrcjucq"
+    ],
+    "type": "group",
+    "difficulty": "vd",
+    "prompt": "Có 6 người F, G, H, J, K và L đi du lịch trên hai xe ô tô, mỗi xe có tối đa 4 người, bao gồm người lái xe (tài xế). Sự sắp xếp thỏa mãn các ràng buộc sau: F hoặc G phải lái chiếc xe mà H đi; F hoặc K phải lái chiếc xe mà J đi; G phải đi cùng xe với L.",
+    "prompt_images": [],
+    "choice": [],
+    "answer": null,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "CT2022_2",
+    "sub_questions": [
+      {
+        "id": "Logic24_A",
+        "type": "mcq",
+        "prompt": "Hai người nào sau đây không thể đồng thời là hai người lái xe?",
+        "prompt_images": [],
+        "choice": [
+          "F và L",
+          "G và K",
+          "K và L",
+          "F và G"
+        ],
+        "answer": 2,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic24_B",
+        "type": "mcq",
+        "prompt": "Nếu L lái một trong hai xe thì điều nào sau đây có thể đúng?",
+        "prompt_images": [],
+        "choice": [
+          "F đi cùng xe với L",
+          "F đi cùng xe với K",
+          "G đi cùng xe với H",
+          "G đi cùng xe với J"
+        ],
+        "answer": 1,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic24_C",
+        "type": "mcq",
+        "prompt": "Nếu xe của F có 3 người và F không lái xe thì người không lái xe còn lại phải là",
+        "prompt_images": [],
+        "choice": [
+          "J",
+          "G",
+          "K",
+          "H"
+        ],
+        "answer": 0,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic24_D",
+        "type": "mcq",
+        "prompt": "Nếu có một xe chỉ có hai người thì người không lái chiếc xe này không thể là",
+        "prompt_images": [],
+        "choice": [
+          "H",
+          "L",
+          "K",
+          "J"
+        ],
+        "answer": 2,
+        "explanation": "",
+        "explanation_images": []
+      }
+    ],
+    "updatedAt": "2027-01-02T07:24:33.170Z"
+  },
+  {
+    "id": "Logic25",
+    "subject": "toan",
+    "nodeIds": [
+      "ND_shrcjucq"
+    ],
+    "type": "group",
+    "difficulty": "vd",
+    "prompt": "Có 6 tình nguyện viên G, H, K, L, M, N được chia làm 3 đội, mỗi đội gồm 2 người (một người là đội trưởng). Sự phân chia thỏa mãn các điều kiện sau:\n- K ở cùng đội với G hoặc N.\n- H là đội trưởng.\n- G hoặc L (nhưng không phải cả hai) không là đội trưởng.",
+    "prompt_images": [],
+    "choice": [],
+    "answer": null,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "CT2026_2",
+    "sub_questions": [
+      {
+        "id": "Logic25_A",
+        "type": "mcq",
+        "prompt": "Danh sách nào sau đây có thể là thành phần của mỗi đội, với người được liệt kê đầu tiên là đội trưởng?",
+        "prompt_images": [],
+        "choice": [
+          "Đội 1: G, K; đội 2: H, L; đội 3: N, M",
+          "Đội 1: G, K; đội 2: L, M; đội 3: H, N",
+          "Đội 1: L, G; đội 2: K, M; đội 3: H, N",
+          "Đội 1: K, G; đội 2: N, H; đội 3: L, M"
+        ],
+        "answer": 0,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic25_B",
+        "type": "mcq",
+        "prompt": "Nếu H cùng đội với L thì điều nào sau đây phải đúng?",
+        "prompt_images": [],
+        "choice": [
+          "G là đội trưởng",
+          "K không là đội trưởng",
+          "M cùng đội với N",
+          "N không là đội trưởng"
+        ],
+        "answer": 0,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic25_C",
+        "type": "mcq",
+        "prompt": "Nếu M là đội trưởng thì 2 người nào sau đây có thể cùng một đội?",
+        "prompt_images": [],
+        "choice": [
+          "H và N",
+          "G và M",
+          "L và N",
+          "K và N"
+        ],
+        "answer": 0,
+        "explanation": "",
+        "explanation_images": []
+      }
+    ],
+    "updatedAt": "2027-01-02T07:24:33.170Z"
+  },
+  {
+    "id": "Logic26",
+    "subject": "toan",
+    "nodeIds": [
+      "ND_shrcjucq"
+    ],
+    "type": "group",
+    "difficulty": "vd",
+    "prompt": "Thực đơn ăn trưa của một nhà hàng gồm 4 loại thức ăn A, B, C, D và 3 loại đồ uống M, N, P. Ba khách hàng X, Y, Z chọn món với các điều kiện sau: X chọn 2 món, Y và Z mỗi người chọn 3 món; X chỉ chọn những món mà Y và Z không chọn; Y bắt buộc phải chọn M; không ai chỉ chọn đồ uống; nếu X chọn A, thì X sẽ không chọn đồ uống; nếu Z chọn N, thì Z cũng sẽ chọn D.",
+    "prompt_images": [],
+    "choice": [],
+    "answer": null,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "CT2025_1",
+    "sub_questions": [
+      {
+        "id": "Logic26_A",
+        "type": "mcq",
+        "prompt": "Nếu X chọn A, Z chọn C và D thì những món mà Y có thể chọn là",
+        "prompt_images": [],
+        "choice": [
+          "M, C, P",
+          "A, M, P",
+          "M, N, P",
+          "B, N, D"
+        ],
+        "answer": 0,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic26_B",
+        "type": "mcq",
+        "prompt": "Nếu Z không chọn đồ uống thì những món mà X có thể chọn là",
+        "prompt_images": [],
+        "choice": [
+          "C, P",
+          "M, D",
+          "A, P",
+          "B, D"
+        ],
+        "answer": 0,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic26_C",
+        "type": "mcq",
+        "prompt": "Nếu Y chọn những món M, D, P thì những món mà Z có thể chọn là",
+        "prompt_images": [],
+        "choice": [
+          "A, N, D",
+          "A, N, C",
+          "B, M, N",
+          "B, M, C"
+        ],
+        "answer": 0,
+        "explanation": "",
+        "explanation_images": []
+      }
+    ],
+    "updatedAt": "2027-01-02T07:24:33.170Z"
+  },
+  {
+    "id": "Logic27",
+    "subject": "toan",
+    "nodeIds": [
+      "ND_shrcjucq"
+    ],
+    "type": "group",
+    "difficulty": "vd",
+    "prompt": "Một đoàn khảo sát thực địa gồm 3 giáo viên là R, S, T; 3 học sinh nữ là J, K, L và 2 học sinh nam là N, O; mỗi người được đi trên một trong 3 xe ô tô và thỏa mãn các điều kiện sau:\n– Mỗi xe chỉ chở tối đa 3 người.\n– Mỗi xe phải có 1 giáo viên.\n– O và S phải ngồi cùng một xe.\n– K và L không ngồi cùng một xe.\n– N và R không ngồi cùng một xe.",
+    "prompt_images": [],
+    "choice": [],
+    "answer": null,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "MH2025",
+    "sub_questions": [
+      {
+        "id": "Logic27_A",
+        "type": "mcq",
+        "prompt": "Điều nào sau đây không thể đúng trong cách sắp xếp người ngồi trên các xe?",
+        "prompt_images": [],
+        "choice": [
+          "K và S có thể ngồi cùng một xe",
+          "N và S có thể ngồi cùng một xe",
+          "L và R có thể ngồi cùng một xe",
+          "O và T có thể ngồi cùng một xe"
+        ],
+        "answer": 3,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic27_B",
+        "type": "mcq",
+        "prompt": "Nếu O ngồi cùng xe với K thì những người nào phải ngồi cùng xe với nhau?",
+        "prompt_images": [],
+        "choice": [
+          "O và N",
+          "J và T",
+          "N và K",
+          "N và T"
+        ],
+        "answer": 3,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic27_C",
+        "type": "mcq",
+        "prompt": "Nếu L và R ngồi cùng xe thì người nào có thể ngồi cùng xe với L và R?",
+        "prompt_images": [],
+        "choice": [
+          "J",
+          "K",
+          "T",
+          "O"
+        ],
+        "answer": 0,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic27_D",
+        "type": "mcq",
+        "prompt": "Nếu N ngồi cùng xe với S thì câu nào sau đây phải đúng?",
+        "prompt_images": [],
+        "choice": [
+          "J ngồi trên xe có 3 người",
+          "L ngồi trên xe có 2 người",
+          "K ngồi cùng xe với O",
+          "J ngồi cùng xe với N"
+        ],
+        "answer": 0,
+        "explanation": "",
+        "explanation_images": []
+      }
+    ],
+    "updatedAt": "2027-01-02T07:24:33.170Z"
+  },
+  {
+    "id": "Logic28",
+    "subject": "toan",
+    "nodeIds": [
+      "ND_shrcjucq"
+    ],
+    "type": "group",
+    "difficulty": "vd",
+    "prompt": "Ban cán sự của lớp sẽ được thành lập gồm đúng năm đại diện, trong đó có một người giữ vai trò lớp trưởng. Các thành viên này được lựa chọn từ hai nhóm: nhóm học sinh nam gồm F, G, J, K, M và nhóm học sinh nữ gồm P, Q, R, S. Các điều kiện lựa chọn ban cán sự phải được thỏa mãn như sau:\n- Trong mỗi nhóm (nam và nữ) phải có ít nhất 2 đại diện.\n- Lớp trưởng phải thuộc nhóm có đúng 2 đại diện trong ban cán sự.\n- Nếu F được chọn thì Q cũng phải được chọn.\n- Nếu G được chọn thì K cũng phải được chọn.\n- Nếu J hoặc M được chọn thì người kia cũng phải được chọn.\n- M và P không thể cùng được chọn.",
+    "prompt_images": [],
+    "choice": [],
+    "answer": null,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "MH2026",
+    "sub_questions": [
+      {
+        "id": "Logic28_A",
+        "type": "mcq",
+        "prompt": "Trong số các lựa chọn dưới đây, tổ hợp nào là một lựa chọn hợp lệ các đại diện cho ban cán sự lớp?",
+        "prompt_images": [],
+        "choice": [
+          "F, G, Q, R, S",
+          "F, P, Q, R, S",
+          "J, K, M, Q, S",
+          "J, M, P, Q, S"
+        ],
+        "answer": 2,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic28_B",
+        "type": "mcq",
+        "prompt": "Nếu cả F lẫn K đều không được chọn, thì điều nào sau đây có thể đúng?",
+        "prompt_images": [],
+        "choice": [
+          "G được chọn",
+          "P được chọn",
+          "J là lớp trưởng",
+          "Q là lớp trưởng"
+        ],
+        "answer": 2,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic28_C",
+        "type": "mcq",
+        "prompt": "Nếu lớp trưởng là một nữ sinh, thì điều nào sau đây phải đúng?",
+        "prompt_images": [],
+        "choice": [
+          "Nếu G được chọn thì Q cũng được chọn",
+          "Nếu G được chọn thì R cũng được chọn",
+          "Nếu J được chọn thì F cũng được chọn",
+          "Nếu J được chọn thì Q cũng được chọn"
+        ],
+        "answer": 0,
+        "explanation": "",
+        "explanation_images": []
+      }
+    ],
+    "updatedAt": "2027-01-02T07:24:33.170Z"
+  },
+  {
+    "id": "Logic29",
+    "subject": "toan",
+    "nodeIds": [
+      "ND_shrcjucq"
+    ],
+    "type": "group",
+    "difficulty": "vd",
+    "prompt": "Một công ty vận tải có 3 tuyến xe 1, 2, 3. Công ty cần in 3 bộ vé tháng 1 và 3 bộ vé tháng 2. Mỗi tuyến sử dụng 1 bộ cho 1 tháng. Mỗi bộ vé được in 1 màu trong bốn màu: xanh, đỏ, tím, vàng.\nVé được in theo các quy tắc sau:\n– Ở mỗi tuyến, vé tháng 1 khác màu vé tháng 2.\n– Ở tuyến 3, vé tháng 1 hoặc vé tháng 2 có màu xanh.\n– Ở mỗi tháng, vé cho các tuyến khác nhau thì có màu khác nhau.\n– Một bộ vé tháng 1 có màu đỏ.\n– Vé tháng 1 của tuyến 2 có màu tím.\n– Các vé tháng 2 không có màu tím.",
+    "prompt_images": [],
+    "choice": [],
+    "answer": null,
+    "explanation": "",
+    "explanation_images": [],
+    "credit": "CT2025_2",
+    "sub_questions": [
+      {
+        "id": "Logic29_A",
+        "type": "mcq",
+        "prompt": "Nếu vé tháng 1 của tuyến 3 có màu đỏ thì điều nào phải đúng?",
+        "prompt_images": [],
+        "choice": [
+          "Vé tuyến 3 của tháng 2 có màu xanh",
+          "Vé tuyến 1 của tháng 1 có màu vàng",
+          "Vé tuyến 1 của tháng 1 có màu xanh",
+          "Vé tuyến 2 của tháng 2 có màu vàng"
+        ],
+        "answer": 0,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic29_B",
+        "type": "mcq",
+        "prompt": "Nếu 1 bộ vé của tuyến 2 có màu xanh thì điều nào sau đây phải đúng?",
+        "prompt_images": [],
+        "choice": [
+          "Vé tuyến 3 của tháng 2 có màu xanh",
+          "Vé tuyến 1 của tháng 1 có màu đỏ",
+          "Vé tuyến 1 của tháng 2 có màu đỏ",
+          "Vé tuyến 3 của tháng 1 có màu đỏ"
+        ],
+        "answer": 1,
+        "explanation": "",
+        "explanation_images": []
+      },
+      {
+        "id": "Logic29_C",
+        "type": "mcq",
+        "prompt": "Phát biểu nào sau đây có thể đúng?",
+        "prompt_images": [],
+        "choice": [
+          "Vé tháng 2 không có màu xanh",
+          "Chỉ có vé tuyến 2 có màu đỏ",
+          "Tháng 1 có 1 bộ vé xanh, 1 bộ vé vàng",
+          "Vé tháng 1 không có màu xanh"
+        ],
+        "answer": 3,
+        "explanation": "",
+        "explanation_images": []
+      }
+    ],
+    "updatedAt": "2027-01-02T07:24:33.170Z"
   }
 ]
